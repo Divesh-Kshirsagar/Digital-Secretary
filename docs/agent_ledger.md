@@ -118,3 +118,15 @@
   - `.github/workflows/test.yml`: Added GitHub Action pulling PostgreSQL and Mailpit service containers to run full tests.
 - **Decision Logic:** Strict environmental separation (using `.env.test` for CI/CD and pre-push hooks) ensures that automated tests don't corrupt development databases. Using Mailpit within the GitHub Actions service runner guarantees E2E capabilities identical to local dev.
 - **Result Status:** Everything is cleanly separated, hooked into Git, documented, and successfully committed.
+## [2026-07-20 22:08] - Task: Dashboard UI Polish and Profile Implementation
+
+- **Objective:** Remove the hardcoded mock content from the dashboard, enable dark mode, implement a profile page, and create a scalable nested layout structure.
+- **Assumptions Declared:** Dark mode configuration relies on the HTML tag possessing the `dark` class which enables the custom `.dark` block inside `index.css`. Shadcn Sidebar was utilized as a persistent global layout component wrapper.
+- **Modifications Matrix:**
+  - `apps/frontend/index.html`: Enabled native dark mode wrapper.
+  - `apps/frontend/src/App.tsx`: Refactored into a `DashboardLayout` utilizing react-router's `<Outlet />`, with the Sidebar displaying the actual logged-in user's initials/name, a `/dashboard` route, and a working Logout button on the Sidebar Footer.
+  - `apps/frontend/src/features/dashboard/pages/Dashboard.tsx`: Created clean, minimal landing board.
+  - `apps/frontend/src/features/profile/pages/Profile.tsx`: Display user email, name, status, and logout button natively.
+  - `apps/frontend/src/main.tsx`: Nested `/dashboard` and `/profile` routes safely within the `<App />` layout under `<ProtectedRoute />`.
+- **Decision Logic:** Instead of manually inserting a top navigation header and sidebar on every protected route page, `App.tsx` behaves as a React Router Layout. The application now features an empty Dashboard matching the user's immediate aesthetic instructions while setting up the architectural skeleton for real feature integration.
+- **Result Status:** Build verified via `tsc` and `vite build`. Successfully committed.

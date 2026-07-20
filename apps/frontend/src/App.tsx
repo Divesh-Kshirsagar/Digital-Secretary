@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Link, Outlet } from "react-router";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function App() {
   const { user, logout } = useAuth();
@@ -89,6 +90,7 @@ export default function App() {
               </div>
               
               <div className="flex items-center gap-4">
+                <ThemeToggle />
                 <Link to="/profile">
                   <Avatar className="size-8 cursor-pointer border border-border transition-opacity hover:opacity-80">
                     <AvatarImage src={user?.avatar_url || ""} />
