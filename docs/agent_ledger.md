@@ -88,3 +88,17 @@
   - `apps/frontend/src/main.tsx`: Setup React Router for the newly created pages
 - **Decision Logic:** Using `react-hook-form` and `zod` for the React components guarantees fast and safe data handling. Cast schemas to `any` in `zodResolver()` calls to bypass recent type mismatches between Zod 4.x and `@hookform/resolvers` 5.x.
 - **Result Status:** The frontend build cleanly succeeds.
+
+## [2026-07-20 13:27] - Task: Backend Auth Endpoints, SMTP Logic, and READMEs
+
+- **Objective:** Finalize the backend FastAPI authentication endpoints (`forgot-password`, `reset-password`, `verify-email`) and implement the `aiosmtplib` logic to send local test emails to Mailpit.
+- **Assumptions Declared:** `SMTP_HOST` points to Mailpit in `.env.development`. The frontend types needed regeneration to catch the newly added API endpoints.
+- **Modifications Matrix:**
+  - `apps/backend/features/auth/router.py`: Added the missing endpoints.
+  - `apps/backend/features/auth/service.py`: Added business logic for forgot password, reset password, verify email.
+  - `apps/backend/features/auth/repository.py`: Fixed a bug where nonexistent fields (`display_name`, `username`) were being populated on the `User` model, and added `mark_email_verified`.
+  - `apps/backend/features/email/service.py`: Rewrote the stub logger to use `aiosmtplib` and send real HTML emails using `EmailMessage`.
+  - `apps/backend/README.md` & `apps/frontend/README.md`: Documented setup and execution commands.
+  - `apps/backend/openapi.json` & `apps/frontend/src/api-types.ts`: Synced types.
+- **Decision Logic:** The backend auth logic is strictly segregated (Router -> Service -> Repository). Aiosmtplib is used to cleanly handle async SMTP requests to Mailpit, which intercepts them locally for UI inspection.
+- **Result Status:** The endpoints are fully wired, tested via imports, OpenAPI schema regenerated, and successfully committed to git.

@@ -37,3 +37,41 @@ If you need to manually dump the `openapi.json` file for the frontend to consume
 uv run python dump_openapi.py
 ```
 *(Make sure to run this whenever the API contract changes, so the frontend stays strictly typed).*
+
+## Environment Variables
+
+We separate configuration files:
+- `.env.example`: The template containing all required variable names (committed to git).
+- `.env`: The active development environment variables (ignored by git).
+- `.env.test`: The test environment configuration used during automated CI/CD and local test runs.
+
+To get started locally, copy the example:
+```bash
+cp .env.example .env
+```
+
+## Docker Configuration
+
+The backend is fully containerized using a multi-stage Dockerfile powered by `uv` for minimal footprint and maximum speed.
+
+### Building the Image
+```bash
+docker build -t digitalsecretary-backend .
+```
+
+### Running the Container
+To run the container and mount your active `.env` file:
+```bash
+docker run -p 8000:8000 --env-file .env digitalsecretary-backend
+```
+
+## Testing Mail Delivery
+
+We use **Mailpit** to catch and inspect emails locally without sending actual SMTP requests to the outside world. This guarantees safe automated testing and local debugging.
+
+1. Start the Mailpit service via the root docker-compose file:
+   ```bash
+   docker compose up -d
+   ```
+2. Any email sent by the backend will be intercepted.
+3. Open the Mailpit Web UI in your browser: [http://localhost:8025](http://localhost:8025) to view caught test emails (e.g. for registration or password resets).
