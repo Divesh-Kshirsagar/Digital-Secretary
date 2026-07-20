@@ -38,6 +38,22 @@ uv run python dump_openapi.py
 ```
 *(Make sure to run this whenever the API contract changes, so the frontend stays strictly typed).*
 
+## Admin Panel (SQLAdmin)
+
+We use `sqladmin` for the backend administrative interface, accessible at `/admin`. It is secured and restricted only to users with the `is_superuser` flag.
+
+### 1. Promoting a User to Superuser
+Since only superusers can log into the admin panel, you must first promote an existing user account.
+Make sure you have already registered an account (e.g., via the frontend or Swagger UI). Then, run the promotion script from the `apps/backend/` directory:
+```bash
+uv run python scripts/promote_superuser.py your_email@example.com
+```
+
+### 2. Accessing the Panel
+1. Ensure the development server is running (`uv run uvicorn main:app --reload`).
+2. Navigate to [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin).
+3. Log in using the same email and password as your frontend account.
+
 ## Environment Variables
 
 We separate configuration files:
