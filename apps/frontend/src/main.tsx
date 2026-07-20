@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
 import './index.css'
 
 import App from './App.tsx'
+import Dashboard from './features/dashboard/pages/Dashboard.tsx'
+import Profile from './features/profile/pages/Profile.tsx'
 import Login from './features/auth/pages/Login.tsx'
 import Register from './features/auth/pages/Register.tsx'
 import ForgotPassword from './features/auth/pages/ForgotPassword.tsx'
@@ -24,9 +26,12 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
 
-        {/* Protected Routes */}
+        {/* Protected Routes - App acts as Layout */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<App />} />
+          <Route element={<App />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
         </Route>
 
         {/* Default */}

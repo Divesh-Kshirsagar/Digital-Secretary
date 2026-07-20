@@ -1,11 +1,18 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Settings, Search, Menu, Plus } from "lucide-react";
+import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter } from "@/components/ui/sidebar";
+import { LayoutDashboard, Users, Settings, Search, Menu, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Link, Outlet } from "react-router";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 export default function App() {
+  const { user, logout } = useAuth();
+  
+  // Create a nice fallback from the user's name
+  const initials = user?.name ? user.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase() : "DS";
+
   return (
     <TooltipProvider>
       <SidebarProvider>
@@ -28,7 +35,7 @@ export default function App() {
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
-                      <SidebarMenuButton isActive tooltip="Dashboard">
+                      <SidebarMenuButton tooltip="Dashboard" render={<Link to="/dashboard" />}>
                         <LayoutDashboard className="size-4" />
                         <span>Dashboard</span>
                       </SidebarMenuButton>
@@ -57,6 +64,13 @@ export default function App() {
                 </SidebarGroupContent>
               </SidebarGroup>
             </SidebarContent>
+            
+            <SidebarFooter className="border-t border-border p-4">
+              <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-foreground hover:bg-muted" onClick={logout}>
+                <LogOut className="size-4 mr-2" />
+                Log out
+              </Button>
+            </SidebarFooter>
           </Sidebar>
 
           {/* Main Content Area */}
@@ -75,52 +89,17 @@ export default function App() {
               </div>
               
               <div className="flex items-center gap-4">
-                <Button size="sm" className="h-8 gap-2">
-                  <Plus className="size-3.5" />
-                  <span>New Project</span>
-                </Button>
-                <Avatar className="size-8 cursor-pointer">
-                  <AvatarImage src="https://github.com/shadcn.png" />
-                  <AvatarFallback className="bg-muted text-muted-foreground text-xs">DS</AvatarFallback>
-                </Avatar>
+                <Link to="/profile">
+                  <Avatar className="size-8 cursor-pointer border border-border transition-opacity hover:opacity-80">
+                    <AvatarImage src={user?.avatar_url || ""} />
+                    <AvatarFallback className="bg-muted text-foreground text-xs font-medium">{initials}</AvatarFallback>
+                  </Avatar>
+                </Link>
               </div>
             </header>
 
-            {/* Dashboard Content */}
-            <div className="flex-1 p-8 overflow-auto">
-              <div className="max-w-5xl mx-auto space-y-8">
-                <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-foreground">Dashboard</h1>
-                  <p className="text-sm text-muted-foreground mt-1">Overview of your active projects and tasks.</p>
-                </div>
-                
-                {/* Minimal Stat Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-card rounded-lg border border-border p-5 flex flex-col gap-1">
-                    <span className="text-sm font-medium text-muted-foreground">Active Projects</span>
-                    <span className="text-3xl font-semibold text-foreground">12</span>
-                  </div>
-                  <div className="bg-card rounded-lg border border-border p-5 flex flex-col gap-1">
-                    <span className="text-sm font-medium text-muted-foreground">Pending Tasks</span>
-                    <span className="text-3xl font-semibold text-foreground">34</span>
-                  </div>
-                  <div className="bg-card rounded-lg border border-border p-5 flex flex-col gap-1">
-                    <span className="text-sm font-medium text-muted-foreground">Team Members</span>
-                    <span className="text-3xl font-semibold text-foreground">8</span>
-                  </div>
-                </div>
-                
-                {/* Empty State / List Area placeholder */}
-                <div className="border border-border rounded-lg border-dashed p-12 flex flex-col items-center justify-center text-center">
-                  <div className="size-10 rounded-full bg-muted flex items-center justify-center mb-4">
-                    <LayoutDashboard className="size-5 text-muted-foreground" />
-                  </div>
-                  <h3 className="text-base font-medium text-foreground mb-1">No recent activity</h3>
-                  <p className="text-sm text-muted-foreground mb-4 max-w-sm">Projects and tasks you interact with will appear here. Get started by creating a new project.</p>
-                  <Button variant="outline" size="sm" className="h-8">Create Project</Button>
-                </div>
-              </div>
-            </div>
+            {/* Render matched child route (Dashboard or Profile) */}
+            <Outlet />
           </main>
         </div>
       </SidebarProvider>
