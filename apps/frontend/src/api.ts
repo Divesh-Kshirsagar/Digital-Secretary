@@ -5,4 +5,6 @@ import type { paths } from "./api-types";
 // VITE_API_URL handles environment separation between dev, test, and production.
 export const api = createClient<paths>({
   baseUrl: import.meta.env.VITE_API_URL,
+  // Ensure cookies are sent with every request
+  credentials: "include",
 });

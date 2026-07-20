@@ -6,6 +6,8 @@ from core.schemas import StandardResponse
 from .schemas import UserRead
 from .repository import UserRepository
 from .service import UserService
+from features.auth.dependencies import get_current_user
+from .models import User
 
 # Versioning built into the router prefix
 router = APIRouter(prefix="/api/v1/users", tags=["Users"])
@@ -14,18 +16,6 @@ def get_user_service(session: AsyncSession = Depends(get_db)) -> UserService:
     repo = UserRepository(session)
     return UserService(repo)
 
-# Mock dependency for getting current user ID (to be replaced by auth module)
-async def get_current_user_id() -> uuid.UUID:
-    # Stub returning a dummy UUID for now
-    return uuid.uuid7()
-
 @router.get("/me", response_model=StandardResponse[UserRead])
-async def get_current_user(
-    user_id: uuid.UUID = Depends(get_current_user_id),
-    service: UserService = Depends(get_user_service)
-):
-    user = await service.get_user(user_id)
-    if not user:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-        
-    return StandardResponse(data=UserRead.model_validate(user))
+async def get_me(current_user: User = Depends(get_current_user)):
+    return StandardResponse(data=UserRead.model_validate(current_user))

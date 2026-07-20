@@ -14,7 +14,6 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/swagger-login")
 
 async def get_current_user(
     request: Request,
-    token: str = Depends(oauth2_scheme),
     db: AsyncSession = Depends(get_db)
 ) -> User:
     credentials_exception = HTTPException(
@@ -23,6 +22,16 @@ async def get_current_user(
         headers={"WWW-Authenticate": "Bearer"},
     )
     
+    token = request.cookies.get("access_token")
+    if not token:
+        # Check authorization header as fallback
+        auth_header = request.headers.get("Authorization")
+        if auth_header and auth_header.startswith("Bearer "):
+            token = auth_header.split(" ")[1]
+        
+    if not token:
+        raise credentials_exception
+
     try:
         # FastAPI might get the token from Authorization header or we can allow cookies
         payload = tokens.decode_token(token)

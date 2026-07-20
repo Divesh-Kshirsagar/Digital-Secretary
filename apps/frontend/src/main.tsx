@@ -9,11 +9,14 @@ import Register from './features/auth/pages/Register.tsx'
 import ForgotPassword from './features/auth/pages/ForgotPassword.tsx'
 import ResetPassword from './features/auth/pages/ResetPassword.tsx'
 import VerifyEmail from './features/auth/pages/VerifyEmail.tsx'
+import { AuthProvider } from './features/auth/hooks/useAuth.tsx'
+import { ProtectedRoute } from './features/auth/components/ProtectedRoute.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
+      <AuthProvider>
+        <Routes>
         {/* Auth Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -22,12 +25,15 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/verify-email" element={<VerifyEmail />} />
 
         {/* Protected Routes */}
-        <Route path="/dashboard" element={<App />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<App />} />
+        </Route>
 
         {/* Default */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
-      </Routes>
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

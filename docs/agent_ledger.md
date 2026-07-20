@@ -102,3 +102,19 @@
   - `apps/backend/openapi.json` & `apps/frontend/src/api-types.ts`: Synced types.
 - **Decision Logic:** The backend auth logic is strictly segregated (Router -> Service -> Repository). Aiosmtplib is used to cleanly handle async SMTP requests to Mailpit, which intercepts them locally for UI inspection.
 - **Result Status:** The endpoints are fully wired, tested via imports, OpenAPI schema regenerated, and successfully committed to git.
+
+## [2026-07-20 14:00] - Task: Dockerization, Testing Infrastructure, and CI/CD
+
+- **Objective:** Separate environment variables securely, create a backend Docker configuration, document test methodologies, and establish CI/CD automated test pipelines.
+- **Assumptions Declared:** Pytest suites will be used for testing. `uv` will handle dependency caching inside GitHub actions and Docker.
+- **Modifications Matrix:**
+  - `apps/backend/Dockerfile` & `apps/backend/.dockerignore`: Created production-grade slim multi-stage build.
+  - `apps/backend/README.md`: Documented Docker usage, Environment configuration, and Mailpit testing flows.
+  - `.env.development` split into `apps/backend/.env`, `apps/backend/.env.example`, `apps/frontend/.env.example`.
+  - `apps/backend/core/config.py`: Changed `env_file` loader to `.env`.
+  - `docs/docs/users/TEST.md`: Outlined E2E, Integration, and Penetration tests strategies (including Mailpit automated verifications).
+  - `tests/`: Scaffolded directories and initial `pytest` tests for auth, e2e, and security.
+  - `.git/hooks/pre-push`: Added script to abort push if backend `pytest` via `uv` fails using `.env.test`.
+  - `.github/workflows/test.yml`: Added GitHub Action pulling PostgreSQL and Mailpit service containers to run full tests.
+- **Decision Logic:** Strict environmental separation (using `.env.test` for CI/CD and pre-push hooks) ensures that automated tests don't corrupt development databases. Using Mailpit within the GitHub Actions service runner guarantees E2E capabilities identical to local dev.
+- **Result Status:** Everything is cleanly separated, hooked into Git, documented, and successfully committed.
