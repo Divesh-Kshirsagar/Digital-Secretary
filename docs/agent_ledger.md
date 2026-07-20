@@ -1,0 +1,71 @@
+## [2026-07-19 23:04] - Task: Define User Models and Features Specification
+
+- **Objective:** Document the specification for user models, establishing boundaries around identity, authentication, membership, permissions, preferences, and notifications.
+- **Assumptions Declared:** Assumed Better Auth handles all authentication data and FastAPI remains the source of truth for authorization.
+- **Modifications Matrix:** 
+  - Created `docs/docs/users/0001-user-models-and-features.md`
+  - Modified `docs/docs/users/README.md`
+- **Decision Logic:** Separated the user entity from authentication, permissions, and business objects (like projects/subscriptions) to keep the `User` model minimal and maintain clear bounded contexts. Onboarding state was added to the user model to track new user workflows as explicitly requested. Followed architectural guidelines to create a numbered migration-style file `0001-user-models-and-features.md` while also directly updating the requested `README.md` spec.
+- **Result Status:** Documentation successfully created and updated.
+
+## [2026-07-19 23:20] - Task: Adopt Feature-First Architecture and Re-plan Users Feature
+
+- **Objective:** Adjust the implementation plan to strictly use a business domain (feature-first) architecture instead of a technical layer architecture, and record this as a durable architectural constraint.
+- **Assumptions Declared:** Each feature (like `users`) must be entirely self-contained with its own models, schemas, repositories, services, and routers (backend), and hooks, components, and pages (frontend). `core/` (backend) and `lib/` (frontend) are reserved solely for shared base configuration (like db engines).
+- **Modifications Matrix:**
+  - Updated `implementation_plan.md` artifact (rejected/re-created).
+  - Appended to `.agent-context.md` Stable Architecture Requirements Log.
+- **Decision Logic:** Layered architectures do not scale well for this project's vision. A feature-first approach (e.g. `features/users/models.py` instead of `models/users.py`) allows each domain to be cleanly isolated and split into sub-domains (like `billing/subscriptions`, `billing/invoices`) as complexity grows, without affecting unrelated systems.
+- **Result Status:** Implementation plan fully revised to match the user's explicit folder structure and `.agent-context.md` updated with the constraint.
+
+## [2026-07-19 23:34] - Task: Backend Architecture Standards & Local Postgres setup
+
+- **Objective:** Establish the comprehensive 25-point backend architecture standard, configure local Postgres via Docker, and configure environment separation.
+- **Assumptions Declared:** The project will rely heavily on UUIDv7, strict Layering (Router -> Service -> Repository), soft deletes, cursor pagination, and standard API responses `{data, meta, error}`.
+- **Modifications Matrix:**
+  - Created `docs/docs/backend/0001-backend-standards.md`
+  - Created `docker-compose.yml` for PostgreSQL 16
+  - Created `.env.development`
+  - Updated `.agent-context.md` Stable Architecture Requirements Log
+- **Decision Logic:** Recorded the 25 strict rules in an Architecture Decision document to keep `.agent-context.md` clean while ensuring future AI agents understand the hard constraints (UUIDv7, No business logic in React, Audit Logging, etc.). Separated dev DB to Docker-compose to ensure environment parity without polluting the host machine.
+- **Result Status:** Standards documented and infrastructure configuration files created.
+
+## [2026-07-19 23:38] - Task: Scaffold Backend Models & Apply Migrations
+
+- **Objective:** Create the initial backend feature structure and apply the first `users` migration to the database.
+- **Assumptions Declared:** Used port `5433` for local postgres to avoid conflicts with host postgres. UUIDv7 natively supported via standard `uuid.uuid7()` from Python 3.13+.
+- **Modifications Matrix:**
+  - Modified `docker-compose.yml`, `.env.development`, `apps/backend/core/config.py` (Port 5433 fallback).
+  - Created `apps/backend/core/database.py`, `apps/backend/core/schemas.py`.
+  - Created `apps/backend/features/users/` (models, schemas, repository, service, router).
+  - Created `apps/backend/main.py`
+  - Initialized and configured Alembic in `apps/backend/migrations/`
+- **Decision Logic:** Set up `CoreModel` matching the soft delete and UUIDv7 constraints. Established strict `Router -> Service -> Repository` boundaries. Fired up Postgres and successfully ran Alembic upgrade to sync the models to the schema.
+- **Result Status:** Backend scaffolded, running, and `users` table successfully created in PostgreSQL via Alembic.
+
+## [2026-07-19 23:43] - Task: Frontend OpenAPI & Environment Scaffolding
+
+- **Objective:** Apply frontend configuration for type-safe API calls using OpenAPI, React Query, and environment variable separation across `dev`, `test`, and `prod`.
+- **Assumptions Declared:** `VITE_API_URL` will be used as the base URL for the API client, routing to `/api` in dev which proxy passes to port 8000.
+- **Modifications Matrix:**
+  - Dumped `openapi.json` from FastAPI backend.
+  - Generated `src/api-types.ts` via `openapi-typescript`.
+  - Created `.env.development`, `.env.test`, `.env.production` in `apps/frontend/`.
+  - Modified `vite.config.ts` to include the proxy to `127.0.0.1:8000`.
+  - Created `apps/frontend/src/api.ts` wrapping `openapi-fetch` with `import.meta.env.VITE_API_URL`.
+  - Created `apps/frontend/src/features/users/api/use-current-user.ts` (React Query hook).
+- **Decision Logic:** `openapi-fetch` provides the most lightweight and purely type-safe wrapper over `fetch` without generating bulky class methods. React Query handles the state and caching of these requests. By extracting the environment variables properly, the build output is perfectly separated.
+- **Result Status:** Frontend API client and environment successfully scaffolded.
+
+## [2026-07-19 23:51] - Task: Tailwind v4 & Shadcn UI Configuration
+
+- **Objective:** Initialize Tailwind CSS v4 and Shadcn UI properly, configuring the components folder alias and preserving the user's custom CSS colors.
+- **Assumptions Declared:** User relies on custom `oklch` brand variables and a specific `.dark` mode block within `index.css`. Shadcn utilizes `lucide-react` for the icon library.
+- **Modifications Matrix:**
+  - Added `@tailwindcss/vite` and `tailwindcss` as dependencies.
+  - Modified `vite.config.ts` to load the tailwind plugin and resolve the `@` alias.
+  - Modified `tsconfig.app.json` to properly alias the `@` path.
+  - Ran `shadcn init` to generate `components.json` and install `lib/utils.ts`.
+  - Triggered Shadcn to add the base structural components: Sidebar, Button, Card, Dropdown-Menu, Avatar, Separator.
+- **Decision Logic:** Followed the Shadcn UI guidelines (`SKILL.md`). Tailwind v4 requires the Vite plugin approach. The shadcn initialization intelligently retained the user's custom variables in `index.css` by merely appending the `@theme inline` block.
+- **Result Status:** Tailwind CSS v4 and Shadcn UI are fully configured and functional.
