@@ -1,9 +1,25 @@
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from core.database import engine
 from core.schemas import StandardResponse
+from core.admin import setup_admin
 from features.users.router import router as users_router
 from features.auth.router import router as auth_router
 
-app = FastAPI(title="DigitalSecretary API", version="1.0.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+
+app = FastAPI(
+    title="Digital Secretary API",
+    description="Backend API for Digital Secretary",
+    version="0.1.0",
+    lifespan=lifespan
+)
+
+# Set up SQLAdmin
+setup_admin(app, engine)
 
 # Mount Feature Routers
 app.include_router(users_router)

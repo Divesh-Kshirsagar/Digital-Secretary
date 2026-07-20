@@ -24,6 +24,10 @@ class User(CoreModel):
     onboarding_completed: Mapped[bool] = mapped_column(Boolean, default=False)
     onboarding_step: Mapped[str | None] = mapped_column(String, nullable=True)
     
+    is_superuser: Mapped[bool] = mapped_column(Boolean, default=False)
+    # TODO: Configure is_staff access levels and UI permissions later
+    is_staff: Mapped[bool] = mapped_column(Boolean, default=False)
+    
     preference: Mapped["UserPreference"] = relationship("UserPreference", back_populates="user", uselist=False)
 
 class UserPreference(CoreModel):

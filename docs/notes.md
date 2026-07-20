@@ -1,0 +1,2 @@
+1. Currently the status isnt wired perfectly we need to wire that up.
+2. Also the subscritption needs to be reselient. as currently it is not that wired up meaning in every new feature added we need a wall to make sure that we will just edit that.

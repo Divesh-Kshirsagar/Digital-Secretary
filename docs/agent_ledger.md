@@ -130,3 +130,32 @@
   - `apps/frontend/src/main.tsx`: Nested `/dashboard` and `/profile` routes safely within the `<App />` layout under `<ProtectedRoute />`.
 - **Decision Logic:** Instead of manually inserting a top navigation header and sidebar on every protected route page, `App.tsx` behaves as a React Router Layout. The application now features an empty Dashboard matching the user's immediate aesthetic instructions while setting up the architectural skeleton for real feature integration.
 - **Result Status:** Build verified via `tsc` and `vite build`. Successfully committed.
+
+## [2026-07-20 22:20] - Task: Native Theme Toggle Configuration
+
+- **Objective:** Introduce a native DropdownMenu theme toggle (Light, Dark, System) rather than forcing dark mode globally on the HTML tag.
+- **Assumptions Declared:** Used a traditional React Context `ThemeProvider` that intercepts `localStorage` and system media queries to attach `dark` or `light` classes to the `documentElement`.
+- **Modifications Matrix:**
+  - `apps/frontend/src/components/ThemeProvider.tsx`: Built custom Theme context.
+  - `apps/frontend/src/components/ThemeToggle.tsx`: Built Shadcn UI DropdownMenu utilizing `lucide-react` Sun/Moon icons for toggling.
+  - `apps/frontend/src/main.tsx`: Wrapped `<BrowserRouter>` inside the `<ThemeProvider>`.
+  - `apps/frontend/src/App.tsx`: Mounted the `<ThemeToggle />` widget in the top navigation header next to the user Avatar.
+- **Decision Logic:** The user explicitly requested a toggle over a static configuration. Implemented Shadcn's robust toggle logic but updated it to use the new `@base-ui/react` `render` prop paradigm for `DropdownMenuTrigger` instead of `asChild`. 
+- **Result Status:** Successfully implemented, tested via Vite build, and committed to git.
+
+## [2026-07-20 22:50] - Task: SQLAdmin Implementation
+
+- **Objective:** Integrate `sqladmin` into the FastAPI backend for a feature-rich admin panel, including superuser and staff roles.
+- **Assumptions Declared:** 
+  - `sqladmin` will use a custom `AuthenticationBackend` (`AdminAuth`) to ensure only superusers can access it. 
+  - Model Views will be decentralized into each feature's `admin.py` to adhere to the strict Feature-First domain-driven architecture.
+- **Modifications Matrix:**
+  - `apps/backend/features/users/models.py`: Added `is_superuser` and `is_staff` to `User`.
+  - `apps/backend/migrations/versions/41931bee0dec_add_is_superuser_and_is_staff_to_users.py`: Generated and fixed Alembic migration.
+  - `apps/backend/core/admin.py`: Created `setup_admin` and `AdminAuth` for SQLAdmin setup.
+  - `apps/backend/features/users/admin.py`: Defined `UserAdmin` and `UserPreferenceAdmin`.
+  - `apps/backend/main.py`: Initialized SQLAdmin during FastAPI app setup.
+  - `tests/integration/test_admin.py`: Wrote integration test ensuring unauthenticated users redirect to login.
+  - `docs/docs/backend/0002-sqladmin-implementation.md`: Documented architectural decision.
+- **Decision Logic:** `sqladmin` provides an immediate, robust CRUD interface with minimal overhead. The logic distributes ModelView definitions across features (`features/users/admin.py`) rather than a centralized location to maintain architectural boundaries. `AdminAuth` secures it by checking against `is_superuser` via the existing `auth_repo` logic.
+- **Result Status:** Implemented, Alembic migrations successfully applied, and integration test passed.
