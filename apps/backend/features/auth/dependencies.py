@@ -1,6 +1,8 @@
 from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 import uuid
 import jwt
 
@@ -42,7 +44,10 @@ async def get_current_user(
     except Exception:
         raise credentials_exception
         
-    user = await db.get(User, user_id)
+    stmt = select(User).options(selectinload(User.preference)).where(User.id == user_id)
+    result = await db.execute(stmt)
+    user = result.scalar_one_or_none()
+    
     if user is None:
         raise credentials_exception
     

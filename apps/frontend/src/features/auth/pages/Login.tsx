@@ -4,12 +4,14 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AuthLayout } from "../components/AuthLayout";
 import { loginSchema, type LoginFormValues } from "../schemas";
+import { useAuth } from "../hooks/useAuth";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { checkAuth } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -36,6 +38,7 @@ export default function Login() {
         return;
       }
 
+      await checkAuth();
       navigate("/dashboard");
     } catch {
       setServerError("Something went wrong. Please try again.");

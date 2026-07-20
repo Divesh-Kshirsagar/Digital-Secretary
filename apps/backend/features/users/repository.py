@@ -2,6 +2,7 @@ import uuid
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from .models import User, UserPreference
 
 class UserRepository:
@@ -9,6 +10,6 @@ class UserRepository:
         self.session = session
 
     async def get_user_by_id(self, user_id: uuid.UUID) -> Optional[User]:
-        stmt = select(User).where(User.id == user_id, User.is_deleted == False)
+        stmt = select(User).options(selectinload(User.preference)).where(User.id == user_id, User.is_deleted == False)
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
