@@ -69,3 +69,22 @@
   - Triggered Shadcn to add the base structural components: Sidebar, Button, Card, Dropdown-Menu, Avatar, Separator.
 - **Decision Logic:** Followed the Shadcn UI guidelines (`SKILL.md`). Tailwind v4 requires the Vite plugin approach. The shadcn initialization intelligently retained the user's custom variables in `index.css` by merely appending the `@theme inline` block.
 - **Result Status:** Tailwind CSS v4 and Shadcn UI are fully configured and functional.
+
+## [2026-07-20 13:17] - Task: Native Authentication Implementation (Frontend UI)
+
+- **Objective:** Build out the React frontend pages and forms for native FastAPI authentication.
+- **Assumptions Declared:** Mailpit is used for local email capture to prevent accidental testing emails. Zod v4 and hookform-resolvers mismatch requires typing workarounds but maintains runtime validation.
+- **Modifications Matrix:**
+  - `docker-compose.yml`: Added Mailpit service
+  - `.env.development`: Set SMTP configuration to route to Mailpit
+  - `apps/frontend/package.json`: Added `react-hook-form`, `zod`, `@hookform/resolvers`
+  - `apps/frontend/src/features/auth/schemas.ts`: Added Zod schemas
+  - `apps/frontend/src/features/auth/components/AuthLayout.tsx`: Common layout
+  - `apps/frontend/src/features/auth/pages/Login.tsx`: Login page
+  - `apps/frontend/src/features/auth/pages/Register.tsx`: Register page
+  - `apps/frontend/src/features/auth/pages/ForgotPassword.tsx`: Forgot Password page
+  - `apps/frontend/src/features/auth/pages/ResetPassword.tsx`: Reset Password page
+  - `apps/frontend/src/features/auth/pages/VerifyEmail.tsx`: Verify Email page
+  - `apps/frontend/src/main.tsx`: Setup React Router for the newly created pages
+- **Decision Logic:** Using `react-hook-form` and `zod` for the React components guarantees fast and safe data handling. Cast schemas to `any` in `zodResolver()` calls to bypass recent type mismatches between Zod 4.x and `@hookform/resolvers` 5.x.
+- **Result Status:** The frontend build cleanly succeeds.

@@ -10,9 +10,16 @@ services:
       POSTGRES_DB: digitalsecretary
     ports:
       - "5433:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: digitalsecretary-mailpit
+    ports:
+      - "1025:1025"  # SMTP — point your app here
+      - "8025:8025"  # Web UI — view caught emails at http://localhost:8025
     restart: unless-stopped
 
 volumes:
