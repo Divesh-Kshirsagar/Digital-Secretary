@@ -22,8 +22,8 @@ async def _send_email(to_email: str, subject: str, html_content: str) -> None:
             message,
             hostname=settings.SMTP_HOST,
             port=settings.SMTP_PORT,
-            username=settings.SMTP_USERNAME,
-            password=settings.SMTP_PASSWORD,
+            username=settings.SMTP_USERNAME or None,
+            password=settings.SMTP_PASSWORD or None,
             use_tls=settings.SMTP_USE_TLS
         )
         logger.info(f"Email sent successfully to {to_email}")

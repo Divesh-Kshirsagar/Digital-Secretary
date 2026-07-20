@@ -796,3 +796,121 @@ This is useful for:
 - Debugging
 
 It is much easier to add from day one than to retrofit later, because every write path can emit audit events consistently. It also aligns well with your philosophy that the backend is the authoritative source of truth.
+
+---
+
+# API Reference
+
+The following endpoints manage User Identity and Authentication in the system.
+
+## Auth Endpoints (`/api/v1/auth`)
+
+### 1. Register User
+- **POST** `/api/v1/auth/register`
+- **Description**: Creates a new user with an email and password identity. Sends a verification email.
+- **Request Body**:
+  ```json
+  {
+    "name": "User Name",
+    "email": "user@example.com",
+    "password": "SecurePassword123!"
+  }
+  ```
+- **Response** (200 OK):
+  ```json
+  {
+    "message": "Registration successful. Please check your email to verify."
+  }
+  ```
+
+### 2. Login
+- **POST** `/api/v1/auth/login`
+- **Description**: Authenticates a user and establishes a session. Sets `HttpOnly` cookies (`access_token`, `refresh_token`).
+- **Request Body**:
+  ```json
+  {
+    "email": "user@example.com",
+    "password": "SecurePassword123!"
+  }
+  ```
+- **Response** (200 OK):
+  ```json
+  {
+    "message": "Login successful"
+  }
+  ```
+
+### 3. Forgot Password
+- **POST** `/api/v1/auth/forgot-password`
+- **Description**: Requests a password reset link to be sent to the user's email.
+- **Request Body**:
+  ```json
+  {
+    "email": "user@example.com"
+  }
+  ```
+- **Response** (200 OK):
+  ```json
+  {
+    "message": "If that email exists, a password reset link has been sent."
+  }
+  ```
+
+### 4. Reset Password
+- **POST** `/api/v1/auth/reset-password`
+- **Description**: Submits a new password using a token received via email.
+- **Request Body**:
+  ```json
+  {
+    "token": "token-received-in-email",
+    "new_password": "NewSecurePassword123!"
+  }
+  ```
+- **Response** (200 OK):
+  ```json
+  {
+    "message": "Password successfully reset."
+  }
+  ```
+
+### 5. Verify Email
+- **POST** `/api/v1/auth/verify-email`
+- **Description**: Verifies a user's email address using a token.
+- **Request Body**:
+  ```json
+  {
+    "token": "token-received-in-email"
+  }
+  ```
+- **Response** (200 OK):
+  ```json
+  {
+    "message": "Email successfully verified."
+  }
+  ```
+
+## Users Endpoints (`/api/v1/users`)
+
+### 1. Get Current User
+- **GET** `/api/v1/users/me`
+- **Description**: Returns the profile information for the currently authenticated user based on session context.
+- **Response** (200 OK):
+  ```json
+  {
+    "data": {
+      "id": "019f7e8b-dbfb-71a6-9f53-07b53e0f4339",
+      "name": "User Name",
+      "email": "user@example.com",
+      "avatar_url": null,
+      "status": "ACTIVE",
+      "default_organization_id": null,
+      "onboarding_completed": false,
+      "onboarding_step": 0,
+      "created_at": "2026-07-20T08:03:26.586Z",
+      "updated_at": "2026-07-20T08:03:26.586Z"
+    },
+    "error": null,
+    "meta": null
+  }
+  ```
+
