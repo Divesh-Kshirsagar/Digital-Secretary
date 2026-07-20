@@ -2,7 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException, status
 from . import repository, passwords, sessions, verification
 from features.email import service as email_service
-from .schemas import UserRegisterReq, UserLoginReq
+from .schemas import UserRegisterReq, UserLoginReq, ForgotPasswordReq, ResetPasswordReq, VerifyEmailReq
 import uuid
 
 async def register_user(db: AsyncSession, req: UserRegisterReq) -> dict:
@@ -45,3 +45,32 @@ async def login_user(
     )
     
     return refresh_token, str(user.id), user.id
+
+async def forgot_password(db: AsyncSession, req: ForgotPasswordReq) -> dict:
+    user = await repository.get_user_by_email(db, req.email)
+    if user:
+        token = await verification.create_password_reset_token(db, user.id)
+        await email_service.send_password_reset_email(user.email, token)
+    # Always return success to prevent email enumeration
+    return {"message": "If that email exists, a password reset link has been sent."}
+
+async def reset_password(db: AsyncSession, req: ResetPasswordReq) -> dict:
+    token_record = await verification.get_valid_password_reset_token(db, req.token)
+    if not token_record:
+        raise HTTPException(status_code=400, detail="Invalid or expired reset token")
+        
+    hashed_pw = passwords.get_password_hash(req.new_password)
+    await repository.update_password(db, token_record.user_id, hashed_pw)
+    await verification.mark_password_reset_used(db, token_record.id)
+    
+    return {"message": "Password successfully reset."}
+
+async def verify_email(db: AsyncSession, req: VerifyEmailReq) -> dict:
+    token_record = await verification.get_valid_email_verification_token(db, req.token)
+    if not token_record:
+        raise HTTPException(status_code=400, detail="Invalid or expired verification token")
+        
+    await repository.mark_email_verified(db, token_record.user_id)
+    await verification.mark_email_verification_used(db, token_record.id)
+    
+    return {"message": "Email successfully verified."}

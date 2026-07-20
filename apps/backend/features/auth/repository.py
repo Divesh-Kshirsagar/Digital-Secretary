@@ -26,9 +26,7 @@ async def create_user_with_password(
     # 1. Create User
     new_user = User(
         email=email,
-        name=name,
-        display_name=name,
-        username=email.split("@")[0]
+        name=name
     )
     db.add(new_user)
     await db.flush() # flush to get new_user.id
@@ -56,4 +54,16 @@ async def update_password(db: AsyncSession, user_id: uuid.UUID, new_hashed_passw
     
     if identity:
         identity.password_hash = new_hashed_password
+        await db.commit()
+
+async def mark_email_verified(db: AsyncSession, user_id: uuid.UUID) -> None:
+    stmt = select(AuthIdentity).where(
+        AuthIdentity.user_id == user_id,
+        AuthIdentity.provider == "password"
+    )
+    result = await db.execute(stmt)
+    identity = result.scalar_one_or_none()
+    
+    if identity:
+        identity.is_verified = True
         await db.commit()

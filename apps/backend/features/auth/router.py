@@ -83,12 +83,14 @@ async def logout(request: Request, response: Response, db: AsyncSession = Depend
     response.delete_cookie("refresh_token")
     return {"message": "Logged out successfully"}
 
-@router.get("/me")
-async def get_me(current_user: User = Depends(get_current_user)):
-    return {
-        "id": current_user.id,
-        "email": current_user.email,
-        "name": current_user.name,
-        "display_name": current_user.display_name,
-        "is_active": current_user.is_active
-    }
+@router.post("/forgot-password", response_model=schemas.MessageResponse)
+async def forgot_password(req: schemas.ForgotPasswordReq, db: AsyncSession = Depends(get_db)):
+    return await service.forgot_password(db, req)
+
+@router.post("/reset-password", response_model=schemas.MessageResponse)
+async def reset_password(req: schemas.ResetPasswordReq, db: AsyncSession = Depends(get_db)):
+    return await service.reset_password(db, req)
+
+@router.post("/verify-email", response_model=schemas.MessageResponse)
+async def verify_email(req: schemas.VerifyEmailReq, db: AsyncSession = Depends(get_db)):
+    return await service.verify_email(db, req)
