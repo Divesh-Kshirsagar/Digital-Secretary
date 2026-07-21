@@ -28,8 +28,8 @@ export function LimitGuard({ featureSlug, currentUsage, children }: LimitGuardPr
         <AlertTitle>Limit Reached</AlertTitle>
         <AlertDescription className="flex items-center justify-between mt-2">
           <span>You have reached the maximum limit for this resource.</span>
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/settings/billing">Upgrade</Link>
+          <Button variant="outline" size="sm" render={<Link to="/settings/billing" />}>
+            Upgrade
           </Button>
         </AlertDescription>
       </Alert>

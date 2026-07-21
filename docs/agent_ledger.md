@@ -251,3 +251,15 @@
   - `apps/frontend/src/main.tsx` & `App.tsx`: Mounted the provider and route.
 - **Decision Logic:** Used declarative frontend guards (`FeatureGuard`) to cleanly hide pro UI from free users without cluttering business logic. The `BillingSettings` page explicitly calls out manual admin intervention as per MVP requirements.
 - **Result Status:** Frontend billing state is connected, rendering, and secured by declarative components.
+
+## [2026-07-21 16:00] - Task: Seed Billing DB & Finalize Branch
+
+- **Objective:** Fix frontend stubs by seeding actual DB plans, auto-assigning free plans, and finalizing the branch.
+- **Assumptions Declared:** Existing users without plans will display "No Active Plan", while newly registered users receive a DB-driven free subscription automatically.
+- **Modifications Matrix:**
+  - `apps/backend/scripts/seed_billing.py`: Created and executed DB seeder for "free" and "pro" plans.
+  - `apps/backend/features/auth/service.py`: Updated `register_user` to automatically construct `Customer` and `Subscription` referencing the free plan.
+  - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Removed the static "Free Plan" fallback.
+  - `docs/todo.md` & `docs/requirements.md`: Cleared tracking files per branch completion rules.
+- **Decision Logic:** Instead of maintaining a fake frontend state, it is structurally cleaner to assign a real row in `subscriptions` for a free plan so the UI code can trust the backend implicitly. This also gives the admin an existing record to modify when "upgrading" the user.
+- **Result Status:** Seed script executed successfully. UI updated. Branch cleanup complete.

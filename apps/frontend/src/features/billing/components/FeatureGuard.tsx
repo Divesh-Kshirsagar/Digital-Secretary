@@ -36,8 +36,8 @@ export function FeatureGuard({ featureSlug, children, fallback, showUpgradePromp
         <p className="text-sm text-muted-foreground mb-4 max-w-sm">
           Upgrade your plan to unlock this feature and take your workspace to the next level.
         </p>
-        <Button asChild>
-          <Link to="/settings/billing">Upgrade Plan</Link>
+        <Button render={<Link to="/settings/billing" />}>
+          Upgrade Plan
         </Button>
       </div>
     );

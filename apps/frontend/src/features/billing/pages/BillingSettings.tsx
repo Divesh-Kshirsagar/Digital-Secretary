@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useBilling } from "../hooks/useBilling";
 import { getPlans } from "../api";
-import { components } from "@/api-types";
+import type { components } from "@/api-types";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Building, CreditCard } from "lucide-react";
@@ -16,7 +16,7 @@ export default function BillingSettings() {
 
   useEffect(() => {
     getPlans().then(p => {
-      setPlans(p);
+      setPlans(p || []);
       setPlansLoading(false);
     }).catch(e => {
       console.error(e);
@@ -48,7 +48,7 @@ export default function BillingSettings() {
             <div>
               <p className="text-sm font-medium text-muted-foreground mb-1">Current Plan</p>
               <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-bold">{currentPlan?.name || "Free Plan"}</h2>
+                <h2 className="text-2xl font-bold">{currentPlan?.name || "No Active Plan"}</h2>
                 {subscription?.status === "ACTIVE" && (
                   <Badge variant="default" className="bg-green-500/10 text-green-600 hover:bg-green-500/20 border-green-500/20">Active</Badge>
                 )}

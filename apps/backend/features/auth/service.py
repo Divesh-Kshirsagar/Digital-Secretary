@@ -15,6 +15,24 @@ async def register_user(db: AsyncSession, req: UserRegisterReq) -> dict:
     hashed_pw = passwords.get_password_hash(req.password)
     user = await repository.create_user_with_password(db, req.email, req.name, hashed_pw)
     
+    # Assign Free Plan by default
+    from features.billing.models import Customer, Subscription, SubscriptionStatus, Plan
+    from sqlalchemy import select
+    stmt = select(Plan).where(Plan.slug == "free")
+    result = await db.execute(stmt)
+    free_plan = result.scalar_one_or_none()
+    if free_plan:
+        customer = Customer(user_id=user.id, email=user.email)
+        db.add(customer)
+        await db.flush()
+        
+        subscription = Subscription(
+            customer_id=customer.id,
+            plan_id=free_plan.id,
+            status=SubscriptionStatus.ACTIVE
+        )
+        db.add(subscription)
+    
     token = await verification.create_email_verification_token(db, user.id)
     await email_service.send_verification_email(user.email, token)
     

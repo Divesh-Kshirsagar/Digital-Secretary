@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { getEntitlements, getSubscription } from "../api";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
-import { components } from "@/api-types";
+import type { components } from "@/api-types";
 type Entitlements = components["schemas"]["EntitlementsRead"];
 type Subscription = components["schemas"]["SubscriptionRead"];
 
@@ -37,8 +37,8 @@ export function BillingProvider({ children }: { children: React.ReactNode }) {
         getEntitlements(),
         getSubscription()
       ]);
-      setEntitlements(entData);
-      setSubscription(subData);
+      setEntitlements(entData || null);
+      setSubscription(subData || null);
     } catch (e) {
       console.error("Failed to load billing state", e);
     } finally {
