@@ -1,16 +1,15 @@
 # Project TODOs
 
 ## Billing Domain
-- [ ] 1. Define the billing domain (plans, features, subscriptions, entitlements).
+- [ ] 1. Define the billing domain models with expanded fields (Plans stored in DB).
 - [ ] 2. Create database schema and Alembic migrations.
-- [ ] 3. Build repositories and services.
-- [ ] 4. Implement read APIs (`/plans`, `/subscription`, `/features`).
-- [ ] 5. Integrate Stripe Checkout.
-- [ ] 6. Implement webhook verification and synchronization.
-- [ ] 7. Build the Billing settings page.
-- [ ] 8. Integrate the Stripe Billing Portal.
-- [ ] 9. Enforce entitlements in the permission engine.
-- [ ] 10. Add usage-based limits and trials (future).
+- [ ] 3. Build robust repositories and highly secure Entitlement services.
+- [ ] 4. Implement SQLAdmin views for manual plan approval and subscription assignment.
+- [ ] 5. Implement read APIs (`/plans`, `/subscription`, `/entitlements`).
+- [ ] 6. Build the backend authorization guards to strictly enforce features.
+- [ ] 7. Build the Billing settings page and Request Upgrade flow.
+- [ ] 8. Enforce frontend UI entitlements using `BillingProvider`, `FeatureGuard`, and `LimitGuard`.
+- [ ] 9. Setup rigorous automated testing for entitlement boundaries.
 
 ## Future Features
 - [ ] Build out the backend `Organization` models (including schema, repo, service, and router).

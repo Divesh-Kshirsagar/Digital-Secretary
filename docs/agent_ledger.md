@@ -178,3 +178,14 @@
   - `docs/requirements.md`: Populated with concrete acceptance criteria.
 - **Decision Logic:** Documented the requirements in the branch working file `docs/requirements.md` so that future agents and branch developers adhere to the exact decoupling, plan mapping, and UI guardrail rules established in the architecture plan.
 - **Result Status:** PRD requirements successfully defined.
+
+## [2026-07-21 11:14] - Task: Refine Billing Architecture & Security Measures
+
+- **Objective:** Update the billing architecture to mandate database-stored plans, explicit field definitions, robust backend protection, and manual admin-based subscription approvals instead of Stripe integration.
+- **Assumptions Declared:** Payment processing (Stripe) is deferred. Security and entitlement resilience take absolute priority. Plans must be dynamic and stored in the database.
+- **Modifications Matrix:**
+  - `docs/docs/billing/0001-billing-architecture.md`: Rewritten to show expanded entity fields, remove Stripe, and emphasize backend protection and SQLAdmin approval.
+  - `docs/requirements.md`: Updated acceptance criteria to mandate DB plans and admin-based approvals.
+  - `docs/todo.md`: Replaced Stripe checkout/webhook tasks with SQLAdmin integration and rigorous security testing.
+- **Decision Logic:** Hardcoding plans isn't scalable for an uncertain future pricing model, so we shifted Plans to the database. Moving Stripe out of the MVP allows extreme focus on the Entitlement layer's resilience and security. Admin views will serve as the gateway for subscription management in the interim.
+- **Result Status:** Architecture and PRD updated for higher resilience and deferred payment processing.
