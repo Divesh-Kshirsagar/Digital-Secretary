@@ -201,3 +201,16 @@
   - `docs/todo.md`: Marked step 1 and 2 as completed.
 - **Decision Logic:** Strictly followed the expanded field requirements from the architecture plan. All billing relations strictly map correctly with foreign keys enforcing referential integrity. Migrated database to ensure it's in sync.
 - **Result Status:** Schema deployed and database migrated.
+
+## [2026-07-21 12:20] - Task: Implement Billing Repositories, Services, and Admin UI
+
+- **Objective:** Create the data access layer, business logic layer (EntitlementService), and SQLAdmin views for the billing feature.
+- **Assumptions Declared:** The admin UI serves as the manual gateway for subscription assignments until a payment gateway is integrated. Entitlements are heavily protected and fail-closed.
+- **Modifications Matrix:**
+  - `apps/backend/features/billing/schemas.py`: Created Pydantic schemas for data validation and output.
+  - `apps/backend/features/billing/repository.py`: Built data access routines for plans, customers, and active subscriptions.
+  - `apps/backend/features/billing/service.py`: Centralized business logic via `EntitlementService` and `BillingService`.
+  - `apps/backend/features/billing/admin.py`: Developed `ModelView` classes for managing billing models manually.
+  - `apps/backend/core/admin.py`: Registered new billing views in SQLAdmin.
+- **Decision Logic:** Decoupled business logic from routes into  so that authorization can be universally enforced and queried server-side via . Admin UI is connected to bypass complex stripe flows for the MVP.
+- **Result Status:** Internal logic layer and admin gateway constructed.

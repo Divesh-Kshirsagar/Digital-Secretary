@@ -3,8 +3,8 @@
 ## Billing Domain
 - [x] 1. Define the billing domain models with expanded fields (Plans stored in DB).
 - [x] 2. Create database schema and Alembic migrations.
-- [ ] 3. Build robust repositories and highly secure Entitlement services.
-- [ ] 4. Implement SQLAdmin views for manual plan approval and subscription assignment.
+- [x] 3. Build robust repositories and highly secure Entitlement services.
+- [x] 4. Implement SQLAdmin views for manual plan approval and subscription assignment.
 - [ ] 5. Implement read APIs (`/plans`, `/subscription`, `/entitlements`).
 - [ ] 6. Build the backend authorization guards to strictly enforce features.
 - [ ] 7. Build the Billing settings page and Request Upgrade flow.
