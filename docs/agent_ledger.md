@@ -301,3 +301,13 @@
   - Appended the 10 Domain Model rules to `.agent-context.md`.
 - **Decision Logic:** Hardcoded the product vision into `docs/domain/core-domain-model.md` as the absolute source of truth. Defined clear separation between the core MVP (up to Phase 13) and future expansion. Scaffolded the `todo.md` so the subsequent agents can just grab the next phase from the top of the list.
 - **Result Status:** Phase 0 (Domain Specification) is successfully documented and workspace is ready for Phase 1.
+
+## [2026-07-21 17:28] - Task: Create Detailed Phase-by-Phase Implementation Plan
+
+- **Objective:** Produce a comprehensive, grounded implementation plan for all 20 phases, derived strictly from `docs/domain/core-domain-model.md` and existing backend standards.
+- **Assumptions Declared:** Current codebase baseline: auth/users/billing/email features complete, Alembic + SQLAdmin + Mailpit + CI all functional. Phase 13 is the hard MVP boundary. All plans must respect 10 immutable domain rules.
+- **Modifications Matrix:**
+  - Created artifact `brain/abade5d2-8fef-40fb-b6ba-365d39f66669/implementation_plan.md`
+  - Updated `.agent-context.md` active working objective and last turn notes
+- **Decision Logic:** Structured the plan as one section per phase, each containing: exact git branch name, full DB table schema (with enums), backend feature directory with every file and its responsibility, frontend feature directory with every component/hook/page, all API routes, and acceptance criteria as a checklist. Cross-cutting standards codified at the bottom to avoid repeating them in every phase. Post-MVP phases summarized at table level only, not expanded — there is no implementation benefit in speccing them in detail before Phase 13 is done. Query engine placed in `core/query/` since it is a shared infrastructure concern, not a feature domain. Layout engine is frontend-only with zero backend involvement, consistent with Rule 5 (layouts never contain business logic).
+- **Result Status:** Implementation plan artifact created. Workspace context updated. Ready to branch `feat/organizations` for Phase 1.
