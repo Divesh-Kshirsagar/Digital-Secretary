@@ -62,9 +62,13 @@ class BillingRepository:
         )
         self.session.add(upgrade_req)
         await self.session.flush()
-        # Eagerly load the plan
-        await self.session.refresh(upgrade_req, ["requested_plan"])
-        return upgrade_req
+
+        # Re-query with full eager loading to avoid lazy-load greenlet errors
+        stmt = select(UpgradeRequest).options(
+            selectinload(UpgradeRequest.requested_plan).selectinload(Plan.plan_features).selectinload(PlanFeature.feature)
+        ).where(UpgradeRequest.id == upgrade_req.id)
+        result = await self.session.execute(stmt)
+        return result.scalar_one()
 
     async def get_upgrade_request_by_customer(self, customer_id: uuid.UUID) -> Optional[UpgradeRequest]:
         """Get the latest upgrade request for a customer."""
