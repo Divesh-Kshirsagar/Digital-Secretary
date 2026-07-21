@@ -1,40 +1,59 @@
-import { useState } from "react";
 import { useBilling } from "../hooks/useBilling";
-import { getPlans } from "../api";
-import { useQuery } from "@tanstack/react-query";
+import { getPlans, getMyUpgradeRequest, submitUpgradeRequest } from "../api";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, Building, CreditCard } from "lucide-react";
+import { CheckCircle2, Building, CreditCard, Clock, XCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-
 
 export default function BillingSettings() {
   const { subscription, isLoading: billingLoading } = useBilling();
-  const [requestedUpgrade, setRequestedUpgrade] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   const { data: plans = [], isLoading: plansLoading } = useQuery({
     queryKey: ["plans"],
     queryFn: async () => {
       const res = await getPlans();
       return res || [];
-    }
+    },
   });
 
-  if (billingLoading || plansLoading) {
-    return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading billing settings...</div>;
+  const { data: upgradeRequest, isLoading: upgradeLoading } = useQuery({
+    queryKey: ["upgrade-request"],
+    queryFn: getMyUpgradeRequest,
+  });
+
+  const upgradeMutation = useMutation({
+    mutationFn: ({ planId, note }: { planId: string; note?: string }) =>
+      submitUpgradeRequest(planId, note),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["upgrade-request"] });
+    },
+  });
+
+  if (billingLoading || plansLoading || upgradeLoading) {
+    return (
+      <div className="p-8 text-center text-muted-foreground animate-pulse">
+        Loading billing settings...
+      </div>
+    );
   }
 
   const currentPlan = subscription?.plan || null;
+  const pendingRequest = upgradeRequest?.status === "PENDING" ? upgradeRequest : null;
+  const approvedRequest = upgradeRequest?.status === "APPROVED" ? upgradeRequest : null;
+  const rejectedRequest = upgradeRequest?.status === "REJECTED" ? upgradeRequest : null;
 
   return (
     <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 w-full">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight mb-2">Billing & Plans</h1>
+        <h1 className="text-3xl font-bold tracking-tight mb-2">Billing &amp; Plans</h1>
         <p className="text-muted-foreground">
           Manage your subscription and billing preferences.
         </p>
       </div>
 
+      {/* Current plan card */}
       <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
         <div className="p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
@@ -54,9 +73,9 @@ export default function BillingSettings() {
               </div>
             </div>
           </div>
-          
+
           <div className="flex flex-col gap-2 w-full md:w-auto">
-            <Button variant="outline" className="w-full md:w-auto">
+            <Button variant="outline" className="w-full md:w-auto" disabled>
               <CreditCard className="size-4 mr-2" />
               Update Payment Method
             </Button>
@@ -67,20 +86,71 @@ export default function BillingSettings() {
         </div>
       </div>
 
-      <Alert>
-        <AlertDescription>
-          For the current preview phase, subscription upgrades are processed manually by an administrator. Please reach out to support to adjust your plan.
-        </AlertDescription>
-      </Alert>
+      {/* Upgrade request status banners */}
+      {pendingRequest && (
+        <Alert className="border-yellow-500/30 bg-yellow-500/5">
+          <Clock className="size-4 text-yellow-600" />
+          <AlertDescription className="text-yellow-700 dark:text-yellow-400">
+            <span className="font-semibold">Upgrade request pending</span> — You have a pending request to upgrade to{" "}
+            <span className="font-semibold">{pendingRequest.requested_plan?.name}</span>. An administrator will review it shortly.
+            {pendingRequest.user_note && (
+              <span className="block mt-1 text-xs opacity-75">Your note: {pendingRequest.user_note}</span>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
 
+      {approvedRequest && (
+        <Alert className="border-green-500/30 bg-green-500/5">
+          <CheckCircle2 className="size-4 text-green-600" />
+          <AlertDescription className="text-green-700 dark:text-green-400">
+            <span className="font-semibold">Upgrade approved!</span> Your plan has been upgraded to{" "}
+            <span className="font-semibold">{approvedRequest.requested_plan?.name}</span>.
+            {approvedRequest.admin_note && (
+              <span className="block mt-1 text-xs opacity-75">Admin note: {approvedRequest.admin_note}</span>
+            )}
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {rejectedRequest && (
+        <Alert className="border-red-500/30 bg-red-500/5">
+          <XCircle className="size-4 text-red-600" />
+          <AlertDescription className="text-red-700 dark:text-red-400">
+            <span className="font-semibold">Upgrade request rejected.</span>{" "}
+            {rejectedRequest.admin_note
+              ? `Admin note: ${rejectedRequest.admin_note}`
+              : "Please contact support for more details."}
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {!pendingRequest && !approvedRequest && (
+        <Alert>
+          <AlertDescription>
+            For the current preview phase, subscription upgrades are processed manually by an administrator. Click "Request Upgrade" on any plan below.
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {/* Plans grid */}
       <div>
         <h3 className="text-xl font-semibold mb-6">Available Plans</h3>
         <div className="grid md:grid-cols-3 gap-6">
           {plans.map((plan) => {
             const isCurrent = currentPlan?.id === plan.id;
-            
+            const hasPendingForThisPlan =
+              pendingRequest?.requested_plan_id === plan.id;
+
             return (
-              <div key={plan.id} className={`relative flex flex-col p-6 rounded-2xl border transition-all duration-200 ${isCurrent ? 'border-primary ring-1 ring-primary/20 shadow-md' : 'border-border hover:border-primary/50 hover:shadow-sm'}`}>
+              <div
+                key={plan.id}
+                className={`relative flex flex-col p-6 rounded-2xl border transition-all duration-200 ${
+                  isCurrent
+                    ? "border-primary ring-1 ring-primary/20 shadow-md"
+                    : "border-border hover:border-primary/50 hover:shadow-sm"
+                }`}
+              >
                 {isCurrent && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
@@ -88,45 +158,63 @@ export default function BillingSettings() {
                     </span>
                   </div>
                 )}
-                
+
                 <div className="mb-6 mt-2">
                   <h4 className="text-lg font-semibold">{plan.name}</h4>
-                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2 h-10">{plan.description}</p>
+                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2 h-10">
+                    {plan.description}
+                  </p>
                 </div>
-                
+
                 <div className="mb-6 flex items-baseline gap-1">
-                  <span className="text-4xl font-bold tracking-tight">${plan.price_monthly / 100}</span>
+                  <span className="text-4xl font-bold tracking-tight">
+                    ${plan.price_monthly / 100}
+                  </span>
                   <span className="text-muted-foreground text-sm font-medium">/mo</span>
                 </div>
-                
+
                 <div className="flex-1">
                   <ul className="space-y-3 mb-8">
-                    {plan.plan_features.filter(pf => pf.enabled).map((pf) => (
-                      <li key={pf.id} className="flex items-start gap-3">
-                        <CheckCircle2 className="size-5 text-primary shrink-0" />
-                        <span className="text-sm text-muted-foreground">
-                          {pf.feature?.name} {pf.limit > 0 ? `(up to ${pf.limit})` : pf.limit === -1 ? "(Unlimited)" : ""}
-                        </span>
-                      </li>
-                    ))}
+                    {plan.plan_features
+                      .filter((pf) => pf.enabled)
+                      .map((pf) => (
+                        <li key={pf.id} className="flex items-start gap-3">
+                          <CheckCircle2 className="size-5 text-primary shrink-0" />
+                          <span className="text-sm text-muted-foreground">
+                            {pf.feature?.name}{" "}
+                            {pf.limit > 0
+                              ? `(up to ${pf.limit})`
+                              : pf.limit === -1
+                              ? "(Unlimited)"
+                              : ""}
+                          </span>
+                        </li>
+                      ))}
                   </ul>
                 </div>
-                
-                <Button 
-                  variant={isCurrent ? "outline" : "default"} 
+
+                <Button
+                  variant={isCurrent ? "outline" : "default"}
                   className="w-full rounded-xl"
-                  disabled={isCurrent || requestedUpgrade === plan.id}
+                  disabled={isCurrent || hasPendingForThisPlan || upgradeMutation.isPending}
                   onClick={() => {
                     if (!isCurrent) {
-                      setRequestedUpgrade(plan.id);
+                      upgradeMutation.mutate({ planId: plan.id });
                     }
                   }}
                 >
-                  {isCurrent ? "Current Plan" : requestedUpgrade === plan.id ? "Request Submitted" : "Request Upgrade"}
+                  {isCurrent
+                    ? "Current Plan"
+                    : hasPendingForThisPlan
+                    ? "Request Pending…"
+                    : upgradeMutation.isPending
+                    ? "Submitting…"
+                    : "Request Upgrade"}
                 </Button>
-                {requestedUpgrade === plan.id && (
-                  <p className="text-xs text-green-600 mt-2 text-center animate-in fade-in">
-                    Your upgrade request has been submitted. An administrator will review your account and reach out shortly.
+
+                {upgradeMutation.isError && !isCurrent && (
+                  <p className="text-xs text-red-600 mt-2 text-center">
+                    Failed to submit request. Please try again.
                   </p>
                 )}
               </div>

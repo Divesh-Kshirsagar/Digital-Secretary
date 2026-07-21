@@ -2,7 +2,7 @@ from pydantic import BaseModel, ConfigDict
 import uuid
 from datetime import datetime
 from typing import Optional, List, Dict, Any
-from .models import SubscriptionStatus
+from .models import SubscriptionStatus, UpgradeRequestStatus
 
 class FeatureRead(BaseModel):
     id: uuid.UUID
@@ -62,3 +62,20 @@ class EntitlementsRead(BaseModel):
     status: Optional[SubscriptionStatus] = None
     features: Dict[str, bool] = {}
     limits: Dict[str, int] = {}
+
+class UpgradeRequestCreate(BaseModel):
+    requested_plan_id: uuid.UUID
+    user_note: Optional[str] = None
+
+class UpgradeRequestRead(BaseModel):
+    id: uuid.UUID
+    customer_id: uuid.UUID
+    requested_plan_id: uuid.UUID
+    status: UpgradeRequestStatus
+    user_note: Optional[str] = None
+    admin_note: Optional[str] = None
+    requested_plan: Optional[PlanRead] = None
+    created_at: datetime
+    updated_at: datetime
+    model_config = ConfigDict(from_attributes=True)
+

@@ -60,7 +60,7 @@ def setup_admin(app, engine: AsyncEngine):
     
     # Import and register views dynamically or statically
     from features.users.admin import UserAdmin, UserPreferenceAdmin
-    from features.billing.admin import PlanAdmin, FeatureAdmin, PlanFeatureAdmin, CustomerAdmin, SubscriptionAdmin
+    from features.billing.admin import PlanAdmin, FeatureAdmin, PlanFeatureAdmin, CustomerAdmin, SubscriptionAdmin, UpgradeRequestAdmin
     
     admin.add_view(UserAdmin)
     admin.add_view(UserPreferenceAdmin)
@@ -69,5 +69,6 @@ def setup_admin(app, engine: AsyncEngine):
     admin.add_view(PlanFeatureAdmin)
     admin.add_view(CustomerAdmin)
     admin.add_view(SubscriptionAdmin)
+    admin.add_view(UpgradeRequestAdmin)
     
     return admin

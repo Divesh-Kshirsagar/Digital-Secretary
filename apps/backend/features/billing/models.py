@@ -1,7 +1,7 @@
 import uuid
 import enum
 from datetime import datetime
-from sqlalchemy import String, Enum, ForeignKey, Boolean, Integer, DateTime
+from sqlalchemy import String, Text, Enum, ForeignKey, Boolean, Integer, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import UUID
 
@@ -13,6 +13,11 @@ class SubscriptionStatus(str, enum.Enum):
     PAST_DUE = "PAST_DUE"
     CANCELED = "CANCELED"
     INCOMPLETE = "INCOMPLETE"
+
+class UpgradeRequestStatus(str, enum.Enum):
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
 
 class Plan(CoreModel):
     __tablename__ = "billing_plans"
@@ -38,6 +43,7 @@ class Customer(CoreModel):
 
     user: Mapped["User"] = relationship("User")
     subscriptions: Mapped[list["Subscription"]] = relationship("Subscription", back_populates="customer")
+    upgrade_requests: Mapped[list["UpgradeRequest"]] = relationship("UpgradeRequest", back_populates="customer")
 
 
 class Subscription(CoreModel):
@@ -78,3 +84,19 @@ class PlanFeature(CoreModel):
 
     plan: Mapped["Plan"] = relationship("Plan", back_populates="plan_features")
     feature: Mapped["Feature"] = relationship("Feature", back_populates="plan_features")
+
+
+class UpgradeRequest(CoreModel):
+    __tablename__ = "billing_upgrade_requests"
+
+    customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("billing_customers.id", ondelete="CASCADE"))
+    requested_plan_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("billing_plans.id", ondelete="CASCADE"))
+    
+    status: Mapped[UpgradeRequestStatus] = mapped_column(
+        Enum(UpgradeRequestStatus), default=UpgradeRequestStatus.PENDING, index=True
+    )
+    user_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    admin_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    customer: Mapped["Customer"] = relationship("Customer", back_populates="upgrade_requests")
+    requested_plan: Mapped["Plan"] = relationship("Plan")

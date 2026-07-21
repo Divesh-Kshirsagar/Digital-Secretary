@@ -200,6 +200,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/billing/upgrade-request": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get My Upgrade Request
+         * @description Get the current user's latest upgrade request.
+         */
+        get: operations["get_my_upgrade_request_api_v1_billing_upgrade_request_get"];
+        put?: never;
+        /**
+         * Submit Upgrade Request
+         * @description Submit an upgrade request to a different plan.
+         */
+        post: operations["submit_upgrade_request_api_v1_billing_upgrade_request_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -411,6 +435,30 @@ export interface components {
                 [key: string]: unknown;
             }[] | null;
         };
+        /** StandardResponse[Union[UpgradeRequestRead, NoneType]] */
+        StandardResponse_Union_UpgradeRequestRead__NoneType__: {
+            data?: components["schemas"]["UpgradeRequestRead"] | null;
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+            /** Errors */
+            errors?: {
+                [key: string]: unknown;
+            }[] | null;
+        };
+        /** StandardResponse[UpgradeRequestRead] */
+        StandardResponse_UpgradeRequestRead_: {
+            data?: components["schemas"]["UpgradeRequestRead"] | null;
+            /** Meta */
+            meta?: {
+                [key: string]: unknown;
+            } | null;
+            /** Errors */
+            errors?: {
+                [key: string]: unknown;
+            }[] | null;
+        };
         /** StandardResponse[UserRead] */
         StandardResponse_UserRead_: {
             data?: components["schemas"]["UserRead"] | null;
@@ -479,6 +527,55 @@ export interface components {
          * @enum {string}
          */
         SubscriptionStatus: "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" | "INCOMPLETE";
+        /** UpgradeRequestCreate */
+        UpgradeRequestCreate: {
+            /**
+             * Requested Plan Id
+             * Format: uuid
+             */
+            requested_plan_id: string;
+            /** User Note */
+            user_note?: string | null;
+        };
+        /** UpgradeRequestRead */
+        UpgradeRequestRead: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Customer Id
+             * Format: uuid
+             */
+            customer_id: string;
+            /**
+             * Requested Plan Id
+             * Format: uuid
+             */
+            requested_plan_id: string;
+            status: components["schemas"]["UpgradeRequestStatus"];
+            /** User Note */
+            user_note?: string | null;
+            /** Admin Note */
+            admin_note?: string | null;
+            requested_plan?: components["schemas"]["PlanRead"] | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * UpgradeRequestStatus
+         * @enum {string}
+         */
+        UpgradeRequestStatus: "PENDING" | "APPROVED" | "REJECTED";
         /** UserLoginReq */
         UserLoginReq: {
             /**
@@ -866,6 +963,59 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StandardResponse_EntitlementsRead_"];
+                };
+            };
+        };
+    };
+    get_my_upgrade_request_api_v1_billing_upgrade_request_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StandardResponse_Union_UpgradeRequestRead__NoneType__"];
+                };
+            };
+        };
+    };
+    submit_upgrade_request_api_v1_billing_upgrade_request_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpgradeRequestCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StandardResponse_UpgradeRequestRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
