@@ -290,3 +290,14 @@
   - `apps/backend/scripts/test_billing_flow.py`: Implemented a full httpx/FastAPI test client execution script.
 - **Decision Logic:** The previous mock state in the frontend was converted to a fully tracked backend model. This enables the SQLAdmin view to fulfill the MVP requirement of manual upgrade approval. While writing the test, a globally catastrophic silent-rollback bug was discovered in `get_db` due to a missing `session.commit()` inside the dependency injection context manager. Fixing this was critical to all data persistence. The script successfully executed an end-to-end flow: creating user -> checking free entitlements -> requesting pro -> asserting pending -> faking admin approval -> checking pro entitlements -> asserting approved status.
 - **Result Status:** Upgrade request tracking fully implemented, bugs fixed, and end-to-end integration test passed. Branch finalized.
+
+## [2026-07-21 17:15] - Task: Formulate Roadmap & Domain Model Specification
+
+- **Objective:** Plan out the 20 implementation phases for the Digital Secretary and solidify the immutable domain model rules.
+- **Assumptions Declared:** Phase 13 acts as the hard boundary for the active MVP. Deterministic rules override AI, which is relegated strictly to extraction/suggestions.
+- **Modifications Matrix:**
+  - Created `docs/todo.md` with the 20 implementation phases.
+  - Created `docs/domain/core-domain-model.md` covering all 26 conceptual areas and the 10 immutable architectural rules.
+  - Appended the 10 Domain Model rules to `.agent-context.md`.
+- **Decision Logic:** Hardcoded the product vision into `docs/domain/core-domain-model.md` as the absolute source of truth. Defined clear separation between the core MVP (up to Phase 13) and future expansion. Scaffolded the `todo.md` so the subsequent agents can just grab the next phase from the top of the list.
+- **Result Status:** Phase 0 (Domain Specification) is successfully documented and workspace is ready for Phase 1.

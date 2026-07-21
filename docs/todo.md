@@ -1,0 +1,113 @@
+# Digital Secretary Implementation Plan
+
+## Phase 0 — Domain Specification (Current Phase)
+- [ ] Finalize Product philosophy, Domain principles, Core domain model, Entity philosophy, Metadata philosophy, Relationship philosophy, Context philosophy, View philosophy, Layout philosophy, Project philosophy, Secretary philosophy, ADRs.
+- [ ] Deliverable: `docs/domain/core-domain-model.md`
+
+## Phase 1 — Organization Foundation
+- [ ] Build multi-tenancy.
+- [ ] Database: `organizations`, `organization_members`, `roles`, `permissions`.
+- [ ] Backend: CRUD Organizations, Invite Members, Member Management, Role Management.
+- [ ] Frontend: Organization Switcher, Organization Settings, Member Management, Invitation Flow.
+- [ ] Deliverable: `docs/domain/organizations.md`
+
+## Phase 2 — Project Foundation
+- [ ] Projects become the root container.
+- [ ] Database: `projects`, `project_preferences`, `project_secretary_preferences`, `project_members`.
+- [ ] Features: Create, Archive, Delete, Settings, Preferences, Members.
+- [ ] Frontend: Projects Dashboard, Project Creation, Project Settings, Project Preferences.
+- [ ] Deliverable: `docs/domain/projects.md`
+
+## Phase 3 — Context System
+- [ ] Database: `contexts`, `entity_contexts`.
+- [ ] Features: Nested contexts, Context hierarchy, Context colors/icons, Context filtering.
+- [ ] Frontend: Context Explorer, Context Sidebar, Context Manager.
+- [ ] Deliverable: `docs/domain/contexts.md`
+
+## Phase 4 — Core Entity System ⭐
+- [ ] Database: `entities`, `entity_documents`, `entity_metadata`, `entity_assignments`, `entity_schedule`.
+- [ ] Entity Types: Task, Requirement, Decision, Meeting, Risk, Reference, Note.
+- [ ] Features: CRUD, Markdown, Status, Priority, Ownership, Scheduling.
+- [ ] Frontend: Universal Entity Editor, Markdown Editor, Entity Inspector, Entity Details.
+- [ ] Deliverable: `docs/domain/entities.md`
+
+## Phase 5 — Relationship Engine ⭐⭐⭐
+- [ ] Database: `entity_relationships`.
+- [ ] Types: depends_on, blocks, mentions, references, implements, affects, related_to.
+- [ ] Features: Create/Delete relationship, Graph traversal, Validation.
+- [ ] Frontend: Relationship Panel, Relationship Picker, Graph Preview.
+- [ ] Deliverable: `docs/domain/relationships.md`
+
+## Phase 6 — Views & Layout Engine ⭐⭐⭐
+- [ ] Database: `saved_views`.
+- [ ] Views: System Views (Tasks, Notes, etc.), User Views, Temporary Views.
+- [ ] Layout Engine: Table, Board, List, Timeline, Calendar, Graph.
+- [ ] Features: Filtering, Sorting, Grouping, Search, Column configuration.
+- [ ] Deliverable: `docs/domain/views-and-layouts.md`
+
+## Phase 7 — Metadata Engine
+- [ ] Database: `tags`, `entity_tags`, (future: custom_fields, entity_properties).
+- [ ] Features: Tags, Scheduling, Assignments, Due dates, Priorities, Statuses.
+- [ ] Deliverable: `docs/domain/metadata.md`
+
+## Phase 8 — Query Engine
+- [ ] Backend: Dynamic query builder, Filtering, Sorting, Cursor pagination, Search.
+- [ ] Frontend: Advanced filters, Search Builder, Saved Queries.
+- [ ] Deliverable: `docs/backend/query-engine.md`
+
+## Phase 9 — Rule Engine ⭐⭐⭐
+- [ ] Deterministic rules on metadata (Overdue, Blocked, No Owner, Dependency Cycles, etc.).
+- [ ] Deliverable: `docs/domain/rule-engine.md`
+
+## Phase 10 — Health Engine
+- [ ] Consumes Entities, Metadata, Relationships, Rules.
+- [ ] Produces Health Score, Risk Score, Activity Score, Completion, Project Status.
+- [ ] Deliverable: `docs/domain/health-engine.md`
+
+## Phase 11 — Audit & Activity
+- [ ] Database: `audit_logs`, `activity_logs`.
+- [ ] Features: Entity history, Project history, Restore, Timeline.
+- [ ] Deliverable: `docs/domain/audit.md`
+
+## Phase 12 — Notification System
+- [ ] Database: `notifications`, `notification_preferences`.
+- [ ] Features: Reminders, Mentions, Assignments, Deadlines, Digest.
+- [ ] Deliverable: `docs/domain/notifications.md`
+
+## Phase 13 — Secretary Integration ⭐⭐⭐⭐⭐
+- [ ] AI performs Capture, Extraction, Summaries, QA, Suggestions.
+- [ ] AI writes through Entity, Relationship, and Metadata Services.
+- [ ] **ACTIVE MVP DEVELOPMENT STOPS HERE.**
+- [ ] Deliverable: `docs/ai/digital-secretary.md`
+
+---
+## Post-MVP Expansion
+
+## Phase 14 — Graph Explorer
+- [ ] Features: Graph View, Node Explorer, Dependency Chains, Impact Analysis.
+- [ ] Deliverable: `docs/domain/graph.md`
+
+## Phase 15 — Search
+- [ ] Initially PG Full Text Search, later Semantic Search/Embeddings.
+- [ ] Deliverable: `docs/backend/search.md`
+
+## Phase 16 — Attachments
+- [ ] Database: `files`, `entity_files`.
+- [ ] Features: Storage abstraction, Versioning, Preview.
+- [ ] Deliverable: `docs/domain/files.md`
+
+## Phase 17 — Automation
+- [ ] Triggers, Actions, Scheduled Jobs, Workflows.
+- [ ] Deliverable: `docs/domain/automation.md`
+
+## Phase 18 — Collaboration
+- [ ] Comments, Presence, Live editing, Conflict resolution, Entity locking.
+- [ ] Deliverable: `docs/domain/collaboration.md`
+
+## Phase 19 — Integrations
+- [ ] GitHub, GitLab, Slack, Discord, Google Drive, Linear, Jira.
+- [ ] Deliverable: `docs/integrations/overview.md`
+
+## Phase 20 — Enterprise
+- [ ] SSO, SCIM, Advanced Permissions, Compliance, Advanced Audit.
+- [ ] Deliverable: `docs/enterprise/overview.md`
