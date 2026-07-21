@@ -7,12 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Link, Outlet } from "react-router";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { OrganizationSwitcher } from "@/features/organizations/components/OrganizationSwitcher";
+import { useOrgStore } from "@/features/organizations/store/orgStore";
+
 
 export default function App() {
   const { user, logout } = useAuth();
+  const activeOrgId = useOrgStore((s) => s.activeOrgId);
   
   // Create a nice fallback from the user's name
   const initials = user?.name ? user.name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase() : "DS";
+
 
   return (
     <TooltipProvider>
@@ -31,8 +36,14 @@ export default function App() {
             </SidebarHeader>
 
             <SidebarContent>
+              {/* Organization switcher */}
+              <div className="px-2 py-2 border-b border-border">
+                <OrganizationSwitcher />
+              </div>
+
               <SidebarGroup>
                 <SidebarGroupLabel className="text-xs font-medium tracking-wide text-muted-foreground mt-2">Workspace</SidebarGroupLabel>
+
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
@@ -42,11 +53,12 @@ export default function App() {
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
-                      <SidebarMenuButton tooltip="Team">
+                      <SidebarMenuButton tooltip="Team" render={<Link to={activeOrgId ? `/organizations/${activeOrgId}/members` : "/organizations/new"} />}>
                         <Users className="size-4" />
                         <span>Team</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
+
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
