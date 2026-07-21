@@ -159,3 +159,22 @@
   - `docs/docs/backend/0002-sqladmin-implementation.md`: Documented architectural decision.
 - **Decision Logic:** `sqladmin` provides an immediate, robust CRUD interface with minimal overhead. The logic distributes ModelView definitions across features (`features/users/admin.py`) rather than a centralized location to maintain architectural boundaries. `AdminAuth` secures it by checking against `is_superuser` via the existing `auth_repo` logic.
 - **Result Status:** Implemented, Alembic migrations successfully applied, and integration test passed.
+
+## [2026-07-21 11:05] - Task: Plan Subscriptions and Billing Architecture
+
+- **Objective:** Design the billing and entitlements architecture to support plans, subscriptions, and features cleanly decoupled from payment providers.
+- **Assumptions Declared:** Backend acts as the source of truth for entitlements, frontend relies on server state and a centralized Entitlements Layer rather than scattering Stripe-specific checks across the UI.
+- **Modifications Matrix:**
+  - `docs/docs/billing/0001-billing-architecture.md`: Created detailed architecture decision record.
+  - `docs/todo.md`: Updated with the 10-step implementation roadmap for billing.
+- **Decision Logic:** Separated the billing domain from generic authentication/users. Designed a system that uses `BillingProvider` and guards (`FeatureGuard`, `LimitGuard`) on the frontend to protect components dynamically based on backend entitlements.
+- **Result Status:** Architecture plan successfully documented and roadmap established.
+
+## [2026-07-21 11:08] - Task: Define Billing PRD Requirements
+
+- **Objective:** Establish the branch-scoped core requirements for the billing and entitlements feature.
+- **Assumptions Declared:** The architecture will decouple application access completely from Stripe.
+- **Modifications Matrix:**
+  - `docs/requirements.md`: Populated with concrete acceptance criteria.
+- **Decision Logic:** Documented the requirements in the branch working file `docs/requirements.md` so that future agents and branch developers adhere to the exact decoupling, plan mapping, and UI guardrail rules established in the architecture plan.
+- **Result Status:** PRD requirements successfully defined.
