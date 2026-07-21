@@ -311,3 +311,37 @@
   - Updated `.agent-context.md` active working objective and last turn notes
 - **Decision Logic:** Structured the plan as one section per phase, each containing: exact git branch name, full DB table schema (with enums), backend feature directory with every file and its responsibility, frontend feature directory with every component/hook/page, all API routes, and acceptance criteria as a checklist. Cross-cutting standards codified at the bottom to avoid repeating them in every phase. Post-MVP phases summarized at table level only, not expanded — there is no implementation benefit in speccing them in detail before Phase 13 is done. Query engine placed in `core/query/` since it is a shared infrastructure concern, not a feature domain. Layout engine is frontend-only with zero backend involvement, consistent with Rule 5 (layouts never contain business logic).
 - **Result Status:** Implementation plan artifact created. Workspace context updated. Ready to branch `feat/organizations` for Phase 1.
+
+## [2026-07-21 20:06] - Task: Phase 1 — Organization Foundation
+
+- **Objective:** Implement the full Organization multi-tenant boundary: DB tables, backend feature module, frontend components + pages, Alembic migration, admin views, OpenAPI type regen, and route wiring.
+- **Assumptions Declared:** No projects exist yet; org is the leaf-level scoping primitive. The `default_organization_id` field already exists on the User model (no backfill needed). Invite emails are token-only (no email sending yet — email delivery is Phase 11). `expires_at` stored as VARCHAR for now (full TTL enforcement deferred).
+- **Modifications Matrix:**
+  - Created `apps/backend/features/organizations/__init__.py`
+  - Created `apps/backend/features/organizations/models.py` — Organization, OrganizationMember, OrganizationInvite
+  - Created `apps/backend/features/organizations/schemas.py` — Pydantic schemas + validators
+  - Created `apps/backend/features/organizations/repository.py` — All SQLAlchemy queries
+  - Created `apps/backend/features/organizations/service.py` — Business logic + role guards
+  - Created `apps/backend/features/organizations/router.py` — 11 REST endpoints
+  - Created `apps/backend/features/organizations/admin.py` — 3 SQLAdmin views
+  - Created `apps/backend/migrations/versions/e7d29df36e5c_add_organizations_tables.py`
+  - Modified `apps/backend/migrations/env.py` — registered org models
+  - Modified `apps/backend/main.py` — mounted organizations router
+  - Modified `apps/backend/core/admin.py` — registered 3 org admin views
+  - Regenerated `apps/frontend/src/api-types.ts`
+  - Created `apps/frontend/src/features/organizations/api/organizations.ts`
+  - Created `apps/frontend/src/features/organizations/hooks/useOrganization.ts`
+  - Created `apps/frontend/src/features/organizations/store/orgStore.ts`
+  - Created `apps/frontend/src/features/organizations/components/OrganizationSwitcher.tsx`
+  - Created `apps/frontend/src/features/organizations/components/MemberList.tsx`
+  - Created `apps/frontend/src/features/organizations/components/InviteModal.tsx`
+  - Created `apps/frontend/src/features/organizations/pages/OrganizationCreation.tsx`
+  - Created `apps/frontend/src/features/organizations/pages/OrganizationSettings.tsx`
+  - Created `apps/frontend/src/features/organizations/pages/MemberManagement.tsx`
+  - Modified `apps/frontend/src/App.tsx` — added OrganizationSwitcher to sidebar
+  - Modified `apps/frontend/src/main.tsx` — 3 org routes registered
+  - Created `docs/domain/organizations.md`
+  - Created `docs/docs/organizations/0001-add-organization-boundary.md`
+- **Decision Logic:** Permission guards (`_require_role`) live entirely in the service layer. The router is a thin translation layer only. Slug generation uses `_slugify` + random hex suffix for uniqueness — avoids a unique-constraint retry loop. Owner is immediately added as a member on creation (no separate step). Active org stored in Zustand+localStorage (not backend) because switching orgs is pure UI state. Invite tokens use `secrets.token_urlsafe(32)` (256 bits). Alembic autogenerate detected all 3 tables + 7 indexes correctly. TypeScript check passed with 0 errors.
+- **Result Status:** Phase 1 complete. All 26 files committed to `feat/organizations`. Migration applied and verified. Ready for Phase 2 (Projects).
+
