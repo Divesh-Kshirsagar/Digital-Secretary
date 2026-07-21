@@ -274,3 +274,19 @@
   - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Migrated plan fetching to `useQuery` and replaced native `window.alert` with inline conditionally rendered text upon clicking 'Request Upgrade'.
 - **Decision Logic:** `BillingProvider` was sitting outside `ProtectedRoute`, causing it to trigger billing API calls before the user was authed. It was moved inside `ProtectedRoute` so it only fires when `user` is available. We adopted `@tanstack/react-query` to align with the architectural decisions, eliminating raw `useEffect` fetches and manually managing loading states. Added inline state to `BillingSettings` to give immediate visual feedback.
 - **Result Status:** Frontend updated, build errors fixed.
+
+## [2026-07-21 17:05] - Task: Implement Upgrade Request Tracking and End-to-End Verification
+
+- **Objective:** Allow administrators to track, view, and approve plan upgrade requests on the backend, fix underlying database persistence bugs, and perform a comprehensive automated verification of the entire billing lifecycle.
+- **Assumptions Declared:** All database mutations require explicit commits; otherwise they are silently rolled back by FastAPI dependencies. Eager loading is required to serialize SQLAlchemy models accurately in Pydantic.
+- **Modifications Matrix:**
+  - `apps/backend/features/billing/models.py`: Added `UpgradeRequest` and `UpgradeRequestStatus` enum.
+  - `apps/backend/features/billing/schemas.py`: Added `UpgradeRequestCreate` and `UpgradeRequestRead`.
+  - `apps/backend/features/billing/repository.py`: Added `create_upgrade_request` and `get_upgrade_request_by_customer`. Fixed greenlet errors via `selectinload`.
+  - `apps/backend/features/billing/router.py`: Exposed `/upgrade-request` GET and POST methods.
+  - `apps/backend/features/billing/admin.py`: Created `UpgradeRequestAdmin` for SQLAdmin manual approval UI.
+  - `apps/backend/core/database.py`: **CRITICAL FIX** - added `await session.commit()` to the `get_db` generator.
+  - `apps/frontend/src/features/billing/api.ts` & `BillingSettings.tsx`: Rewritten to invoke the true REST API and display PENDING/APPROVED/REJECTED states accordingly.
+  - `apps/backend/scripts/test_billing_flow.py`: Implemented a full httpx/FastAPI test client execution script.
+- **Decision Logic:** The previous mock state in the frontend was converted to a fully tracked backend model. This enables the SQLAdmin view to fulfill the MVP requirement of manual upgrade approval. While writing the test, a globally catastrophic silent-rollback bug was discovered in `get_db` due to a missing `session.commit()` inside the dependency injection context manager. Fixing this was critical to all data persistence. The script successfully executed an end-to-end flow: creating user -> checking free entitlements -> requesting pro -> asserting pending -> faking admin approval -> checking pro entitlements -> asserting approved status.
+- **Result Status:** Upgrade request tracking fully implemented, bugs fixed, and end-to-end integration test passed. Branch finalized.
