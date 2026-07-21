@@ -214,3 +214,27 @@
   - `apps/backend/core/admin.py`: Registered new billing views in SQLAdmin.
 - **Decision Logic:** Decoupled business logic from routes into  so that authorization can be universally enforced and queried server-side via . Admin UI is connected to bypass complex stripe flows for the MVP.
 - **Result Status:** Internal logic layer and admin gateway constructed.
+
+## [2026-07-21 12:20] - Task: Implement Billing Repositories, Services, and Admin UI
+
+- **Objective:** Create the data access layer, business logic layer (EntitlementService), and SQLAdmin views for the billing feature.
+- **Assumptions Declared:** The admin UI serves as the manual gateway for subscription assignments until a payment gateway is integrated. Entitlements are heavily protected and fail-closed.
+- **Modifications Matrix:**
+  - `apps/backend/features/billing/schemas.py`: Created Pydantic schemas for data validation and output.
+  - `apps/backend/features/billing/repository.py`: Built data access routines for plans, customers, and active subscriptions.
+  - `apps/backend/features/billing/service.py`: Centralized business logic via `EntitlementService` and `BillingService`.
+  - `apps/backend/features/billing/admin.py`: Developed `ModelView` classes for managing billing models manually.
+  - `apps/backend/core/admin.py`: Registered new billing views in SQLAdmin.
+- **Decision Logic:** Decoupled business logic from routes into `EntitlementService` so that authorization can be universally enforced and queried server-side via `can_consume()`. Admin UI is connected to bypass complex stripe flows for the MVP.
+- **Result Status:** Internal logic layer and admin gateway constructed.
+
+## [2026-07-21 12:28] - Task: Implement Billing APIs and Backend Guards
+
+- **Objective:** Expose billing state to the frontend and build backend route protection.
+- **Assumptions Declared:** The frontend needs a unified /entitlements endpoint to fetch state on boot, rather than making complex calculations client-side.
+- **Modifications Matrix:**
+  - `apps/backend/features/billing/router.py`: Implemented `/plans`, `/subscription`, and `/entitlements`.
+  - `apps/backend/features/billing/dependencies.py`: Created `RequireFeature` dependency to act as a strict backend guard.
+  - `apps/backend/main.py`: Registered the billing router.
+- **Decision Logic:** The `RequireFeature` dependency makes it trivial to protect any API route in the future simply by adding `Depends(RequireFeature("feature-slug"))`. This prevents permission scattering. The `/entitlements` route acts as a single source of truth for the UI.
+- **Result Status:** APIs and guards are live and registered.

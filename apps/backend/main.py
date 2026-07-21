@@ -6,6 +6,7 @@ from core.schemas import StandardResponse
 from core.admin import setup_admin
 from features.users.router import router as users_router
 from features.auth.router import router as auth_router
+from features.billing.router import router as billing_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -24,6 +25,7 @@ setup_admin(app, engine)
 # Mount Feature Routers
 app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(billing_router)
 
 # Health Endpoints
 @app.get("/health", response_model=StandardResponse[str], tags=["Health"])
