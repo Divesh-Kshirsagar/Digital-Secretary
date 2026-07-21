@@ -345,3 +345,18 @@
 - **Decision Logic:** Permission guards (`_require_role`) live entirely in the service layer. The router is a thin translation layer only. Slug generation uses `_slugify` + random hex suffix for uniqueness — avoids a unique-constraint retry loop. Owner is immediately added as a member on creation (no separate step). Active org stored in Zustand+localStorage (not backend) because switching orgs is pure UI state. Invite tokens use `secrets.token_urlsafe(32)` (256 bits). Alembic autogenerate detected all 3 tables + 7 indexes correctly. TypeScript check passed with 0 errors.
 - **Result Status:** Phase 1 complete. All 26 files committed to `feat/organizations`. Migration applied and verified. Ready for Phase 2 (Projects).
 
+
+## [2026-07-21 22:04] - Task: Phase 2 — Project Foundation
+
+- **Objective:** Implement the Project root container: DB tables, backend feature, frontend components and pages, Alembic migration, admin views, OpenAPI type regen, and route wiring.
+- **Assumptions Declared:** Projects scoped to org_id. Preferences in separate tables (no JSON blobs). Secretary preferences seeded at creation. Creator becomes OWNER. `status` (active/archived/deleted) separate from `is_deleted`.
+- **Modifications Matrix:**
+  - Created `apps/backend/features/projects/{__init__.py, models.py, schemas.py, repository.py, service.py, router.py, admin.py}`
+  - Created `apps/backend/migrations/versions/66cdbbdd29af_add_projects_tables.py`
+  - Modified `apps/backend/migrations/env.py`, `main.py`, `core/admin.py`
+  - Regenerated `apps/frontend/src/api-types.ts`
+  - Created all project frontend files under `apps/frontend/src/features/projects/`
+  - Modified `apps/frontend/src/App.tsx`, `main.tsx`
+  - Created `docs/domain/projects.md`
+- **Decision Logic:** Preferences in separate tables follows Rule 6. Both pref tables seeded eagerly at creation. `status` enum carries business lifecycle; `is_deleted` is physical deletion — independent. All permission guards in service layer only.
+- **Result Status:** Phase 2 complete. 23 files committed feat/projects:29fe699. Migration 66cdbbdd29af applied. TypeScript 0 errors. Ready for Phase 3.
