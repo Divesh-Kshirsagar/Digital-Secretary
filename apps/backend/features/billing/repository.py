@@ -73,7 +73,7 @@ class BillingRepository:
     async def get_upgrade_request_by_customer(self, customer_id: uuid.UUID) -> Optional[UpgradeRequest]:
         """Get the latest upgrade request for a customer."""
         stmt = select(UpgradeRequest).options(
-            selectinload(UpgradeRequest.requested_plan)
+            selectinload(UpgradeRequest.requested_plan).selectinload(Plan.plan_features).selectinload(PlanFeature.feature)
         ).where(
             UpgradeRequest.customer_id == customer_id,
             UpgradeRequest.is_deleted == False,
