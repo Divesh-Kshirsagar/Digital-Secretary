@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router'
 import { ThemeProvider } from './components/ThemeProvider'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 
 import App from './App.tsx'
@@ -17,12 +18,14 @@ import { ProtectedRoute } from './features/auth/components/ProtectedRoute.tsx'
 import { BillingProvider } from './features/billing/hooks/useBilling.tsx'
 import BillingSettings from './features/billing/pages/BillingSettings.tsx'
 
+const queryClient = new QueryClient()
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <BrowserRouter>
-        <AuthProvider>
-          <BillingProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+        <BrowserRouter>
+          <AuthProvider>
             <Routes>
             {/* Auth Routes */}
             <Route path="/login" element={<Login />} />
@@ -33,7 +36,7 @@ createRoot(document.getElementById('root')!).render(
 
             {/* Protected Routes - App acts as Layout */}
             <Route element={<ProtectedRoute />}>
-              <Route element={<App />}>
+              <Route element={<BillingProvider><App /></BillingProvider>}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/settings/billing" element={<BillingSettings />} />
@@ -44,9 +47,9 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
-          </BillingProvider>
-        </AuthProvider>
-      </BrowserRouter>
-    </ThemeProvider>
+          </AuthProvider>
+        </BrowserRouter>
+      </ThemeProvider>
+    </QueryClientProvider>
   </StrictMode>,
 )

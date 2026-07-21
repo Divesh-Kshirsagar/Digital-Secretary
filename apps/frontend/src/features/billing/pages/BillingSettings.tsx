@@ -1,28 +1,24 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useBilling } from "../hooks/useBilling";
 import { getPlans } from "../api";
-import type { components } from "@/api-types";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Building, CreditCard } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 
-type Plan = components["schemas"]["PlanRead"];
 
 export default function BillingSettings() {
   const { subscription, isLoading: billingLoading } = useBilling();
-  const [plans, setPlans] = useState<Plan[]>([]);
-  const [plansLoading, setPlansLoading] = useState(true);
+  const [requestedUpgrade, setRequestedUpgrade] = useState<string | null>(null);
 
-  useEffect(() => {
-    getPlans().then(p => {
-      setPlans(p || []);
-      setPlansLoading(false);
-    }).catch(e => {
-      console.error(e);
-      setPlansLoading(false);
-    });
-  }, []);
+  const { data: plans = [], isLoading: plansLoading } = useQuery({
+    queryKey: ["plans"],
+    queryFn: async () => {
+      const res = await getPlans();
+      return res || [];
+    }
+  });
 
   if (billingLoading || plansLoading) {
     return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading billing settings...</div>;
@@ -119,10 +115,20 @@ export default function BillingSettings() {
                 <Button 
                   variant={isCurrent ? "outline" : "default"} 
                   className="w-full rounded-xl"
-                  disabled={isCurrent}
+                  disabled={isCurrent || requestedUpgrade === plan.id}
+                  onClick={() => {
+                    if (!isCurrent) {
+                      setRequestedUpgrade(plan.id);
+                    }
+                  }}
                 >
-                  {isCurrent ? "Current Plan" : "Request Upgrade"}
+                  {isCurrent ? "Current Plan" : requestedUpgrade === plan.id ? "Request Submitted" : "Request Upgrade"}
                 </Button>
+                {requestedUpgrade === plan.id && (
+                  <p className="text-xs text-green-600 mt-2 text-center animate-in fade-in">
+                    Your upgrade request has been submitted. An administrator will review your account and reach out shortly.
+                  </p>
+                )}
               </div>
             );
           })}

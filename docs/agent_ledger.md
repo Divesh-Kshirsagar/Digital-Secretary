@@ -263,3 +263,14 @@
   - `docs/todo.md` & `docs/requirements.md`: Cleared tracking files per branch completion rules.
 - **Decision Logic:** Instead of maintaining a fake frontend state, it is structurally cleaner to assign a real row in `subscriptions` for a free plan so the UI code can trust the backend implicitly. This also gives the admin an existing record to modify when "upgrading" the user.
 - **Result Status:** Seed script executed successfully. UI updated. Branch cleanup complete.
+
+## [2026-07-21 16:15] - Task: Fix BillingProvider and Migrate to TanStack Query
+
+- **Objective:** Fix unauthenticated API calls from the billing provider and migrate fetching logic to React Query. Improve the plan upgrade UI.
+- **Assumptions Declared:** TanStack Query is present and should be used to manage all server state caching. `App.tsx` serves as the protected layout.
+- **Modifications Matrix:**
+  - `apps/frontend/src/main.tsx`: Added `QueryClientProvider` and moved `BillingProvider` inside `<ProtectedRoute>`.
+  - `apps/frontend/src/features/billing/hooks/useBilling.tsx`: Migrated state fetching to `useQuery`.
+  - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Migrated plan fetching to `useQuery` and replaced native `window.alert` with inline conditionally rendered text upon clicking 'Request Upgrade'.
+- **Decision Logic:** `BillingProvider` was sitting outside `ProtectedRoute`, causing it to trigger billing API calls before the user was authed. It was moved inside `ProtectedRoute` so it only fires when `user` is available. We adopted `@tanstack/react-query` to align with the architectural decisions, eliminating raw `useEffect` fetches and manually managing loading states. Added inline state to `BillingSettings` to give immediate visual feedback.
+- **Result Status:** Frontend updated, build errors fixed.

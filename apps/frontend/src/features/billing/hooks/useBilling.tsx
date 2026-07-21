@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext } from "react";
 import { getEntitlements, getSubscription } from "../api";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 
 import type { components } from "@/api-types";
 type Entitlements = components["schemas"]["EntitlementsRead"];
@@ -19,36 +20,24 @@ const BillingContext = createContext<BillingContextType | undefined>(undefined);
 
 export function BillingProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
-  const [entitlements, setEntitlements] = useState<Entitlements | null>(null);
-  const [subscription, setSubscription] = useState<Subscription | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
-  const loadBillingState = async () => {
-    if (!user) {
-      setEntitlements(null);
-      setSubscription(null);
-      setIsLoading(false);
-      return;
-    }
-    
-    setIsLoading(true);
-    try {
-      const [entData, subData] = await Promise.all([
-        getEntitlements(),
-        getSubscription()
-      ]);
-      setEntitlements(entData || null);
-      setSubscription(subData || null);
-    } catch (e) {
-      console.error("Failed to load billing state", e);
-    } finally {
-      setIsLoading(false);
-    }
+  const { data: entitlements, isLoading: entLoading, refetch: refetchEnt } = useQuery({
+    queryKey: ["entitlements"],
+    queryFn: getEntitlements,
+    enabled: !!user,
+  });
+
+  const { data: subscription, isLoading: subLoading, refetch: refetchSub } = useQuery({
+    queryKey: ["subscription"],
+    queryFn: getSubscription,
+    enabled: !!user,
+  });
+
+  const isLoading = entLoading || subLoading;
+
+  const refresh = async () => {
+    await Promise.all([refetchEnt(), refetchSub()]);
   };
-
-  useEffect(() => {
-    loadBillingState();
-  }, [user]);
 
   const hasFeature = (slug: string) => {
     if (!entitlements) return false;
@@ -61,7 +50,7 @@ export function BillingProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <BillingContext.Provider value={{ entitlements, subscription, isLoading, refresh: loadBillingState, hasFeature, getLimit }}>
+    <BillingContext.Provider value={{ entitlements: entitlements || null, subscription: subscription || null, isLoading, refresh, hasFeature, getLimit }}>
       {children}
     </BillingContext.Provider>
   );
