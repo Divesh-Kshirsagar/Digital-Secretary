@@ -14,32 +14,37 @@ import ResetPassword from './features/auth/pages/ResetPassword.tsx'
 import VerifyEmail from './features/auth/pages/VerifyEmail.tsx'
 import { AuthProvider } from './features/auth/hooks/useAuth.tsx'
 import { ProtectedRoute } from './features/auth/components/ProtectedRoute.tsx'
+import { BillingProvider } from './features/billing/hooks/useBilling.tsx'
+import BillingSettings from './features/billing/pages/BillingSettings.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       <BrowserRouter>
         <AuthProvider>
-          <Routes>
-          {/* Auth Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
-          <Route path="/verify-email" element={<VerifyEmail />} />
+          <BillingProvider>
+            <Routes>
+            {/* Auth Routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
 
-          {/* Protected Routes - App acts as Layout */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<App />}>
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/profile" element={<Profile />} />
+            {/* Protected Routes - App acts as Layout */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<App />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/settings/billing" element={<BillingSettings />} />
+              </Route>
             </Route>
-          </Route>
 
-          {/* Default */}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Routes>
+            {/* Default */}
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+          </BillingProvider>
         </AuthProvider>
       </BrowserRouter>
     </ThemeProvider>

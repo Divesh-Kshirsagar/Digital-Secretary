@@ -1,0 +1,133 @@
+import React, { useEffect, useState } from "react";
+import { useBilling } from "../hooks/useBilling";
+import { getPlans } from "../api";
+import { components } from "@/api-types";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, Building, CreditCard } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+
+type Plan = components["schemas"]["PlanRead"];
+
+export default function BillingSettings() {
+  const { subscription, isLoading: billingLoading } = useBilling();
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [plansLoading, setPlansLoading] = useState(true);
+
+  useEffect(() => {
+    getPlans().then(p => {
+      setPlans(p);
+      setPlansLoading(false);
+    }).catch(e => {
+      console.error(e);
+      setPlansLoading(false);
+    });
+  }, []);
+
+  if (billingLoading || plansLoading) {
+    return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading billing settings...</div>;
+  }
+
+  const currentPlan = subscription?.plan || null;
+
+  return (
+    <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 w-full">
+      <div>
+        <h1 className="text-3xl font-bold tracking-tight mb-2">Billing & Plans</h1>
+        <p className="text-muted-foreground">
+          Manage your subscription and billing preferences.
+        </p>
+      </div>
+
+      <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
+        <div className="p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <div className="size-16 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+              <Building className="size-8 text-primary" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-muted-foreground mb-1">Current Plan</p>
+              <div className="flex items-center gap-3">
+                <h2 className="text-2xl font-bold">{currentPlan?.name || "Free Plan"}</h2>
+                {subscription?.status === "ACTIVE" && (
+                  <Badge variant="default" className="bg-green-500/10 text-green-600 hover:bg-green-500/20 border-green-500/20">Active</Badge>
+                )}
+                {subscription?.status === "TRIALING" && (
+                  <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 hover:bg-blue-500/20 border-blue-500/20">Trialing</Badge>
+                )}
+              </div>
+            </div>
+          </div>
+          
+          <div className="flex flex-col gap-2 w-full md:w-auto">
+            <Button variant="outline" className="w-full md:w-auto">
+              <CreditCard className="size-4 mr-2" />
+              Update Payment Method
+            </Button>
+            <p className="text-xs text-center text-muted-foreground">
+              Billing is managed by administrators.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <Alert>
+        <AlertDescription>
+          For the current preview phase, subscription upgrades are processed manually by an administrator. Please reach out to support to adjust your plan.
+        </AlertDescription>
+      </Alert>
+
+      <div>
+        <h3 className="text-xl font-semibold mb-6">Available Plans</h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {plans.map((plan) => {
+            const isCurrent = currentPlan?.id === plan.id;
+            
+            return (
+              <div key={plan.id} className={`relative flex flex-col p-6 rounded-2xl border transition-all duration-200 ${isCurrent ? 'border-primary ring-1 ring-primary/20 shadow-md' : 'border-border hover:border-primary/50 hover:shadow-sm'}`}>
+                {isCurrent && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+                      Current Plan
+                    </span>
+                  </div>
+                )}
+                
+                <div className="mb-6 mt-2">
+                  <h4 className="text-lg font-semibold">{plan.name}</h4>
+                  <p className="text-sm text-muted-foreground mt-2 line-clamp-2 h-10">{plan.description}</p>
+                </div>
+                
+                <div className="mb-6 flex items-baseline gap-1">
+                  <span className="text-4xl font-bold tracking-tight">${plan.price_monthly / 100}</span>
+                  <span className="text-muted-foreground text-sm font-medium">/mo</span>
+                </div>
+                
+                <div className="flex-1">
+                  <ul className="space-y-3 mb-8">
+                    {plan.plan_features.filter(pf => pf.enabled).map((pf) => (
+                      <li key={pf.id} className="flex items-start gap-3">
+                        <CheckCircle2 className="size-5 text-primary shrink-0" />
+                        <span className="text-sm text-muted-foreground">
+                          {pf.feature?.name} {pf.limit > 0 ? `(up to ${pf.limit})` : pf.limit === -1 ? "(Unlimited)" : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <Button 
+                  variant={isCurrent ? "outline" : "default"} 
+                  className="w-full rounded-xl"
+                  disabled={isCurrent}
+                >
+                  {isCurrent ? "Current Plan" : "Request Upgrade"}
+                </Button>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

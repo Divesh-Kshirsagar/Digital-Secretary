@@ -7,8 +7,8 @@
 - [x] 4. Implement SQLAdmin views for manual plan approval and subscription assignment.
 - [x] 5. Implement read APIs (`/plans`, `/subscription`, `/entitlements`).
 - [x] 6. Build the backend authorization guards to strictly enforce features.
-- [ ] 7. Build the Billing settings page and Request Upgrade flow.
-- [ ] 8. Enforce frontend UI entitlements using `BillingProvider`, `FeatureGuard`, and `LimitGuard`.
+- [x] 7. Build the Billing settings page and Request Upgrade flow.
+- [x] 8. Enforce frontend UI entitlements using `BillingProvider`, `FeatureGuard`, and `LimitGuard`.
 - [ ] 9. Setup rigorous automated testing for entitlement boundaries.
 
 ## Future Features

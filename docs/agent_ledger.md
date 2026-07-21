@@ -238,3 +238,16 @@
   - `apps/backend/main.py`: Registered the billing router.
 - **Decision Logic:** The `RequireFeature` dependency makes it trivial to protect any API route in the future simply by adding `Depends(RequireFeature("feature-slug"))`. This prevents permission scattering. The `/entitlements` route acts as a single source of truth for the UI.
 - **Result Status:** APIs and guards are live and registered.
+
+## [2026-07-21 12:45] - Task: Implement Frontend Billing UI and Guards
+
+- **Objective:** Build the UI to display subscription state, and implement React components to enforce entitlements.
+- **Assumptions Declared:** The frontend must use a Provider to fetch entitlements exactly once on load, rather than querying endpoints over and over.
+- **Modifications Matrix:**
+  - `apps/frontend/openapi.json` & `api-types.ts`: Regenerated types to pull in the new billing endpoints.
+  - `apps/frontend/src/features/billing/hooks/useBilling.tsx`: Built Context provider that loads `entitlements` and `subscription` state.
+  - `apps/frontend/src/features/billing/components/FeatureGuard.tsx` & `LimitGuard.tsx`: Created strict declarative UI guards.
+  - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Built out the settings page to manage subscriptions manually.
+  - `apps/frontend/src/main.tsx` & `App.tsx`: Mounted the provider and route.
+- **Decision Logic:** Used declarative frontend guards (`FeatureGuard`) to cleanly hide pro UI from free users without cluttering business logic. The `BillingSettings` page explicitly calls out manual admin intervention as per MVP requirements.
+- **Result Status:** Frontend billing state is connected, rendering, and secured by declarative components.

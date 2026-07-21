@@ -1,6 +1,6 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Settings, Search, Menu, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Settings, Search, Menu, LogOut, CreditCard } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -59,6 +59,12 @@ export default function App() {
                       <SidebarMenuButton tooltip="Configuration">
                         <Settings className="size-4" />
                         <span>Configuration</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton tooltip="Billing" render={<Link to="/settings/billing" />}>
+                        <CreditCard className="size-4" />
+                        <span>Billing</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   </SidebarMenu>
