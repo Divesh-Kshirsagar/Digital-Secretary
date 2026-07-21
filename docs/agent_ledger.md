@@ -189,3 +189,15 @@
   - `docs/todo.md`: Replaced Stripe checkout/webhook tasks with SQLAdmin integration and rigorous security testing.
 - **Decision Logic:** Hardcoding plans isn't scalable for an uncertain future pricing model, so we shifted Plans to the database. Moving Stripe out of the MVP allows extreme focus on the Entitlement layer's resilience and security. Admin views will serve as the gateway for subscription management in the interim.
 - **Result Status:** Architecture and PRD updated for higher resilience and deferred payment processing.
+
+## [2026-07-21 12:02] - Task: Implement Billing Models and Database Schema
+
+- **Objective:** Create the SQLAlchemy models for the billing domain based on the architecture plan.
+- **Assumptions Declared:** Used UUIDv7 for primary keys and soft deletes as dictated by the CoreModel. 
+- **Modifications Matrix:**
+  - `apps/backend/features/billing/models.py`: Created models (Plan, Customer, Subscription, Feature, PlanFeature).
+  - `apps/backend/migrations/env.py`: Registered the new models for Alembic autogeneration.
+  - `apps/backend/migrations/versions/*_add_billing_models.py`: Generated the migration.
+  - `docs/todo.md`: Marked step 1 and 2 as completed.
+- **Decision Logic:** Strictly followed the expanded field requirements from the architecture plan. All billing relations strictly map correctly with foreign keys enforcing referential integrity. Migrated database to ensure it's in sync.
+- **Result Status:** Schema deployed and database migrated.

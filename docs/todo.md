@@ -1,8 +1,8 @@
 # Project TODOs
 
 ## Billing Domain
-- [ ] 1. Define the billing domain models with expanded fields (Plans stored in DB).
-- [ ] 2. Create database schema and Alembic migrations.
+- [x] 1. Define the billing domain models with expanded fields (Plans stored in DB).
+- [x] 2. Create database schema and Alembic migrations.
 - [ ] 3. Build robust repositories and highly secure Entitlement services.
 - [ ] 4. Implement SQLAdmin views for manual plan approval and subscription assignment.
 - [ ] 5. Implement read APIs (`/plans`, `/subscription`, `/entitlements`).
