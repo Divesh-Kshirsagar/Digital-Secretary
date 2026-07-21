@@ -27,6 +27,8 @@ from features.users.models import User, UserPreference
 from features.auth.models import AuthIdentity, Session, EmailVerificationToken, PasswordResetToken
 from features.billing.models import Plan, Customer, Subscription, Feature, PlanFeature, UpgradeRequest
 from features.organizations.models import Organization, OrganizationMember, OrganizationInvite
+from features.projects.models import Project, ProjectPreferences, ProjectSecretaryPreferences, ProjectMember
+
 
 
 # Override sqlalchemy.url with the app's settings

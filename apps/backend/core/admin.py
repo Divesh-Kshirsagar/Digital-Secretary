@@ -62,6 +62,7 @@ def setup_admin(app, engine: AsyncEngine):
     from features.users.admin import UserAdmin, UserPreferenceAdmin
     from features.billing.admin import PlanAdmin, FeatureAdmin, PlanFeatureAdmin, CustomerAdmin, SubscriptionAdmin, UpgradeRequestAdmin
     from features.organizations.admin import OrganizationAdmin, OrganizationMemberAdmin, OrganizationInviteAdmin
+    from features.projects.admin import ProjectAdmin, ProjectPreferencesAdmin, ProjectSecretaryPreferencesAdmin, ProjectMemberAdmin
     
     admin.add_view(UserAdmin)
     admin.add_view(UserPreferenceAdmin)
@@ -74,6 +75,11 @@ def setup_admin(app, engine: AsyncEngine):
     admin.add_view(OrganizationAdmin)
     admin.add_view(OrganizationMemberAdmin)
     admin.add_view(OrganizationInviteAdmin)
+    admin.add_view(ProjectAdmin)
+    admin.add_view(ProjectPreferencesAdmin)
+    admin.add_view(ProjectSecretaryPreferencesAdmin)
+    admin.add_view(ProjectMemberAdmin)
+
 
     
     return admin

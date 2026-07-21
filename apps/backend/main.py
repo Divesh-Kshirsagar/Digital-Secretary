@@ -8,6 +8,8 @@ from features.users.router import router as users_router
 from features.auth.router import router as auth_router
 from features.billing.router import router as billing_router
 from features.organizations.router import router as organizations_router
+from features.projects.router import router as projects_router
+
 
 
 @asynccontextmanager
@@ -29,6 +31,8 @@ app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(billing_router)
 app.include_router(organizations_router)
+app.include_router(projects_router)
+
 
 
 # Health Endpoints

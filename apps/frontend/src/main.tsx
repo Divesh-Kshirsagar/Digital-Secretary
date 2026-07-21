@@ -20,6 +20,9 @@ import BillingSettings from './features/billing/pages/BillingSettings.tsx'
 import { OrganizationCreation } from './features/organizations/pages/OrganizationCreation.tsx'
 import { OrganizationSettings } from './features/organizations/pages/OrganizationSettings.tsx'
 import { MemberManagement } from './features/organizations/pages/MemberManagement.tsx'
+import { ProjectsDashboard } from './features/projects/pages/ProjectsDashboard.tsx'
+import { ProjectSettings } from './features/projects/pages/ProjectSettings.tsx'
+
 
 
 const queryClient = new QueryClient()
@@ -47,6 +50,9 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/organizations/new" element={<OrganizationCreation />} />
                 <Route path="/organizations/:orgId/settings" element={<OrganizationSettings />} />
                 <Route path="/organizations/:orgId/members" element={<MemberManagement />} />
+                <Route path="/projects" element={<ProjectsDashboard />} />
+                <Route path="/projects/:projectId/settings" element={<ProjectSettings />} />
+
               </Route>
 
             </Route>

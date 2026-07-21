@@ -1,6 +1,6 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Settings, Search, Menu, LogOut, CreditCard } from "lucide-react";
+import { LayoutDashboard, Users, Settings, Search, Menu, LogOut, CreditCard, FolderOpen } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -46,6 +46,12 @@ export default function App() {
 
                 <SidebarGroupContent>
                   <SidebarMenu>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton tooltip="Projects" render={<Link to="/projects" />}>
+                        <FolderOpen className="size-4" />
+                        <span>Projects</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuButton tooltip="Dashboard" render={<Link to="/dashboard" />}>
                         <LayoutDashboard className="size-4" />
