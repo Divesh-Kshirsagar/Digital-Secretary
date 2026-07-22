@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateProject } from "../hooks/useProject";
 import { useProjectStore } from "../store/projectStore";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),

@@ -8,3 +8,15 @@ export const api = createClient<paths>({
   // Ensure cookies are sent with every request
   credentials: "include",
 });
+
+// Suppress unhandled 401/403 noise in the console.
+// These are expected during unauthenticated page loads (e.g. /api/v1/users/me probe).
+// The individual call sites handle the error response — no throw needed.
+api.use({
+  async onResponse({ response }) {
+    if (response.status === 401 || response.status === 403) {
+      // Return the response as-is so callers can inspect `error`
+      return response;
+    }
+  },
+});

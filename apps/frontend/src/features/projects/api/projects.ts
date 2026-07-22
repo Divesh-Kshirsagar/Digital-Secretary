@@ -1,4 +1,4 @@
-import api from "@/api";
+import { api } from "@/api";
 
 export type ProjectStatus = "active" | "archived" | "deleted";
 export type ProjectMemberRole = "owner" | "manager" | "contributor" | "viewer";

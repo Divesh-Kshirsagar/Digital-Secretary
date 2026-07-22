@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Archive, MoreHorizontal, Folder, FolderOpen } from "lucide-react";
 import {
   DropdownMenu,
@@ -6,8 +6,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+
 import type { ProjectWithRole } from "../api/projects";
 import { useArchiveProject } from "../hooks/useProject";
 import { useProjectStore } from "../store/projectStore";
@@ -61,15 +61,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
           {project.current_user_role && ["owner", "manager"].includes(project.current_user_role) && (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <MoreHorizontal className="h-4 w-4" />
-                </Button>
+              <DropdownMenuTrigger
+                className="flex h-7 w-7 items-center justify-center rounded-md opacity-0 group-hover:opacity-100 transition-opacity hover:bg-accent focus-visible:outline-none"
+                onClick={(e: React.MouseEvent) => e.stopPropagation()}
+              >
+                <MoreHorizontal className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => navigate(`/projects/${project.id}/settings`)}>

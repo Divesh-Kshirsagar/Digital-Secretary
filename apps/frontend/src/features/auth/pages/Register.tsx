@@ -35,8 +35,7 @@ export default function Register() {
         setServerError(data.detail ?? "Registration failed. Please try again.");
         return;
       }
-
-      navigate("/verify-email-sent");
+      navigate("/dashboard");
     } catch {
       setServerError("Something went wrong. Please try again.");
     }
