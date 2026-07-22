@@ -360,3 +360,17 @@
   - Created `docs/domain/projects.md`
 - **Decision Logic:** Preferences in separate tables follows Rule 6. Both pref tables seeded eagerly at creation. `status` enum carries business lifecycle; `is_deleted` is physical deletion — independent. All permission guards in service layer only.
 - **Result Status:** Phase 2 complete. 23 files committed feat/projects:29fe699. Migration 66cdbbdd29af applied. TypeScript 0 errors. Ready for Phase 3.
+
+## [2026-07-22 07:04] - Task: Organization Polish and Automated Testing Framework
+
+- **Objective:** Fix the UI layout nested button errors, resolve invite acceptance bypassing the service layer, establish a Playwright E2E UI testing framework, and fix failing Python API integration tests.
+- **Assumptions Declared:** Playwright can run headlessly and verify core UI routing and states. SQLAdmin UI edits bypass service layer logic, requiring manual service-like repair actions to enforce consistency.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/organizations/components/MemberList.tsx` and `MemberManagement.tsx`: Fixed Base UI `asChild` errors and properly identified current user.
+  - `apps/frontend/src/features/organizations/components/OrganizationSwitcher.tsx`: Fixed Base UI `DropdownMenuGroup` context errors.
+  - `apps/backend/features/organizations/admin.py`: Disabled direct `status` edits on `OrganizationInvite` and added a `repair_accept` action to safely populate missing `organization_members` rows.
+  - `tests/playwright/`: Initialized Playwright and wrote E2E specifications for Auth, Organizations, and Projects.
+  - `tests/integration/test_auth.py`: Corrected assertion signature for the health check endpoint.
+  - `apps/frontend/src/features/auth/pages/Register.tsx`: Fixed unmapped redirect route, allowing `ProtectedRoute` to handle the unauthenticated bounce properly.
+- **Decision Logic:** The DropdownMenu from Base UI manages its own internal button structure, making standard Radix `asChild` patterns fail—removed them to satisfy context. To stop administrators from putting the database in an invalid state via SQLAdmin, direct mutation of the invite status was blocked, replaced with an atomic `repair_accept` action. Playwright was added natively using its official runner to allow visual headless testing against the running Vite and FastAPI services.
+- **Result Status:** All API integration tests pass (8/8). Playwright E2E tests execute and correctly validate frontend auth boundaries. Commits created and pushed.
