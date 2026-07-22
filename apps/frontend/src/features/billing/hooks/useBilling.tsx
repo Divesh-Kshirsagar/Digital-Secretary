@@ -25,19 +25,23 @@ export function BillingProvider({ children }: { children: React.ReactNode }) {
     queryKey: ["entitlements"],
     queryFn: getEntitlements,
     enabled: !!user,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
   });
 
   const { data: subscription, isLoading: subLoading, refetch: refetchSub } = useQuery({
     queryKey: ["subscription"],
     queryFn: getSubscription,
     enabled: !!user,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
   });
 
   const isLoading = entLoading || subLoading;
 
-  const refresh = async () => {
+  const refresh = React.useCallback(async () => {
     await Promise.all([refetchEnt(), refetchSub()]);
-  };
+  }, [refetchEnt, refetchSub]);
 
   const hasFeature = (slug: string) => {
     if (!entitlements) return false;

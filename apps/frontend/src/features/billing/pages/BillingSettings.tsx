@@ -21,13 +21,18 @@ export default function BillingSettings() {
   const { data: upgradeRequest, isLoading: upgradeLoading } = useQuery({
     queryKey: ["upgrade-request"],
     queryFn: getMyUpgradeRequest,
+    staleTime: 0,
+    refetchOnWindowFocus: true,
   });
 
   const upgradeMutation = useMutation({
     mutationFn: ({ planId, note }: { planId: string; note?: string }) =>
       submitUpgradeRequest(planId, note),
     onSuccess: () => {
+      // Invalidate all billing data so everything re-fetches fresh
       queryClient.invalidateQueries({ queryKey: ["upgrade-request"] });
+      queryClient.invalidateQueries({ queryKey: ["subscription"] });
+      queryClient.invalidateQueries({ queryKey: ["entitlements"] });
     },
   });
 
@@ -139,8 +144,16 @@ export default function BillingSettings() {
         <div className="grid md:grid-cols-3 gap-6">
           {plans.map((plan) => {
             const isCurrent = currentPlan?.id === plan.id;
-            const hasPendingForThisPlan =
-              pendingRequest?.requested_plan_id === plan.id;
+            const hasPendingForThisPlan = pendingRequest?.requested_plan_id === plan.id;
+            // Approved request pointing to this plan — subscription may not have reloaded yet
+            const hasApprovedForThisPlan = approvedRequest?.requested_plan_id === plan.id && !isCurrent;
+            const isDisabled = isCurrent || hasPendingForThisPlan || hasApprovedForThisPlan || upgradeMutation.isPending;
+
+            let buttonLabel = "Request Upgrade";
+            if (isCurrent) buttonLabel = "Current Plan";
+            else if (hasPendingForThisPlan) buttonLabel = "Request Pending…";
+            else if (hasApprovedForThisPlan) buttonLabel = "Upgrade Approved ✓";
+            else if (upgradeMutation.isPending) buttonLabel = "Submitting…";
 
             return (
               <div
@@ -196,20 +209,14 @@ export default function BillingSettings() {
                 <Button
                   variant={isCurrent ? "outline" : "default"}
                   className="w-full rounded-xl"
-                  disabled={isCurrent || hasPendingForThisPlan || upgradeMutation.isPending}
+                  disabled={isDisabled}
                   onClick={() => {
-                    if (!isCurrent) {
+                    if (!isDisabled) {
                       upgradeMutation.mutate({ planId: plan.id });
                     }
                   }}
                 >
-                  {isCurrent
-                    ? "Current Plan"
-                    : hasPendingForThisPlan
-                    ? "Request Pending…"
-                    : upgradeMutation.isPending
-                    ? "Submitting…"
-                    : "Request Upgrade"}
+                  {buttonLabel}
                 </Button>
 
                 {upgradeMutation.isError && !isCurrent && (
