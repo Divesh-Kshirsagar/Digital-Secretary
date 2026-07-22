@@ -386,3 +386,18 @@
 - **Decision Logic:** The root cause was two separate issues: (1) TanStack Query was caching `subscription` indefinitely — `staleTime: 0` + `refetchOnWindowFocus: true` ensures fresh data whenever the user returns from the admin panel. (2) The old inline admin edit only changed `UpgradeRequest.status`; it never wrote the new `plan_id` into `Subscription`, so the subscription API kept returning the free plan. The new `@action` methods are the single authoritative upgrade path.
 - **Result Status:** Committed to `feat/projects`. Billing page now correctly shows updated plan name after approval and disables the "Request Upgrade" button.
 
+
+## [2026-07-22 22:11] - Task: Phase 3 — Context System
+
+- **Objective:** Implement the Context System as defined in Phase 3.
+- **Assumptions Declared:** Contexts are self-referential hierarchies within a project. Backend endpoints support fetching the full tree via recursive CTE or flat lists. Frontend represents them via an explorer sidebar and manager dialog.
+- **Modifications Matrix:**
+  - Created `apps/backend/features/contexts/models.py` (Context).
+  - Created `apps/backend/features/contexts/schemas.py`, `repository.py`, `service.py`, `router.py`.
+  - Created `docs/domain/contexts.md` domain spec.
+  - Added Alembic migration `1ecc901d4563_add_contexts_table.py` and upgraded head.
+  - Added `apps/frontend/src/features/contexts/types.ts`, `api.ts`, `hooks.ts`.
+  - Added `apps/frontend/src/features/contexts/components/ContextBadge.tsx`, `ContextManager.tsx`, `ContextExplorer.tsx`.
+  - Added `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` and updated `main.tsx` routing.
+- **Decision Logic:** Isolated Contexts domain. Implemented frontend `ContextExplorer` inside `ProjectWorkspace` layout to act as the primary navigation bar for Phase 4 entities. Used recursive React components to render the tree seamlessly. Checked off Phase 3 in `todo.md`.
+- **Result Status:** Phase 3 implemented. Code pushed and verified. Ready for Phase 4 (Entities).

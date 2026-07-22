@@ -22,6 +22,7 @@ import { OrganizationSettings } from './features/organizations/pages/Organizatio
 import { MemberManagement } from './features/organizations/pages/MemberManagement.tsx'
 import { ProjectsDashboard } from './features/projects/pages/ProjectsDashboard.tsx'
 import { ProjectSettings } from './features/projects/pages/ProjectSettings.tsx'
+import { ProjectWorkspace } from './features/projects/pages/ProjectWorkspace.tsx'
 
 
 
@@ -51,6 +52,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/organizations/:orgId/settings" element={<OrganizationSettings />} />
                 <Route path="/organizations/:orgId/members" element={<MemberManagement />} />
                 <Route path="/projects" element={<ProjectsDashboard />} />
+                <Route path="/projects/:projectId" element={<ProjectWorkspace />} />
                 <Route path="/projects/:projectId/settings" element={<ProjectSettings />} />
 
               </Route>

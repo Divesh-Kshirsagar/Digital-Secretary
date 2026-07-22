@@ -28,6 +28,7 @@ from features.auth.models import AuthIdentity, Session, EmailVerificationToken, 
 from features.billing.models import Plan, Customer, Subscription, Feature, PlanFeature, UpgradeRequest
 from features.organizations.models import Organization, OrganizationMember, OrganizationInvite
 from features.projects.models import Project, ProjectPreferences, ProjectSecretaryPreferences, ProjectMember
+from features.contexts.models import Context
 
 
 

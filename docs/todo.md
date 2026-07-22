@@ -19,10 +19,10 @@
 - [ ] Deliverable: `docs/domain/projects.md`
 
 ## Phase 3 — Context System
-- [ ] Database: `contexts`, `entity_contexts`.
-- [ ] Features: Nested contexts, Context hierarchy, Context colors/icons, Context filtering.
-- [ ] Frontend: Context Explorer, Context Sidebar, Context Manager.
-- [ ] Deliverable: `docs/domain/contexts.md`
+- [x] Database: `contexts`, `entity_contexts`.
+- [x] Features: Nested contexts, Context hierarchy, Context colors/icons, Context filtering.
+- [x] Frontend: Context Explorer, Context Sidebar, Context Manager.
+- [x] Deliverable: `docs/domain/contexts.md`
 
 ## Phase 4 — Core Entity System ⭐
 - [ ] Database: `entities`, `entity_documents`, `entity_metadata`, `entity_assignments`, `entity_schedule`.

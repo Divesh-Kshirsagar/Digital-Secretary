@@ -9,6 +9,7 @@ from features.auth.router import router as auth_router
 from features.billing.router import router as billing_router
 from features.organizations.router import router as organizations_router
 from features.projects.router import router as projects_router
+from features.contexts.router import router as contexts_router
 
 
 
@@ -31,6 +32,7 @@ app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(billing_router)
 app.include_router(organizations_router)
+app.include_router(contexts_router)
 app.include_router(projects_router)
 
 
