@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Building, CreditCard, Clock, XCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { useEffect } from "react";
 
 export default function BillingSettings() {
   const { subscription, isLoading: billingLoading } = useBilling();
@@ -36,6 +37,19 @@ export default function BillingSettings() {
     },
   });
 
+  const pendingRequest = upgradeRequest?.status === "PENDING" ? upgradeRequest : null;
+  const approvedRequest = upgradeRequest?.status === "APPROVED" ? upgradeRequest : null;
+  const rejectedRequest = upgradeRequest?.status === "REJECTED" ? upgradeRequest : null;
+
+  // When we detect an approved request, immediately refetch the subscription
+  // so the current plan card reflects the upgraded plan.
+  useEffect(() => {
+    if (approvedRequest) {
+      queryClient.invalidateQueries({ queryKey: ["subscription"] });
+      queryClient.invalidateQueries({ queryKey: ["entitlements"] });
+    }
+  }, [approvedRequest?.id, queryClient]);
+
   if (billingLoading || plansLoading || upgradeLoading) {
     return (
       <div className="p-8 text-center text-muted-foreground animate-pulse">
@@ -44,10 +58,17 @@ export default function BillingSettings() {
     );
   }
 
-  const currentPlan = subscription?.plan || null;
-  const pendingRequest = upgradeRequest?.status === "PENDING" ? upgradeRequest : null;
-  const approvedRequest = upgradeRequest?.status === "APPROVED" ? upgradeRequest : null;
-  const rejectedRequest = upgradeRequest?.status === "REJECTED" ? upgradeRequest : null;
+  // Derive the effective current plan:
+  // If the subscription has already been updated (plan_id matches approved request),
+  // use that. Otherwise fall back to the approved request's plan so the card
+  // is never stale even if the subscription cache hasn't caught up yet.
+  const subscriptionPlan = subscription?.plan || null;
+  const approvedPlan = approvedRequest?.requested_plan || null;
+  const currentPlan =
+    approvedPlan && subscriptionPlan?.id !== approvedPlan.id
+      ? approvedPlan          // subscription cache is stale — show approved plan
+      : subscriptionPlan;     // subscription is up-to-date
+  const currentStatus = subscription?.status ?? null;
 
   return (
     <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 w-full">
