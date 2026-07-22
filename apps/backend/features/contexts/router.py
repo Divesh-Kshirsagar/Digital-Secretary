@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from core.database import get_db
 from core.schemas import StandardResponse
-from features.auth.dependencies import require_user
+from features.auth.dependencies import get_current_user
 from features.projects.dependencies import require_project_member
 from . import schemas
 from . import service
@@ -11,7 +11,7 @@ from . import service
 router = APIRouter(
     prefix="/api/v1/projects/{project_id}/contexts",
     tags=["Contexts"],
-    dependencies=[Depends(require_user)] # Also needs project member access
+    dependencies=[Depends(get_current_user)] # Also needs project member access
 )
 
 @router.get("", response_model=StandardResponse[list[schemas.ContextTreeResponse] | list[schemas.ContextResponse]])
