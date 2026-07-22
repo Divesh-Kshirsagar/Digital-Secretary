@@ -1,7 +1,7 @@
 import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from core.exceptions import NotFoundException, ForbiddenException, BadRequestException
+from fastapi import HTTPException, status
 from .models import Context
 from .schemas import ContextCreate, ContextUpdate
 
@@ -53,7 +53,7 @@ async def create_context(
     if data.parent_id:
         parent = await session.get(Context, data.parent_id)
         if not parent or parent.is_deleted or parent.project_id != project_id:
-            raise BadRequestException("Invalid parent context ID.")
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid parent context ID.")
 
     context = Context(
         project_id=project_id,
@@ -73,22 +73,22 @@ async def update_context(
 ) -> Context:
     context = await session.get(Context, context_id)
     if not context or context.is_deleted or context.project_id != project_id:
-        raise NotFoundException("Context not found in this project.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Context not found in this project.")
 
     # Cycle detection is important: a context cannot be its own parent,
     # nor a parent of one of its ancestors.
     if data.parent_id:
         if data.parent_id == context_id:
-            raise BadRequestException("A context cannot be its own parent.")
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="A context cannot be its own parent.")
         
         # Traverse up to check for cycles
         current_parent_id = data.parent_id
         while current_parent_id:
             if current_parent_id == context_id:
-                raise BadRequestException("Circular context dependency detected.")
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Circular context dependency detected.")
             parent = await session.get(Context, current_parent_id)
             if not parent:
-                raise BadRequestException("Invalid parent context ID.")
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid parent context ID.")
             current_parent_id = parent.parent_id
 
     for key, value in data.model_dump(exclude_unset=True).items():
@@ -106,7 +106,7 @@ async def delete_context(
 ):
     context = await session.get(Context, context_id)
     if not context or context.is_deleted or context.project_id != project_id:
-        raise NotFoundException("Context not found in this project.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Context not found in this project.")
         
     # Soft delete
     context.is_deleted = True
