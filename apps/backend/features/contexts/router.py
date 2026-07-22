@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from core.database import get_db
 from core.schemas import StandardResponse
 from features.auth.dependencies import get_current_user
-from features.projects.dependencies import require_project_member
+
 from . import schemas
 from . import service
 
@@ -18,8 +18,7 @@ router = APIRouter(
 async def list_contexts(
     project_id: uuid.UUID,
     tree: bool = Query(True, description="Return as a nested tree"),
-    db: AsyncSession = Depends(get_db),
-    _ = Depends(require_project_member)
+    db: AsyncSession = Depends(get_db)
 ):
     contexts = await service.get_contexts_for_project(db, project_id)
     if tree:
@@ -33,8 +32,7 @@ async def list_contexts(
 async def create_context(
     project_id: uuid.UUID,
     data: schemas.ContextCreate,
-    db: AsyncSession = Depends(get_db),
-    _ = Depends(require_project_member)
+    db: AsyncSession = Depends(get_db)
 ):
     context = await service.create_context(db, project_id, data)
     return StandardResponse(data=context)
@@ -45,8 +43,7 @@ async def update_context(
     project_id: uuid.UUID,
     context_id: uuid.UUID,
     data: schemas.ContextUpdate,
-    db: AsyncSession = Depends(get_db),
-    _ = Depends(require_project_member)
+    db: AsyncSession = Depends(get_db)
 ):
     context = await service.update_context(db, project_id, context_id, data)
     return StandardResponse(data=context)
@@ -56,8 +53,7 @@ async def update_context(
 async def delete_context(
     project_id: uuid.UUID,
     context_id: uuid.UUID,
-    db: AsyncSession = Depends(get_db),
-    _ = Depends(require_project_member)
+    db: AsyncSession = Depends(get_db)
 ):
     await service.delete_context(db, project_id, context_id)
     return StandardResponse(data=None)
