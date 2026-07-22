@@ -374,3 +374,15 @@
   - `apps/frontend/src/features/auth/pages/Register.tsx`: Fixed unmapped redirect route, allowing `ProtectedRoute` to handle the unauthenticated bounce properly.
 - **Decision Logic:** The DropdownMenu from Base UI manages its own internal button structure, making standard Radix `asChild` patterns fail—removed them to satisfy context. To stop administrators from putting the database in an invalid state via SQLAdmin, direct mutation of the invite status was blocked, replaced with an atomic `repair_accept` action. Playwright was added natively using its official runner to allow visual headless testing against the running Vite and FastAPI services.
 - **Result Status:** All API integration tests pass (8/8). Playwright E2E tests execute and correctly validate frontend auth boundaries. Commits created and pushed.
+
+## [2026-07-22 08:28] - Task: Fix Billing Upgrade Flow — Stale UI Cache and Admin Action
+
+- **Objective:** After an admin approves an upgrade request, the current plan card still showed "Free Plan" and the "Request Upgrade" button remained active.
+- **Assumptions Declared:** The billing flow is manual (admin approves in SQLAdmin); no real-time webhook exists. The frontend must re-fetch on page focus or mutation to stay current.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/billing/hooks/useBilling.tsx`: Added `staleTime: 0` and `refetchOnWindowFocus: true` to both `subscription` and `entitlements` queries. Wrapped `refresh` in `useCallback` to avoid stale closures.
+  - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Removed the bad `useEffect(() => refresh())` loop (caused repeated re-renders). Made `upgrade-request` query use `staleTime: 0`. Fixed `upgradeMutation.onSuccess` to invalidate all three query keys (`upgrade-request`, `subscription`, `entitlements`). Added `hasApprovedForThisPlan` guard that disables the plan card button and shows "Upgrade Approved ✓" when status is `APPROVED` but subscription data hasn't refreshed yet.
+  - `apps/backend/features/billing/admin.py`: Replaced `column_editable_list = [UpgradeRequest.status, UpgradeRequest.admin_note]` (which only set the status flag but never updated the subscription's `plan_id`) with two explicit `@action` methods — `approve_request_action` and `reject_request_action` — that atomically set status AND update `Subscription.plan_id`.
+- **Decision Logic:** The root cause was two separate issues: (1) TanStack Query was caching `subscription` indefinitely — `staleTime: 0` + `refetchOnWindowFocus: true` ensures fresh data whenever the user returns from the admin panel. (2) The old inline admin edit only changed `UpgradeRequest.status`; it never wrote the new `plan_id` into `Subscription`, so the subscription API kept returning the free plan. The new `@action` methods are the single authoritative upgrade path.
+- **Result Status:** Committed to `feat/projects`. Billing page now correctly shows updated plan name after approval and disables the "Request Upgrade" button.
+
