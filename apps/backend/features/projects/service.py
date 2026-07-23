@@ -5,8 +5,21 @@ from typing import Optional
 from fastapi import HTTPException, status
 
 from .repository import ProjectRepository
-from .models import Project, ProjectPreferences, ProjectSecretaryPreferences, ProjectMember, ProjectStatus, ProjectMemberRole
-from .schemas import ProjectCreate, ProjectUpdate, ProjectPreferencesUpdate, ProjectSecretaryPreferencesUpdate, ProjectMemberAdd
+from .models import (
+    Project,
+    ProjectPreferences,
+    ProjectSecretaryPreferences,
+    ProjectMember,
+    ProjectStatus,
+    ProjectMemberRole,
+)
+from .schemas import (
+    ProjectCreate,
+    ProjectUpdate,
+    ProjectPreferencesUpdate,
+    ProjectSecretaryPreferencesUpdate,
+    ProjectMemberAdd,
+)
 
 
 def _slugify(name: str) -> str:
@@ -50,10 +63,14 @@ class ProjectService:
     async def get_project(self, project_id: uuid.UUID) -> Project:
         project = await self.repo.get_by_id(project_id)
         if not project:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Project not found")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Project not found"
+            )
         return project
 
-    async def list_org_projects(self, org_id: uuid.UUID, include_archived: bool = False) -> list[Project]:
+    async def list_org_projects(
+        self, org_id: uuid.UUID, include_archived: bool = False
+    ) -> list[Project]:
         return await self.repo.list_by_org(org_id, include_archived=include_archived)
 
     async def get_user_projects(
@@ -66,21 +83,29 @@ class ProjectService:
     ) -> Project:
         project = await self.get_project(project_id)
         await self._require_manager(project_id, requesting_user_id)
-        return await self.repo.update(project, name=data.name, description=data.description)
+        return await self.repo.update(
+            project, name=data.name, description=data.description
+        )
 
-    async def archive_project(self, project_id: uuid.UUID, requesting_user_id: uuid.UUID) -> Project:
+    async def archive_project(
+        self, project_id: uuid.UUID, requesting_user_id: uuid.UUID
+    ) -> Project:
         await self._require_owner(project_id, requesting_user_id)
         project = await self.get_project(project_id)
         return await self.repo.set_status(project, ProjectStatus.ARCHIVED)
 
-    async def restore_project(self, project_id: uuid.UUID, requesting_user_id: uuid.UUID) -> Project:
+    async def restore_project(
+        self, project_id: uuid.UUID, requesting_user_id: uuid.UUID
+    ) -> Project:
         project = await self.repo.get_by_id(project_id)
         if not project:
             raise HTTPException(status_code=404, detail="Project not found")
         await self._require_owner(project_id, requesting_user_id)
         return await self.repo.set_status(project, ProjectStatus.ACTIVE)
 
-    async def delete_project(self, project_id: uuid.UUID, requesting_user_id: uuid.UUID) -> None:
+    async def delete_project(
+        self, project_id: uuid.UUID, requesting_user_id: uuid.UUID
+    ) -> None:
         await self._require_owner(project_id, requesting_user_id)
         project = await self.get_project(project_id)
         await self.repo.soft_delete(project, requesting_user_id)
@@ -96,7 +121,10 @@ class ProjectService:
         return prefs
 
     async def update_preferences(
-        self, project_id: uuid.UUID, data: ProjectPreferencesUpdate, requesting_user_id: uuid.UUID
+        self,
+        project_id: uuid.UUID,
+        data: ProjectPreferencesUpdate,
+        requesting_user_id: uuid.UUID,
     ) -> ProjectPreferences:
         await self._require_manager(project_id, requesting_user_id)
         prefs = await self.get_preferences(project_id)
@@ -109,14 +137,19 @@ class ProjectService:
             theme=data.theme,
         )
 
-    async def get_secretary_preferences(self, project_id: uuid.UUID) -> ProjectSecretaryPreferences:
+    async def get_secretary_preferences(
+        self, project_id: uuid.UUID
+    ) -> ProjectSecretaryPreferences:
         prefs = await self.repo.get_secretary_preferences(project_id)
         if not prefs:
             prefs = await self.repo.create_secretary_preferences(project_id)
         return prefs
 
     async def update_secretary_preferences(
-        self, project_id: uuid.UUID, data: ProjectSecretaryPreferencesUpdate, requesting_user_id: uuid.UUID
+        self,
+        project_id: uuid.UUID,
+        data: ProjectSecretaryPreferencesUpdate,
+        requesting_user_id: uuid.UUID,
     ) -> ProjectSecretaryPreferences:
         await self._require_manager(project_id, requesting_user_id)
         prefs = await self.get_secretary_preferences(project_id)
@@ -136,12 +169,17 @@ class ProjectService:
         return await self.repo.get_members(project_id)
 
     async def add_member(
-        self, project_id: uuid.UUID, data: ProjectMemberAdd, requesting_user_id: uuid.UUID
+        self,
+        project_id: uuid.UUID,
+        data: ProjectMemberAdd,
+        requesting_user_id: uuid.UUID,
     ) -> ProjectMember:
         await self._require_manager(project_id, requesting_user_id)
         existing = await self.repo.get_member(project_id, data.user_id)
         if existing:
-            raise HTTPException(status_code=400, detail="User is already a project member")
+            raise HTTPException(
+                status_code=400, detail="User is already a project member"
+            )
         return await self.repo.add_member(project_id, data.user_id, data.role)
 
     async def update_member_role(
@@ -158,37 +196,55 @@ class ProjectService:
         return await self.repo.update_member_role(member, new_role)
 
     async def remove_member(
-        self, project_id: uuid.UUID, target_user_id: uuid.UUID, requesting_user_id: uuid.UUID
+        self,
+        project_id: uuid.UUID,
+        target_user_id: uuid.UUID,
+        requesting_user_id: uuid.UUID,
     ) -> None:
         await self._require_manager(project_id, requesting_user_id)
         member = await self.repo.get_member(project_id, target_user_id)
         if not member:
             raise HTTPException(status_code=404, detail="Member not found")
         if member.role == ProjectMemberRole.OWNER:
-            raise HTTPException(status_code=400, detail="Cannot remove the project owner")
+            raise HTTPException(
+                status_code=400, detail="Cannot remove the project owner"
+            )
         await self.repo.remove_member(member, requesting_user_id)
 
     # -----------------------------------------------------------------------
     # Permission helpers
     # -----------------------------------------------------------------------
 
-    async def require_membership(self, project_id: uuid.UUID, user_id: uuid.UUID) -> ProjectMember:
+    async def require_membership(
+        self, project_id: uuid.UUID, user_id: uuid.UUID
+    ) -> ProjectMember:
         member = await self.repo.get_member(project_id, user_id)
         if not member:
             raise HTTPException(status_code=403, detail="Not a member of this project")
         return member
 
-    async def get_current_user_role(self, project_id: uuid.UUID, user_id: uuid.UUID) -> Optional[ProjectMemberRole]:
+    async def get_current_user_role(
+        self, project_id: uuid.UUID, user_id: uuid.UUID
+    ) -> Optional[ProjectMemberRole]:
         member = await self.repo.get_member(project_id, user_id)
         return member.role if member else None
 
-    async def _require_manager(self, project_id: uuid.UUID, user_id: uuid.UUID) -> ProjectMember:
+    async def _require_manager(
+        self, project_id: uuid.UUID, user_id: uuid.UUID
+    ) -> ProjectMember:
         member = await self.repo.get_member(project_id, user_id)
-        if not member or member.role not in [ProjectMemberRole.OWNER, ProjectMemberRole.MANAGER]:
-            raise HTTPException(status_code=403, detail="You must be a project owner or manager")
+        if not member or member.role not in [
+            ProjectMemberRole.OWNER,
+            ProjectMemberRole.MANAGER,
+        ]:
+            raise HTTPException(
+                status_code=403, detail="You must be a project owner or manager"
+            )
         return member
 
-    async def _require_owner(self, project_id: uuid.UUID, user_id: uuid.UUID) -> ProjectMember:
+    async def _require_owner(
+        self, project_id: uuid.UUID, user_id: uuid.UUID
+    ) -> ProjectMember:
         member = await self.repo.get_member(project_id, user_id)
         if not member or member.role != ProjectMemberRole.OWNER:
             raise HTTPException(status_code=403, detail="You must be the project owner")

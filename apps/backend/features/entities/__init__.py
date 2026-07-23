@@ -1,0 +1,3 @@
+"""
+Entities feature module.
+"""

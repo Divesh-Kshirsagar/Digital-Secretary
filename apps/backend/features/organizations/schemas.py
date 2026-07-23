@@ -11,6 +11,7 @@ from .models import OrgMemberRole, InviteStatus
 # Organization Schemas
 # ---------------------------------------------------------------------------
 
+
 class OrganizationCreate(BaseModel):
     name: str
     description: Optional[str] = None
@@ -48,6 +49,7 @@ class OrganizationRead(BaseModel):
 # Member Schemas
 # ---------------------------------------------------------------------------
 
+
 class MemberRead(BaseModel):
     id: uuid.UUID
     org_id: uuid.UUID
@@ -65,6 +67,7 @@ class MemberRoleUpdate(BaseModel):
 # ---------------------------------------------------------------------------
 # Invite Schemas
 # ---------------------------------------------------------------------------
+
 
 class InviteCreate(BaseModel):
     email: str
@@ -93,6 +96,7 @@ class InviteRead(BaseModel):
 # ---------------------------------------------------------------------------
 # Enriched org with current user's membership role
 # ---------------------------------------------------------------------------
+
 
 class OrganizationWithRole(OrganizationRead):
     current_user_role: OrgMemberRole

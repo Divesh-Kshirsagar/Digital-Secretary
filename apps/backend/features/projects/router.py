@@ -1,5 +1,5 @@
 import uuid
-from typing import List, Optional
+from typing import List
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,7 +13,6 @@ from .schemas import (
     ProjectCreate,
     ProjectUpdate,
     ProjectRead,
-    ProjectListItem,
     ProjectWithRole,
     ProjectPreferencesRead,
     ProjectPreferencesUpdate,
@@ -34,6 +33,7 @@ def get_project_service(session: AsyncSession = Depends(get_db)) -> ProjectServi
 # ---------------------------------------------------------------------------
 # Org-scoped project routes
 # ---------------------------------------------------------------------------
+
 
 @router.post(
     "/api/v1/organizations/{org_id}/projects",
@@ -64,7 +64,9 @@ async def list_projects(
     """List all projects in an org that the current user is a member of."""
     project_roles = await svc.get_user_projects(current_user.id, org_id)
     result = [
-        ProjectWithRole(**ProjectRead.model_validate(p).model_dump(), current_user_role=role)
+        ProjectWithRole(
+            **ProjectRead.model_validate(p).model_dump(), current_user_role=role
+        )
         for p, role in project_roles
     ]
     return StandardResponse(data=result)
@@ -73,6 +75,7 @@ async def list_projects(
 # ---------------------------------------------------------------------------
 # Project-level routes
 # ---------------------------------------------------------------------------
+
 
 @router.get(
     "/api/v1/projects/{project_id}",
@@ -88,7 +91,9 @@ async def get_project(
     project = await svc.get_project(project_id)
     role = await svc.get_current_user_role(project_id, current_user.id)
     return StandardResponse(
-        data=ProjectWithRole(**ProjectRead.model_validate(project).model_dump(), current_user_role=role)
+        data=ProjectWithRole(
+            **ProjectRead.model_validate(project).model_dump(), current_user_role=role
+        )
     )
 
 
@@ -152,6 +157,7 @@ async def delete_project(
 # ---------------------------------------------------------------------------
 # Preferences
 # ---------------------------------------------------------------------------
+
 
 @router.get(
     "/api/v1/projects/{project_id}/preferences",
@@ -217,6 +223,7 @@ async def update_secretary_preferences(
 # Members
 # ---------------------------------------------------------------------------
 
+
 @router.get(
     "/api/v1/projects/{project_id}/members",
     response_model=StandardResponse[List[ProjectMemberRead]],
@@ -260,7 +267,9 @@ async def update_project_member_role(
     svc: ProjectService = Depends(get_project_service),
 ):
     """Update a member's project role. Requires owner."""
-    member = await svc.update_member_role(project_id, user_id, data.role, current_user.id)
+    member = await svc.update_member_role(
+        project_id, user_id, data.role, current_user.id
+    )
     return StandardResponse(data=ProjectMemberRead.model_validate(member))
 
 

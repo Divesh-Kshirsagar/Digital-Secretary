@@ -5,6 +5,7 @@ from core.config import settings
 
 ALGORITHM = "HS256"
 
+
 def create_access_token(subject: str, expires_delta: timedelta | None = None) -> str:
     """
     Generate an access JWT token.
@@ -12,11 +13,14 @@ def create_access_token(subject: str, expires_delta: timedelta | None = None) ->
     if expires_delta:
         expire = datetime.now(timezone.utc) + expires_delta
     else:
-        expire = datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    
+        expire = datetime.now(timezone.utc) + timedelta(
+            minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
+        )
+
     to_encode = {"exp": expire, "sub": str(subject), "type": "access"}
     encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
+
 
 def decode_token(token: str) -> Dict[str, Any]:
     """

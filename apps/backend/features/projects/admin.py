@@ -1,12 +1,26 @@
 from sqladmin import ModelView
-from .models import Project, ProjectPreferences, ProjectSecretaryPreferences, ProjectMember
+from .models import (
+    Project,
+    ProjectPreferences,
+    ProjectSecretaryPreferences,
+    ProjectMember,
+)
 
 
 class ProjectAdmin(ModelView, model=Project):
     name = "Project"
     name_plural = "Projects"
     icon = "fa-solid fa-folder"
-    column_list = ["id", "org_id", "name", "slug", "status", "created_by", "is_deleted", "created_at"]
+    column_list = [
+        "id",
+        "org_id",
+        "name",
+        "slug",
+        "status",
+        "created_by",
+        "is_deleted",
+        "created_at",
+    ]
     column_searchable_list = ["name", "slug"]
     column_sortable_list = ["name", "status", "created_at"]
     can_create = True

@@ -3,6 +3,7 @@ from typing import Optional
 from datetime import datetime
 from uuid import UUID
 
+
 class ContextBase(BaseModel):
     name: str = Field(..., max_length=255)
     description: Optional[str] = None
@@ -10,8 +11,10 @@ class ContextBase(BaseModel):
     icon: Optional[str] = Field(None, max_length=64)
     parent_id: Optional[UUID] = None
 
+
 class ContextCreate(ContextBase):
     pass
+
 
 class ContextUpdate(BaseModel):
     name: Optional[str] = Field(None, max_length=255)
@@ -19,6 +22,7 @@ class ContextUpdate(BaseModel):
     color: Optional[str] = Field(None, max_length=64)
     icon: Optional[str] = Field(None, max_length=64)
     parent_id: Optional[UUID] = None
+
 
 class ContextResponse(ContextBase):
     id: UUID
@@ -29,7 +33,9 @@ class ContextResponse(ContextBase):
 
     model_config = ConfigDict(from_attributes=True)
 
+
 class ContextTreeResponse(ContextResponse):
     children: list["ContextTreeResponse"] = []
+
 
 ContextTreeResponse.model_rebuild()

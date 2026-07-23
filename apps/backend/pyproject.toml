@@ -23,6 +23,11 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
+    "pre-commit>=4.6.1",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "ruff>=0.15.22",
 ]
+
+[tool.ruff.lint]
+ignore = ["E712", "E402", "F403", "F841", "F821"]

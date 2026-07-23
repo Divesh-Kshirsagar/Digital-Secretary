@@ -1,10 +1,8 @@
-import { defineConfig } from '@hey-api/openapi-ts';
+import { defineConfig } from "@hey-api/openapi-ts";
 
 export default defineConfig({
-  client: '@hey-api/client-fetch',
-  input: './openapi.json',
-  output: 'src/client',
-  plugins: [
-    '@tanstack/react-query',
-  ],
+	client: "@hey-api/client-fetch",
+	input: "./openapi.json",
+	output: "src/client",
+	plugins: ["@tanstack/react-query"],
 });

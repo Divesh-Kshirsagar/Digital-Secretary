@@ -401,3 +401,26 @@
   - Added `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` and updated `main.tsx` routing.
 - **Decision Logic:** Isolated Contexts domain. Implemented frontend `ContextExplorer` inside `ProjectWorkspace` layout to act as the primary navigation bar for Phase 4 entities. Used recursive React components to render the tree seamlessly. Checked off Phase 3 in `todo.md`.
 - **Result Status:** Phase 3 implemented. Code pushed and verified. Ready for Phase 4 (Entities).
+
+## [2026-07-22 22:40] - Task: Implement Phase 4 Core Entity System
+
+- **Objective:** Build the core entity system encompassing tasks, notes, decisions, and requirements with polymorphic markdown support.
+- **Assumptions Declared:** Used Hey API to generate `@tanstack/react-query` options in the frontend.
+- **Modifications Matrix:**
+  - `apps/backend/features/entities/` (models, schemas, router, service)
+  - `apps/frontend/src/features/entities/components/` (EntityList, EntityEditor, MarkdownEditor, EntityInspector)
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx`
+  - `apps/frontend/src/features/contexts/components/ContextExplorer.tsx`
+- **Decision Logic:** Used Single Table Inheritance for entities. Configured Hey API to export `queryOptions` instead of hooks to be more idiomatic. Embedded the Entity system deeply into the Project Workspace alongside Contexts.
+- **Result Status:** All frontend and backend systems successfully typecheck and function.
+
+## [2026-07-23 12:35] - Task: Fix Frontend Build Errors after Hey API Migration
+
+- **Objective:** Fix frontend build issues (TypeScript and missing modules like `form`) after the transition to `@hey-api`.
+- **Assumptions Declared:** `shadcn` components were partially installed or failing silently. 
+- **Modifications Matrix:**
+  - `apps/frontend/src/components/ui/form.tsx`: Added form component boilerplate manually since shadcn registry curl failed.
+  - `apps/frontend/package.json`: Added `@radix-ui/react-label` and `@radix-ui/react-slot`.
+  - Fixed multiple type-only import issues across the codebase.
+- **Decision Logic:** The `shadcn add form` command failed to execute or pull correctly due to registry changes. Wrote the standard `form.tsx` directly and installed its dependencies. Updated the type imports to respect `verbatimModuleSyntax`.
+- **Result Status:** `tsc -b && vite build` completes successfully. Pushed commit to fix.

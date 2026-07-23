@@ -4,7 +4,14 @@ from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
 
-from .models import Project, ProjectPreferences, ProjectSecretaryPreferences, ProjectMember, ProjectStatus, ProjectMemberRole
+from .models import (
+    Project,
+    ProjectPreferences,
+    ProjectSecretaryPreferences,
+    ProjectMember,
+    ProjectStatus,
+    ProjectMemberRole,
+)
 
 
 class ProjectRepository:
@@ -23,7 +30,13 @@ class ProjectRepository:
         created_by: uuid.UUID,
         description: Optional[str] = None,
     ) -> Project:
-        project = Project(org_id=org_id, name=name, slug=slug, created_by=created_by, description=description)
+        project = Project(
+            org_id=org_id,
+            name=name,
+            slug=slug,
+            created_by=created_by,
+            description=description,
+        )
         self.session.add(project)
         await self.session.flush()
         await self.session.refresh(project)
@@ -38,16 +51,24 @@ class ProjectRepository:
 
     async def get_by_slug(self, org_id: uuid.UUID, slug: str) -> Optional[Project]:
         stmt = select(Project).where(
-            and_(Project.org_id == org_id, Project.slug == slug, Project.is_deleted == False)
+            and_(
+                Project.org_id == org_id,
+                Project.slug == slug,
+                Project.is_deleted == False,
+            )
         )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def list_by_org(self, org_id: uuid.UUID, include_archived: bool = False) -> list[Project]:
+    async def list_by_org(
+        self, org_id: uuid.UUID, include_archived: bool = False
+    ) -> list[Project]:
         conditions = [Project.org_id == org_id, Project.is_deleted == False]
         if not include_archived:
             conditions.append(Project.status != ProjectStatus.ARCHIVED)
-        stmt = select(Project).where(and_(*conditions)).order_by(Project.created_at.desc())
+        stmt = (
+            select(Project).where(and_(*conditions)).order_by(Project.created_at.desc())
+        )
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
 
@@ -76,8 +97,12 @@ class ProjectRepository:
     # Preferences
     # -----------------------------------------------------------------------
 
-    async def get_preferences(self, project_id: uuid.UUID) -> Optional[ProjectPreferences]:
-        stmt = select(ProjectPreferences).where(ProjectPreferences.project_id == project_id)
+    async def get_preferences(
+        self, project_id: uuid.UUID
+    ) -> Optional[ProjectPreferences]:
+        stmt = select(ProjectPreferences).where(
+            ProjectPreferences.project_id == project_id
+        )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -88,19 +113,27 @@ class ProjectRepository:
         await self.session.refresh(prefs)
         return prefs
 
-    async def update_preferences(self, prefs: ProjectPreferences, **kwargs) -> ProjectPreferences:
+    async def update_preferences(
+        self, prefs: ProjectPreferences, **kwargs
+    ) -> ProjectPreferences:
         for key, value in kwargs.items():
             if value is not None:
                 setattr(prefs, key, value)
         await self.session.flush()
         return prefs
 
-    async def get_secretary_preferences(self, project_id: uuid.UUID) -> Optional[ProjectSecretaryPreferences]:
-        stmt = select(ProjectSecretaryPreferences).where(ProjectSecretaryPreferences.project_id == project_id)
+    async def get_secretary_preferences(
+        self, project_id: uuid.UUID
+    ) -> Optional[ProjectSecretaryPreferences]:
+        stmt = select(ProjectSecretaryPreferences).where(
+            ProjectSecretaryPreferences.project_id == project_id
+        )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def create_secretary_preferences(self, project_id: uuid.UUID) -> ProjectSecretaryPreferences:
+    async def create_secretary_preferences(
+        self, project_id: uuid.UUID
+    ) -> ProjectSecretaryPreferences:
         prefs = ProjectSecretaryPreferences(project_id=project_id)
         self.session.add(prefs)
         await self.session.flush()
@@ -120,7 +153,9 @@ class ProjectRepository:
     # Members
     # -----------------------------------------------------------------------
 
-    async def get_member(self, project_id: uuid.UUID, user_id: uuid.UUID) -> Optional[ProjectMember]:
+    async def get_member(
+        self, project_id: uuid.UUID, user_id: uuid.UUID
+    ) -> Optional[ProjectMember]:
         stmt = select(ProjectMember).where(
             and_(
                 ProjectMember.project_id == project_id,
@@ -133,7 +168,10 @@ class ProjectRepository:
 
     async def get_members(self, project_id: uuid.UUID) -> list[ProjectMember]:
         stmt = select(ProjectMember).where(
-            and_(ProjectMember.project_id == project_id, ProjectMember.is_deleted == False)
+            and_(
+                ProjectMember.project_id == project_id,
+                ProjectMember.is_deleted == False,
+            )
         )
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
@@ -147,7 +185,9 @@ class ProjectRepository:
         await self.session.refresh(member)
         return member
 
-    async def update_member_role(self, member: ProjectMember, role: ProjectMemberRole) -> ProjectMember:
+    async def update_member_role(
+        self, member: ProjectMember, role: ProjectMemberRole
+    ) -> ProjectMember:
         member.role = role
         await self.session.flush()
         return member
@@ -158,7 +198,9 @@ class ProjectRepository:
         member.deleted_by = deleted_by
         await self.session.flush()
 
-    async def get_projects_for_user(self, user_id: uuid.UUID, org_id: uuid.UUID) -> list[tuple[Project, ProjectMemberRole]]:
+    async def get_projects_for_user(
+        self, user_id: uuid.UUID, org_id: uuid.UUID
+    ) -> list[tuple[Project, ProjectMemberRole]]:
         """Return all active projects in an org that a user is a member of."""
         stmt = (
             select(Project, ProjectMember.role)

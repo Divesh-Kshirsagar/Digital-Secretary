@@ -34,7 +34,15 @@ class OrganizationInviteAdmin(ModelView, model=OrganizationInvite):
     name = "Organization Invite"
     name_plural = "Organization Invites"
     icon = "fa-solid fa-envelope"
-    column_list = ["id", "org_id", "email", "role", "status", "expires_at", "created_at"]
+    column_list = [
+        "id",
+        "org_id",
+        "email",
+        "role",
+        "status",
+        "expires_at",
+        "created_at",
+    ]
     column_searchable_list = ["email"]
     can_create = False
     # Prevent direct status edits — use the "Repair Accept" action instead
@@ -53,7 +61,9 @@ class OrganizationInviteAdmin(ModelView, model=OrganizationInvite):
         add_in_detail=True,
         add_in_list=True,
     )
-    async def repair_accept_action(self, request: Request, pks: list) -> RedirectResponse:
+    async def repair_accept_action(
+        self, request: Request, pks: list
+    ) -> RedirectResponse:
         """
         Safe admin repair for invites whose status was manually set to ACCEPTED
         without the service layer running. Finds the user by email and inserts
@@ -61,7 +71,9 @@ class OrganizationInviteAdmin(ModelView, model=OrganizationInvite):
         """
         async with AsyncSessionLocal() as session:
             for pk in pks:
-                invite_stmt = select(OrganizationInvite).where(OrganizationInvite.id == pk)
+                invite_stmt = select(OrganizationInvite).where(
+                    OrganizationInvite.id == pk
+                )
                 result = await session.execute(invite_stmt)
                 invite = result.scalar_one_or_none()
                 if not invite:
@@ -99,5 +111,7 @@ class OrganizationInviteAdmin(ModelView, model=OrganizationInvite):
 
             await session.commit()
 
-        referer = request.headers.get("Referer", request.url_for("admin:list", identity="organizationinvite"))
+        referer = request.headers.get(
+            "Referer", request.url_for("admin:list", identity="organizationinvite")
+        )
         return RedirectResponse(referer, status_code=302)

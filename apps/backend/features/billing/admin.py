@@ -3,7 +3,16 @@ from starlette.requests import Request
 from starlette.responses import RedirectResponse
 from sqlalchemy import select
 from core.database import AsyncSessionLocal
-from .models import Plan, Customer, Subscription, Feature, PlanFeature, UpgradeRequest, UpgradeRequestStatus
+from .models import (
+    Plan,
+    Customer,
+    Subscription,
+    Feature,
+    PlanFeature,
+    UpgradeRequest,
+    UpgradeRequestStatus,
+)
+
 
 class PlanAdmin(ModelView, model=Plan):
     column_list = [Plan.id, Plan.name, Plan.slug, Plan.price_monthly, Plan.is_active]
@@ -12,6 +21,7 @@ class PlanAdmin(ModelView, model=Plan):
     name_plural = "Billing Plans"
     icon = "fa-solid fa-tags"
 
+
 class FeatureAdmin(ModelView, model=Feature):
     column_list = [Feature.id, Feature.name, Feature.slug]
     column_searchable_list = [Feature.name, Feature.slug]
@@ -19,11 +29,19 @@ class FeatureAdmin(ModelView, model=Feature):
     name_plural = "Features"
     icon = "fa-solid fa-star"
 
+
 class PlanFeatureAdmin(ModelView, model=PlanFeature):
-    column_list = [PlanFeature.id, PlanFeature.plan_id, PlanFeature.feature_id, PlanFeature.limit, PlanFeature.enabled]
+    column_list = [
+        PlanFeature.id,
+        PlanFeature.plan_id,
+        PlanFeature.feature_id,
+        PlanFeature.limit,
+        PlanFeature.enabled,
+    ]
     name = "Plan Feature"
     name_plural = "Plan Features"
     icon = "fa-solid fa-link"
+
 
 class CustomerAdmin(ModelView, model=Customer):
     column_list = [Customer.id, Customer.user_id, Customer.email]
@@ -32,13 +50,20 @@ class CustomerAdmin(ModelView, model=Customer):
     name_plural = "Billing Customers"
     icon = "fa-solid fa-users"
 
+
 class SubscriptionAdmin(ModelView, model=Subscription):
-    column_list = [Subscription.id, Subscription.customer_id, Subscription.plan_id, Subscription.status]
+    column_list = [
+        Subscription.id,
+        Subscription.customer_id,
+        Subscription.plan_id,
+        Subscription.status,
+    ]
     column_searchable_list = [Subscription.id]
     column_editable_list = [Subscription.plan_id, Subscription.status]
     name = "Subscription"
     name_plural = "Subscriptions"
     icon = "fa-solid fa-file-invoice-dollar"
+
 
 class UpgradeRequestAdmin(ModelView, model=UpgradeRequest):
     # Show pending requests prominently
@@ -68,7 +93,9 @@ class UpgradeRequestAdmin(ModelView, model=UpgradeRequest):
         add_in_detail=True,
         add_in_list=True,
     )
-    async def approve_request_action(self, request: Request, pks: list) -> RedirectResponse:
+    async def approve_request_action(
+        self, request: Request, pks: list
+    ) -> RedirectResponse:
         async with AsyncSessionLocal() as session:
             for pk in pks:
                 req_stmt = select(UpgradeRequest).where(UpgradeRequest.id == pk)
@@ -76,24 +103,30 @@ class UpgradeRequestAdmin(ModelView, model=UpgradeRequest):
                 upgrade_req = result.scalar_one_or_none()
                 if not upgrade_req:
                     continue
-                
+
                 # Mark as approved
                 upgrade_req.status = UpgradeRequestStatus.APPROVED
-                
+
                 # Find their active subscription
-                sub_stmt = select(Subscription).where(
-                    Subscription.customer_id == upgrade_req.customer_id,
-                    Subscription.is_deleted == False
-                ).order_by(Subscription.created_at.desc())
+                sub_stmt = (
+                    select(Subscription)
+                    .where(
+                        Subscription.customer_id == upgrade_req.customer_id,
+                        Subscription.is_deleted == False,
+                    )
+                    .order_by(Subscription.created_at.desc())
+                )
                 sub_result = await session.execute(sub_stmt)
                 sub = sub_result.scalar_one_or_none()
-                
+
                 if sub:
                     sub.plan_id = upgrade_req.requested_plan_id
-            
+
             await session.commit()
-            
-        referer = request.headers.get("Referer", request.url_for("admin:list", identity="upgraderequest"))
+
+        referer = request.headers.get(
+            "Referer", request.url_for("admin:list", identity="upgraderequest")
+        )
         return RedirectResponse(referer, status_code=302)
 
     @action(
@@ -103,7 +136,9 @@ class UpgradeRequestAdmin(ModelView, model=UpgradeRequest):
         add_in_detail=True,
         add_in_list=True,
     )
-    async def reject_request_action(self, request: Request, pks: list) -> RedirectResponse:
+    async def reject_request_action(
+        self, request: Request, pks: list
+    ) -> RedirectResponse:
         async with AsyncSessionLocal() as session:
             for pk in pks:
                 req_stmt = select(UpgradeRequest).where(UpgradeRequest.id == pk)
@@ -111,10 +146,12 @@ class UpgradeRequestAdmin(ModelView, model=UpgradeRequest):
                 upgrade_req = result.scalar_one_or_none()
                 if not upgrade_req:
                     continue
-                
+
                 upgrade_req.status = UpgradeRequestStatus.REJECTED
-                
+
             await session.commit()
-            
-        referer = request.headers.get("Referer", request.url_for("admin:list", identity="upgraderequest"))
+
+        referer = request.headers.get(
+            "Referer", request.url_for("admin:list", identity="upgraderequest")
+        )
         return RedirectResponse(referer, status_code=302)

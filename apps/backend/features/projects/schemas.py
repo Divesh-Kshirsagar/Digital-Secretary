@@ -2,7 +2,6 @@ import uuid
 from typing import Optional
 from datetime import datetime
 from pydantic import BaseModel, field_validator
-import re
 
 from .models import ProjectStatus, ProjectMemberRole, AIAutonomyLevel
 
@@ -10,6 +9,7 @@ from .models import ProjectStatus, ProjectMemberRole, AIAutonomyLevel
 # ---------------------------------------------------------------------------
 # Project Schemas
 # ---------------------------------------------------------------------------
+
 
 class ProjectCreate(BaseModel):
     name: str
@@ -45,6 +45,7 @@ class ProjectRead(BaseModel):
 
 class ProjectListItem(BaseModel):
     """Lightweight project summary for list views."""
+
     id: uuid.UUID
     org_id: uuid.UUID
     name: str
@@ -59,6 +60,7 @@ class ProjectListItem(BaseModel):
 # ---------------------------------------------------------------------------
 # Preferences Schemas
 # ---------------------------------------------------------------------------
+
 
 class ProjectPreferencesRead(BaseModel):
     id: uuid.UUID
@@ -100,6 +102,7 @@ class ProjectSecretaryPreferencesUpdate(BaseModel):
 # Member Schemas
 # ---------------------------------------------------------------------------
 
+
 class ProjectMemberRead(BaseModel):
     id: uuid.UUID
     project_id: uuid.UUID
@@ -122,6 +125,7 @@ class ProjectMemberRoleUpdate(BaseModel):
 # ---------------------------------------------------------------------------
 # Enriched: project with current user's role
 # ---------------------------------------------------------------------------
+
 
 class ProjectWithRole(ProjectRead):
     current_user_role: Optional[ProjectMemberRole] = None

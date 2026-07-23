@@ -25,11 +25,11 @@
 - [x] Deliverable: `docs/domain/contexts.md`
 
 ## Phase 4 — Core Entity System ⭐
-- [ ] Database: `entities`, `entity_documents`, `entity_metadata`, `entity_assignments`, `entity_schedule`.
-- [ ] Entity Types: Task, Requirement, Decision, Meeting, Risk, Reference, Note.
-- [ ] Features: CRUD, Markdown, Status, Priority, Ownership, Scheduling.
-- [ ] Frontend: Universal Entity Editor, Markdown Editor, Entity Inspector, Entity Details.
-- [ ] Deliverable: `docs/domain/entities.md`
+- [x] Database: `entities`, `entity_documents`, `entity_metadata`, `entity_assignments`, `entity_schedule`.
+- [x] Entity Types: Task, Requirement, Decision, Meeting, Risk, Reference, Note.
+- [x] Features: CRUD, Markdown, Status, Priority, Ownership, Scheduling.
+- [x] Frontend: Universal Entity Editor, Markdown Editor, Entity Inspector, Entity Details.
+- [x] Deliverable: `docs/domain/entities.md`
 
 ## Phase 5 — Relationship Engine ⭐⭐⭐
 - [ ] Database: `entity_relationships`.

@@ -10,13 +10,20 @@ class Context(CoreModel):
     Contexts form a dynamic, hierarchical grouping mechanism (replacing sprints/tags/modules).
     An entity can belong to multiple contexts.
     """
+
     __tablename__ = "contexts"
 
     project_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False, index=True
+        UUID(as_uuid=True),
+        ForeignKey("projects.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
     )
     parent_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("contexts.id", ondelete="CASCADE"), nullable=True, index=True
+        UUID(as_uuid=True),
+        ForeignKey("contexts.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -26,9 +33,14 @@ class Context(CoreModel):
 
     # Relationships
     children: Mapped[list["Context"]] = relationship(
-        "Context", backref=relationship("Context", remote_side="Context.id")
+        "Context",
+        back_populates="parent",
+        cascade="all, delete-orphan",
     )
-    
+    parent: Mapped["Context | None"] = relationship(
+        "Context", back_populates="children", remote_side="Context.id"
+    )
+
     # We define project relationship via backref from Project (or define it here)
     # But since project is defined in features.projects, we avoid tight circular imports
-    # if not strictly necessary. 
+    # if not strictly necessary.
