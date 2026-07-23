@@ -24,20 +24,15 @@
 - [x] Frontend: Context Explorer, Context Sidebar, Context Manager.
 - [x] Deliverable: `docs/domain/contexts.md`
 
-## Phase 4 — Core Entity System ⭐
-- [x] Database: `entities`, `entity_documents`, `entity_metadata`, `entity_assignments`, `entity_schedule`.
-- [x] Entity Types: Task, Requirement, Decision, Meeting, Risk, Reference, Note.
-- [x] Features: CRUD, Markdown, Status, Priority, Ownership, Scheduling.
-- [x] Frontend: Universal Entity Editor, Markdown Editor, Entity Inspector, Entity Details.
-- [x] Deliverable: `docs/domain/entities.md`
-
-## Phase 5 — Relationship Engine ⭐⭐⭐
-- [ ] Database: `entity_relationships`.
-- [ ] Types: depends_on, blocks, mentions, references, implements, affects, related_to.
-- [ ] Features: Create/Delete relationship, Graph traversal, Validation.
-- [ ] Frontend: Relationship Panel, Relationship Picker, Graph Preview.
-- [ ] Deliverable: `docs/domain/relationships.md`
-
+## Phase 5 — Relationship Engine (feat/relationships)
+- [ ] Database: Create `EntityRelationship` model and alembic migration `add_entity_relationships_table`.
+- [ ] Backend: Create `apps/backend/features/relationships/` (schemas, service, router) and handle cycle validation.
+- [ ] Frontend: Regenerate OpenAPI types.
+- [ ] Frontend: Create `RelationshipPanel.tsx` in `apps/frontend/src/features/relationships/components/`.
+- [ ] Frontend: Create `RelationshipPicker.tsx` searchable dropdown.
+- [ ] Frontend: Create `GraphPreview.tsx` using a force-directed graph library.
+- [ ] UI Integration: Embed `RelationshipPanel` into `EntityInspector.tsx`.
+- [ ] Testing: Write integration tests in `tests/integration/test_relationships.py` for graph boundaries and cycle prevention.
 ## Phase 6 — Views & Layout Engine ⭐⭐⭐
 - [ ] Database: `saved_views`.
 - [ ] Views: System Views (Tasks, Notes, etc.), User Views, Temporary Views.

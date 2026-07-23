@@ -25,8 +25,14 @@ from core.database import CoreModel
 from core.config import settings
 
 # Import all models to ensure they are registered with CoreModel.metadata
+from features.users.models import *
+from features.auth.models import *
+from features.organizations.models import *
+from features.billing.models import *
+from features.projects.models import *
 from features.contexts.models import *
 from features.entities.models import *
+from features.relationships.models import *
 
 
 # Override sqlalchemy.url with the app's settings
