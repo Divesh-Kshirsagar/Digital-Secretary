@@ -4,6 +4,7 @@ from datetime import datetime
 from typing import Optional
 from .models import UserStatus
 
+
 class UserPreferenceRead(BaseModel):
     id: uuid.UUID
     theme: str
@@ -13,6 +14,7 @@ class UserPreferenceRead(BaseModel):
     time_format: str
     start_week_on: str
     model_config = ConfigDict(from_attributes=True)
+
 
 class UserRead(BaseModel):
     id: uuid.UUID

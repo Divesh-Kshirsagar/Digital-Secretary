@@ -1,8 +1,9 @@
 from pydantic import BaseModel, ConfigDict
 import uuid
 from datetime import datetime
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict
 from .models import SubscriptionStatus, UpgradeRequestStatus
+
 
 class FeatureRead(BaseModel):
     id: uuid.UUID
@@ -10,6 +11,7 @@ class FeatureRead(BaseModel):
     slug: str
     description: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
+
 
 class PlanFeatureRead(BaseModel):
     id: uuid.UUID
@@ -19,6 +21,7 @@ class PlanFeatureRead(BaseModel):
     enabled: bool
     feature: Optional[FeatureRead] = None
     model_config = ConfigDict(from_attributes=True)
+
 
 class PlanRead(BaseModel):
     id: uuid.UUID
@@ -34,6 +37,7 @@ class PlanRead(BaseModel):
     updated_at: datetime
     model_config = ConfigDict(from_attributes=True)
 
+
 class CustomerRead(BaseModel):
     id: uuid.UUID
     user_id: uuid.UUID
@@ -42,6 +46,7 @@ class CustomerRead(BaseModel):
     created_at: datetime
     updated_at: datetime
     model_config = ConfigDict(from_attributes=True)
+
 
 class SubscriptionRead(BaseModel):
     id: uuid.UUID
@@ -57,15 +62,18 @@ class SubscriptionRead(BaseModel):
     updated_at: datetime
     model_config = ConfigDict(from_attributes=True)
 
+
 class EntitlementsRead(BaseModel):
     plan_slug: Optional[str] = None
     status: Optional[SubscriptionStatus] = None
     features: Dict[str, bool] = {}
     limits: Dict[str, int] = {}
 
+
 class UpgradeRequestCreate(BaseModel):
     requested_plan_id: uuid.UUID
     user_note: Optional[str] = None
+
 
 class UpgradeRequestRead(BaseModel):
     id: uuid.UUID
@@ -78,4 +86,3 @@ class UpgradeRequestRead(BaseModel):
     created_at: datetime
     updated_at: datetime
     model_config = ConfigDict(from_attributes=True)
-

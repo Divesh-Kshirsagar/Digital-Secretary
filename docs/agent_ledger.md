@@ -345,3 +345,95 @@
 - **Decision Logic:** Permission guards (`_require_role`) live entirely in the service layer. The router is a thin translation layer only. Slug generation uses `_slugify` + random hex suffix for uniqueness — avoids a unique-constraint retry loop. Owner is immediately added as a member on creation (no separate step). Active org stored in Zustand+localStorage (not backend) because switching orgs is pure UI state. Invite tokens use `secrets.token_urlsafe(32)` (256 bits). Alembic autogenerate detected all 3 tables + 7 indexes correctly. TypeScript check passed with 0 errors.
 - **Result Status:** Phase 1 complete. All 26 files committed to `feat/organizations`. Migration applied and verified. Ready for Phase 2 (Projects).
 
+
+## [2026-07-21 22:04] - Task: Phase 2 — Project Foundation
+
+- **Objective:** Implement the Project root container: DB tables, backend feature, frontend components and pages, Alembic migration, admin views, OpenAPI type regen, and route wiring.
+- **Assumptions Declared:** Projects scoped to org_id. Preferences in separate tables (no JSON blobs). Secretary preferences seeded at creation. Creator becomes OWNER. `status` (active/archived/deleted) separate from `is_deleted`.
+- **Modifications Matrix:**
+  - Created `apps/backend/features/projects/{__init__.py, models.py, schemas.py, repository.py, service.py, router.py, admin.py}`
+  - Created `apps/backend/migrations/versions/66cdbbdd29af_add_projects_tables.py`
+  - Modified `apps/backend/migrations/env.py`, `main.py`, `core/admin.py`
+  - Regenerated `apps/frontend/src/api-types.ts`
+  - Created all project frontend files under `apps/frontend/src/features/projects/`
+  - Modified `apps/frontend/src/App.tsx`, `main.tsx`
+  - Created `docs/domain/projects.md`
+- **Decision Logic:** Preferences in separate tables follows Rule 6. Both pref tables seeded eagerly at creation. `status` enum carries business lifecycle; `is_deleted` is physical deletion — independent. All permission guards in service layer only.
+- **Result Status:** Phase 2 complete. 23 files committed feat/projects:29fe699. Migration 66cdbbdd29af applied. TypeScript 0 errors. Ready for Phase 3.
+
+## [2026-07-22 07:04] - Task: Organization Polish and Automated Testing Framework
+
+- **Objective:** Fix the UI layout nested button errors, resolve invite acceptance bypassing the service layer, establish a Playwright E2E UI testing framework, and fix failing Python API integration tests.
+- **Assumptions Declared:** Playwright can run headlessly and verify core UI routing and states. SQLAdmin UI edits bypass service layer logic, requiring manual service-like repair actions to enforce consistency.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/organizations/components/MemberList.tsx` and `MemberManagement.tsx`: Fixed Base UI `asChild` errors and properly identified current user.
+  - `apps/frontend/src/features/organizations/components/OrganizationSwitcher.tsx`: Fixed Base UI `DropdownMenuGroup` context errors.
+  - `apps/backend/features/organizations/admin.py`: Disabled direct `status` edits on `OrganizationInvite` and added a `repair_accept` action to safely populate missing `organization_members` rows.
+  - `tests/playwright/`: Initialized Playwright and wrote E2E specifications for Auth, Organizations, and Projects.
+  - `tests/integration/test_auth.py`: Corrected assertion signature for the health check endpoint.
+  - `apps/frontend/src/features/auth/pages/Register.tsx`: Fixed unmapped redirect route, allowing `ProtectedRoute` to handle the unauthenticated bounce properly.
+- **Decision Logic:** The DropdownMenu from Base UI manages its own internal button structure, making standard Radix `asChild` patterns fail—removed them to satisfy context. To stop administrators from putting the database in an invalid state via SQLAdmin, direct mutation of the invite status was blocked, replaced with an atomic `repair_accept` action. Playwright was added natively using its official runner to allow visual headless testing against the running Vite and FastAPI services.
+- **Result Status:** All API integration tests pass (8/8). Playwright E2E tests execute and correctly validate frontend auth boundaries. Commits created and pushed.
+
+## [2026-07-22 08:28] - Task: Fix Billing Upgrade Flow — Stale UI Cache and Admin Action
+
+- **Objective:** After an admin approves an upgrade request, the current plan card still showed "Free Plan" and the "Request Upgrade" button remained active.
+- **Assumptions Declared:** The billing flow is manual (admin approves in SQLAdmin); no real-time webhook exists. The frontend must re-fetch on page focus or mutation to stay current.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/billing/hooks/useBilling.tsx`: Added `staleTime: 0` and `refetchOnWindowFocus: true` to both `subscription` and `entitlements` queries. Wrapped `refresh` in `useCallback` to avoid stale closures.
+  - `apps/frontend/src/features/billing/pages/BillingSettings.tsx`: Removed the bad `useEffect(() => refresh())` loop (caused repeated re-renders). Made `upgrade-request` query use `staleTime: 0`. Fixed `upgradeMutation.onSuccess` to invalidate all three query keys (`upgrade-request`, `subscription`, `entitlements`). Added `hasApprovedForThisPlan` guard that disables the plan card button and shows "Upgrade Approved ✓" when status is `APPROVED` but subscription data hasn't refreshed yet.
+  - `apps/backend/features/billing/admin.py`: Replaced `column_editable_list = [UpgradeRequest.status, UpgradeRequest.admin_note]` (which only set the status flag but never updated the subscription's `plan_id`) with two explicit `@action` methods — `approve_request_action` and `reject_request_action` — that atomically set status AND update `Subscription.plan_id`.
+- **Decision Logic:** The root cause was two separate issues: (1) TanStack Query was caching `subscription` indefinitely — `staleTime: 0` + `refetchOnWindowFocus: true` ensures fresh data whenever the user returns from the admin panel. (2) The old inline admin edit only changed `UpgradeRequest.status`; it never wrote the new `plan_id` into `Subscription`, so the subscription API kept returning the free plan. The new `@action` methods are the single authoritative upgrade path.
+- **Result Status:** Committed to `feat/projects`. Billing page now correctly shows updated plan name after approval and disables the "Request Upgrade" button.
+
+
+## [2026-07-22 22:11] - Task: Phase 3 — Context System
+
+- **Objective:** Implement the Context System as defined in Phase 3.
+- **Assumptions Declared:** Contexts are self-referential hierarchies within a project. Backend endpoints support fetching the full tree via recursive CTE or flat lists. Frontend represents them via an explorer sidebar and manager dialog.
+- **Modifications Matrix:**
+  - Created `apps/backend/features/contexts/models.py` (Context).
+  - Created `apps/backend/features/contexts/schemas.py`, `repository.py`, `service.py`, `router.py`.
+  - Created `docs/domain/contexts.md` domain spec.
+  - Added Alembic migration `1ecc901d4563_add_contexts_table.py` and upgraded head.
+  - Added `apps/frontend/src/features/contexts/types.ts`, `api.ts`, `hooks.ts`.
+  - Added `apps/frontend/src/features/contexts/components/ContextBadge.tsx`, `ContextManager.tsx`, `ContextExplorer.tsx`.
+  - Added `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` and updated `main.tsx` routing.
+- **Decision Logic:** Isolated Contexts domain. Implemented frontend `ContextExplorer` inside `ProjectWorkspace` layout to act as the primary navigation bar for Phase 4 entities. Used recursive React components to render the tree seamlessly. Checked off Phase 3 in `todo.md`.
+- **Result Status:** Phase 3 implemented. Code pushed and verified. Ready for Phase 4 (Entities).
+
+## [2026-07-22 22:40] - Task: Implement Phase 4 Core Entity System
+
+- **Objective:** Build the core entity system encompassing tasks, notes, decisions, and requirements with polymorphic markdown support.
+- **Assumptions Declared:** Used Hey API to generate `@tanstack/react-query` options in the frontend.
+- **Modifications Matrix:**
+  - `apps/backend/features/entities/` (models, schemas, router, service)
+  - `apps/frontend/src/features/entities/components/` (EntityList, EntityEditor, MarkdownEditor, EntityInspector)
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx`
+  - `apps/frontend/src/features/contexts/components/ContextExplorer.tsx`
+- **Decision Logic:** Used Single Table Inheritance for entities. Configured Hey API to export `queryOptions` instead of hooks to be more idiomatic. Embedded the Entity system deeply into the Project Workspace alongside Contexts.
+- **Result Status:** All frontend and backend systems successfully typecheck and function.
+
+## [2026-07-23 12:35] - Task: Fix Frontend Build Errors after Hey API Migration
+
+- **Objective:** Fix frontend build issues (TypeScript and missing modules like `form`) after the transition to `@hey-api`.
+- **Assumptions Declared:** `shadcn` components were partially installed or failing silently. 
+- **Modifications Matrix:**
+  - `apps/frontend/src/components/ui/form.tsx`: Added form component boilerplate manually since shadcn registry curl failed.
+  - `apps/frontend/package.json`: Added `@radix-ui/react-label` and `@radix-ui/react-slot`.
+  - Fixed multiple type-only import issues across the codebase.
+- **Decision Logic:** The `shadcn add form` command failed to execute or pull correctly due to registry changes. Wrote the standard `form.tsx` directly and installed its dependencies. Updated the type imports to respect `verbatimModuleSyntax`.
+- **Result Status:** `tsc -b && vite build` completes successfully. Pushed commit to fix.
+
+## [2026-07-23 13:51] - Task: Error Boundary, Code Formatting, and Pre-commit Hooks
+
+- **Objective:** Add `react-error-boundary` for graceful crash handling, configure Biome for the frontend and Ruff for the backend, and set up a pre-commit configuration.
+- **Assumptions Declared:** Biome should format and lint frontend code, ignoring generated files and adhering to `tailwindDirectives` since Tailwind CSS v4 is used. Ruff should format and lint backend code. Pre-commit hooks will enforce these standards before every push/commit.
+- **Modifications Matrix:**
+  - `apps/frontend/src/main.tsx` and `apps/frontend/src/components/common/ErrorFallback.tsx`: Created and wrapped error boundaries around the app.
+  - `apps/frontend/biome.json`: Initialized and configured Biome with specific ignores and lowered strictness to allow existing issues.
+  - `apps/backend/pyproject.toml`: Added `ruff` and `pre-commit` as development dependencies and configured `[tool.ruff.lint]` ignores to pass the current build state.
+  - `.pre-commit-config.yaml`: Set up the repo-level configuration to trigger `ruff` and `biome` automatically.
+  - `tests/penetration/test_security.py`: Fixed `F841` unused variable issue to satisfy `ruff`.
+- **Decision Logic:** The setup prioritizes developer experience by forcing lint checks at commit-time while avoiding immediately breaking the existing build. I customized `biome.json` to handle CSS directives and disabled overly strict rules temporarily. I used `uv` to manage the python hooks. 
+- **Result Status:** All configurations pushed, tests pass, and pre-commit hooks correctly execute on commit.

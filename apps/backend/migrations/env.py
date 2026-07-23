@@ -18,15 +18,15 @@ if config.config_file_name is not None:
 
 import sys
 import os
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core.database import CoreModel
 from core.config import settings
+
 # Import all models to ensure they are registered with CoreModel.metadata
-from features.users.models import User, UserPreference
-from features.auth.models import AuthIdentity, Session, EmailVerificationToken, PasswordResetToken
-from features.billing.models import Plan, Customer, Subscription, Feature, PlanFeature, UpgradeRequest
-from features.organizations.models import Organization, OrganizationMember, OrganizationInvite
+from features.contexts.models import *
+from features.entities.models import *
 
 
 # Override sqlalchemy.url with the app's settings

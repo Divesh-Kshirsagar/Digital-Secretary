@@ -1,6 +1,6 @@
 import uuid
 from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.database import get_db
@@ -27,6 +27,7 @@ router = APIRouter(prefix="/api/v1/organizations", tags=["Organizations"])
 # Dependency: build service
 # ---------------------------------------------------------------------------
 
+
 def get_org_service(session: AsyncSession = Depends(get_db)) -> OrganizationService:
     return OrganizationService(OrganizationRepository(session))
 
@@ -34,6 +35,7 @@ def get_org_service(session: AsyncSession = Depends(get_db)) -> OrganizationServ
 # ---------------------------------------------------------------------------
 # Organization CRUD
 # ---------------------------------------------------------------------------
+
 
 @router.post("", response_model=StandardResponse[OrganizationRead], status_code=201)
 async def create_organization(
@@ -54,7 +56,9 @@ async def list_my_organizations(
     """List all organizations the current user belongs to."""
     org_roles = await svc.get_user_organizations(current_user.id)
     result = [
-        OrganizationWithRole(**OrganizationRead.model_validate(org).model_dump(), current_user_role=role)
+        OrganizationWithRole(
+            **OrganizationRead.model_validate(org).model_dump(), current_user_role=role
+        )
         for org, role in org_roles
     ]
     return StandardResponse(data=result)
@@ -99,6 +103,7 @@ async def delete_organization(
 # Member management
 # ---------------------------------------------------------------------------
 
+
 @router.get("/{org_id}/members", response_model=StandardResponse[List[MemberRead]])
 async def list_members(
     org_id: uuid.UUID,
@@ -111,7 +116,9 @@ async def list_members(
     return StandardResponse(data=[MemberRead.model_validate(m) for m in members])
 
 
-@router.patch("/{org_id}/members/{user_id}/role", response_model=StandardResponse[MemberRead])
+@router.patch(
+    "/{org_id}/members/{user_id}/role", response_model=StandardResponse[MemberRead]
+)
 async def update_member_role(
     org_id: uuid.UUID,
     user_id: uuid.UUID,
@@ -140,7 +147,12 @@ async def remove_member(
 # Invite flow
 # ---------------------------------------------------------------------------
 
-@router.post("/{org_id}/members/invite", response_model=StandardResponse[InviteRead], status_code=201)
+
+@router.post(
+    "/{org_id}/members/invite",
+    response_model=StandardResponse[InviteRead],
+    status_code=201,
+)
 async def invite_member(
     org_id: uuid.UUID,
     data: InviteCreate,

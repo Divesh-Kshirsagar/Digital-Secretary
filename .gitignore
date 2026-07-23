@@ -77,3 +77,5 @@ Desktop.ini
 # Local agent and generated analysis output
 .claude/
 graphify-out/
+playwright-report/
+test-results/

@@ -5,6 +5,7 @@ from core.config import settings
 
 logger = logging.getLogger(__name__)
 
+
 async def _send_email(to_email: str, subject: str, html_content: str) -> None:
     if not settings.SMTP_HOST:
         logger.warning("SMTP_HOST not set. Email not sent.")
@@ -24,11 +25,12 @@ async def _send_email(to_email: str, subject: str, html_content: str) -> None:
             port=settings.SMTP_PORT,
             username=settings.SMTP_USERNAME or None,
             password=settings.SMTP_PASSWORD or None,
-            use_tls=settings.SMTP_USE_TLS
+            use_tls=settings.SMTP_USE_TLS,
         )
         logger.info(f"Email sent successfully to {to_email}")
     except Exception as e:
         logger.error(f"Failed to send email to {to_email}: {e}")
+
 
 async def send_verification_email(email: str, token: str) -> None:
     subject = "Verify your email - Digital Secretary"
@@ -45,6 +47,7 @@ async def send_verification_email(email: str, token: str) -> None:
     """
     await _send_email(email, subject, html_content)
 
+
 async def send_password_reset_email(email: str, token: str) -> None:
     subject = "Reset your password - Digital Secretary"
     link = f"{settings.FRONTEND_URL}/reset-password?token={token}"
@@ -60,6 +63,7 @@ async def send_password_reset_email(email: str, token: str) -> None:
     </html>
     """
     await _send_email(email, subject, html_content)
+
 
 async def send_welcome_email(email: str, name: str) -> None:
     subject = f"Welcome to Digital Secretary, {name}!"
