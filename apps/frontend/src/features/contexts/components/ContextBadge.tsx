@@ -1,7 +1,7 @@
-import React from "react";
+
 import { Badge } from "@/components/ui/badge";
 import { Folder, Hash, Tag, Target, Layers } from "lucide-react";
-import { Context } from "../types";
+import type { Context } from "../types";
 
 export const ICONS = {
   folder: Folder,

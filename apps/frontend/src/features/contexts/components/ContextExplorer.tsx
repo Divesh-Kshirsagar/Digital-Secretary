@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { ChevronRight, ChevronDown, Plus, MoreVertical, Edit, Trash2 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
-import { Plus, ChevronRight, ChevronDown, MoreVertical, Edit, Trash2 } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,23 +9,30 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useContexts } from "../hooks";
-import { ContextTreeItem, Context } from "../types";
+import type { ContextTreeItem, Context } from "../types";
 import { ContextBadge } from "./ContextBadge";
 import { ContextManager } from "./ContextManager";
-import { useConfirm } from "@/components/ui/confirm-dialog"; // Assume we have a generic confirm dialog, or just use window.confirm for now if not.
 
 interface ContextExplorerProps {
   projectId: string;
+  selectedContextId?: string | null;
+  onSelectContext?: (contextId: string | null) => void;
 }
 
 const ContextTreeNode = ({ 
   node, 
   level = 0,
+  isSelected,
+  selectedContextId,
+  onSelect,
   onEdit,
   onDelete
 }: { 
   node: ContextTreeItem; 
   level?: number;
+  isSelected?: boolean;
+  selectedContextId?: string | null;
+  onSelect?: (id: string) => void;
   onEdit: (ctx: Context) => void;
   onDelete: (ctx: Context) => void;
 }) => {
@@ -34,12 +42,16 @@ const ContextTreeNode = ({
   return (
     <div className="flex flex-col">
       <div 
-        className="flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-muted/50 group"
+        className={`flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-muted/50 group cursor-pointer ${isSelected ? "bg-muted" : ""}`}
         style={{ paddingLeft: `${level * 16 + 8}px` }}
+        onClick={() => onSelect?.(node.id)}
       >
         <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className={`p-0.5 rounded hover:bg-muted shrink-0 ${!hasChildren && "invisible"}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsExpanded(!isExpanded);
+          }}
+          className={`p-0.5 rounded hover:bg-background shrink-0 ${!hasChildren && "invisible"}`}
         >
           {isExpanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
         </button>
@@ -49,17 +61,17 @@ const ContextTreeNode = ({
         </div>
 
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger>
             <Button variant="ghost" size="icon" className="size-6 opacity-0 group-hover:opacity-100 h-6 w-6">
               <MoreVertical className="size-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-40">
-            <DropdownMenuItem onClick={() => onEdit(node)}>
+            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onEdit(node); }}>
               <Edit className="size-4 mr-2" />
               Edit Context
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onDelete(node)} className="text-red-600 focus:text-red-600">
+            <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onDelete(node); }} className="text-red-600 focus:text-red-600">
               <Trash2 className="size-4 mr-2" />
               Delete Context
             </DropdownMenuItem>
@@ -73,7 +85,10 @@ const ContextTreeNode = ({
             <ContextTreeNode 
               key={child.id} 
               node={child} 
-              level={level + 1} 
+              level={level + 1}
+              isSelected={child.id === selectedContextId}
+              selectedContextId={selectedContextId}
+              onSelect={onSelect}
               onEdit={onEdit}
               onDelete={onDelete}
             />
@@ -84,7 +99,7 @@ const ContextTreeNode = ({
   );
 };
 
-export function ContextExplorer({ projectId }: ContextExplorerProps) {
+export function ContextExplorer({ projectId, selectedContextId, onSelectContext }: ContextExplorerProps) {
   const { contexts, isLoading, isError, createContext, updateContext, deleteContext } = useContexts(projectId);
   const [managerOpen, setManagerOpen] = useState(false);
   const [editingContext, setEditingContext] = useState<Context | null>(null);
@@ -102,6 +117,9 @@ export function ContextExplorer({ projectId }: ContextExplorerProps) {
   const handleDelete = async (ctx: Context) => {
     if (window.confirm(`Are you sure you want to delete the context "${ctx.name}"? All its sub-contexts will also be deleted.`)) {
       await deleteContext(ctx.id);
+      if (selectedContextId === ctx.id) {
+        onSelectContext?.(null);
+      }
     }
   };
 
@@ -131,6 +149,14 @@ export function ContextExplorer({ projectId }: ContextExplorerProps) {
       </div>
       
       <div className="flex-1 overflow-y-auto p-2">
+        <Button 
+          variant="ghost" 
+          className={`w-full justify-start font-normal ${!selectedContextId ? "bg-muted font-medium" : ""}`}
+          onClick={() => onSelectContext?.(null)}
+        >
+          All Contexts
+        </Button>
+        <div className="my-2 border-t" />
         {contexts.length === 0 ? (
           <div className="text-center p-4 text-sm text-muted-foreground">
             No contexts yet. Create one to organize your project.
@@ -141,6 +167,9 @@ export function ContextExplorer({ projectId }: ContextExplorerProps) {
               <ContextTreeNode 
                 key={node.id} 
                 node={node} 
+                isSelected={node.id === selectedContextId}
+                selectedContextId={selectedContextId}
+                onSelect={onSelectContext}
                 onEdit={handleEdit} 
                 onDelete={handleDelete} 
               />

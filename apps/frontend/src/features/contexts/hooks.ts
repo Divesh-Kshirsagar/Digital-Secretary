@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getContexts, createContext, updateContext, deleteContext } from "./api";
-import { CreateContextPayload, UpdateContextPayload } from "./types";
+import type { CreateContextPayload, UpdateContextPayload } from "./types";
 
 export const useContexts = (projectId: string) => {
   const queryClient = useQueryClient();

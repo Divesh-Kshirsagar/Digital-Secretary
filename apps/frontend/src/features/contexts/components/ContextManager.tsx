@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Context, ContextTreeItem } from "../types";
+import type { Context, ContextTreeItem } from "../types";
 import { ICONS } from "./ContextBadge";
 
 interface ContextManagerProps {
@@ -59,7 +59,7 @@ const PREDEFINED_COLORS = [
 ];
 
 export function ContextManager({
-  projectId,
+
   isOpen,
   onClose,
   onSave,
@@ -137,7 +137,7 @@ export function ContextManager({
 
           <div className="grid gap-2">
             <Label htmlFor="parent">Parent Context (Optional)</Label>
-            <Select value={parentId} onValueChange={setParentId}>
+            <Select value={parentId} onValueChange={(v) => setParentId(v || "")}>
               <SelectTrigger>
                 <SelectValue placeholder="No parent (Root Level)" />
               </SelectTrigger>
@@ -155,7 +155,7 @@ export function ContextManager({
           <div className="grid grid-cols-2 gap-4">
             <div className="grid gap-2">
               <Label htmlFor="icon">Icon</Label>
-              <Select value={icon} onValueChange={setIcon}>
+              <Select value={icon} onValueChange={(v) => setIcon(v || "")}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select icon..." />
                 </SelectTrigger>
@@ -178,7 +178,7 @@ export function ContextManager({
 
             <div className="grid gap-2">
               <Label htmlFor="color">Color</Label>
-              <Select value={color} onValueChange={setColor}>
+              <Select value={color} onValueChange={(val) => setColor(val || "")}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select color..." />
                 </SelectTrigger>

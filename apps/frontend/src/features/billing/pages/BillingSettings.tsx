@@ -68,7 +68,7 @@ export default function BillingSettings() {
     approvedPlan && subscriptionPlan?.id !== approvedPlan.id
       ? approvedPlan          // subscription cache is stale — show approved plan
       : subscriptionPlan;     // subscription is up-to-date
-  const currentStatus = subscription?.status ?? null;
+
 
   return (
     <div className="max-w-5xl mx-auto p-6 md:p-10 space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500 w-full">

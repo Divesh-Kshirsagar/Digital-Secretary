@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -149,7 +149,7 @@ export function ProjectSettings() {
             <Label>AI Tone</Label>
             <Select
               defaultValue={secPrefs.ai_tone}
-              onValueChange={(v) => updateSecPrefs.mutate({ ai_tone: v })}
+              onValueChange={(v) => updateSecPrefs.mutate({ ai_tone: v || undefined })}
             >
               <SelectTrigger>
                 <SelectValue />

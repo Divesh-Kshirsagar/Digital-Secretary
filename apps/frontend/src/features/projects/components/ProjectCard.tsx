@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { Archive, MoreHorizontal, Folder, FolderOpen } from "lucide-react";
+import { Archive, MoreHorizontal, FolderOpen } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,

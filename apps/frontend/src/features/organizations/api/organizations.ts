@@ -56,7 +56,7 @@ export interface InviteCreate {
 // ---------------------------------------------------------------------------
 
 export async function fetchMyOrganizations(): Promise<OrganizationWithRole[]> {
-  const res = await api.GET("/api/v1/organizations" as any);
+  const res = await api.GET("/api/v1/organizations" as any, {});
   if (res.error) throw new Error("Failed to fetch organizations");
   return (res.data as any)?.data ?? [];
 }
