@@ -28,3 +28,16 @@ async def test_register_invalid_email():
             json={"name": "Test", "email": "not-an-email", "password": "Password123!"},
         )
     assert response.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_login_invalid_credentials():
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as ac:
+        response = await ac.post(
+            "/api/v1/auth/login",
+            json={"email": "nonexistent@test.com", "password": "WrongPassword123!"},
+        )
+    # Should be 401 or 400, but definitely NOT 500 (Internal Server Error)
+    assert response.status_code in [400, 401, 404]
