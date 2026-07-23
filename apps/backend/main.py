@@ -11,6 +11,7 @@ from features.organizations.router import router as organizations_router
 from features.projects.router import router as projects_router
 from features.contexts.router import router as contexts_router
 from features.entities.router import router as entities_router
+from features.relationships.router import router as relationships_router
 
 
 @asynccontextmanager
@@ -31,11 +32,12 @@ setup_admin(app, engine)
 # Mount Feature Routers
 app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
-app.include_router(billing_router)
 app.include_router(organizations_router)
+app.include_router(billing_router)
 app.include_router(projects_router)
 app.include_router(contexts_router)
 app.include_router(entities_router)
+app.include_router(relationships_router)
 
 
 # Health Endpoints
