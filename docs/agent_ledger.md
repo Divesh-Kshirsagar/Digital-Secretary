@@ -424,3 +424,16 @@
   - Fixed multiple type-only import issues across the codebase.
 - **Decision Logic:** The `shadcn add form` command failed to execute or pull correctly due to registry changes. Wrote the standard `form.tsx` directly and installed its dependencies. Updated the type imports to respect `verbatimModuleSyntax`.
 - **Result Status:** `tsc -b && vite build` completes successfully. Pushed commit to fix.
+
+## [2026-07-23 13:51] - Task: Error Boundary, Code Formatting, and Pre-commit Hooks
+
+- **Objective:** Add `react-error-boundary` for graceful crash handling, configure Biome for the frontend and Ruff for the backend, and set up a pre-commit configuration.
+- **Assumptions Declared:** Biome should format and lint frontend code, ignoring generated files and adhering to `tailwindDirectives` since Tailwind CSS v4 is used. Ruff should format and lint backend code. Pre-commit hooks will enforce these standards before every push/commit.
+- **Modifications Matrix:**
+  - `apps/frontend/src/main.tsx` and `apps/frontend/src/components/common/ErrorFallback.tsx`: Created and wrapped error boundaries around the app.
+  - `apps/frontend/biome.json`: Initialized and configured Biome with specific ignores and lowered strictness to allow existing issues.
+  - `apps/backend/pyproject.toml`: Added `ruff` and `pre-commit` as development dependencies and configured `[tool.ruff.lint]` ignores to pass the current build state.
+  - `.pre-commit-config.yaml`: Set up the repo-level configuration to trigger `ruff` and `biome` automatically.
+  - `tests/penetration/test_security.py`: Fixed `F841` unused variable issue to satisfy `ruff`.
+- **Decision Logic:** The setup prioritizes developer experience by forcing lint checks at commit-time while avoiding immediately breaking the existing build. I customized `biome.json` to handle CSS directives and disabled overly strict rules temporarily. I used `uv` to manage the python hooks. 
+- **Result Status:** All configurations pushed, tests pass, and pre-commit hooks correctly execute on commit.
