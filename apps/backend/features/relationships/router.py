@@ -16,7 +16,8 @@ router = APIRouter(tags=["Relationships"])
 
 
 @router.post(
-    "/projects/{project_id}/relationships", response_model=EntityRelationshipResponse
+    "/api/v1/projects/{project_id}/relationships",
+    response_model=EntityRelationshipResponse,
 )
 async def create_new_relationship(
     project_id: UUID,
@@ -30,7 +31,7 @@ async def create_new_relationship(
 
 
 @router.get(
-    "/projects/{project_id}/entities/{entity_id}/neighbors",
+    "/api/v1/projects/{project_id}/entities/{entity_id}/neighbors",
     response_model=RelationshipNeighborhoodResponse,
 )
 async def get_neighbors(
