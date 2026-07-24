@@ -34,10 +34,10 @@ app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(organizations_router)
 app.include_router(billing_router)
-app.include_router(projects_router)
-app.include_router(contexts_router)
-app.include_router(entities_router)
-app.include_router(relationships_router)
+app.include_router(projects_router, prefix="/api/v1")
+app.include_router(contexts_router, prefix="/api/v1")
+app.include_router(entities_router, prefix="/api/v1")
+app.include_router(relationships_router, prefix="/api/v1")
 
 
 # Health Endpoints

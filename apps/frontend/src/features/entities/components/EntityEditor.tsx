@@ -174,7 +174,7 @@ export function EntityEditor({
 								<FormLabel>Status</FormLabel>
 								<Select
 									onValueChange={field.onChange}
-									defaultValue={field.value}
+									value={field.value || ""}
 								>
 									<FormControl>
 										<SelectTrigger>
@@ -202,7 +202,7 @@ export function EntityEditor({
 								<FormLabel>Priority</FormLabel>
 								<Select
 									onValueChange={field.onChange}
-									defaultValue={field.value}
+									value={field.value || ""}
 								>
 									<FormControl>
 										<SelectTrigger>
