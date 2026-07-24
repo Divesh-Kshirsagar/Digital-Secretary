@@ -4,6 +4,8 @@ import { getEntityApiV1ProjectsProjectIdEntitiesEntityIdGetOptions } from "@/cli
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { RelationshipPanel } from "@/features/relationships/components/RelationshipPanel";
+import { RelationshipPicker } from "@/features/relationships/components/RelationshipPicker";
 
 interface EntityInspectorProps {
 	projectId: string;
@@ -140,6 +142,15 @@ export function EntityInspector({ projectId, entityId }: EntityInspectorProps) {
 					) : (
 						<p className="text-xs text-muted-foreground italic">Unassigned</p>
 					)}
+				</div>
+
+				{/* Relationships */}
+				<div className="space-y-4 pt-4 border-t">
+					<h4 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider">
+						Relationships
+					</h4>
+					<RelationshipPicker projectId={projectId} sourceEntityId={entityId} />
+					<RelationshipPanel projectId={projectId} entityId={entityId} />
 				</div>
 			</CardContent>
 		</Card>

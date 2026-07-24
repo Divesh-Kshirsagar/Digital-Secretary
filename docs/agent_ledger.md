@@ -437,3 +437,18 @@
   - `tests/penetration/test_security.py`: Fixed `F841` unused variable issue to satisfy `ruff`.
 - **Decision Logic:** The setup prioritizes developer experience by forcing lint checks at commit-time while avoiding immediately breaking the existing build. I customized `biome.json` to handle CSS directives and disabled overly strict rules temporarily. I used `uv` to manage the python hooks. 
 - **Result Status:** All configurations pushed, tests pass, and pre-commit hooks correctly execute on commit.
+
+## [2026-07-24 20:30] - Task: Phase 5 - Relationship Engine UI & Visualizer
+
+- **Objective:** Implement the React components to pick, manage, and visualize entity relationships seamlessly on the frontend.
+- **Assumptions Declared:** Graph layout should automatically handle directed physics logic using `react-force-graph-2d`. Users cannot edit entities straight from the graph — only through the Picker and Panel. Hey API successfully generated `@tanstack/react-query` hooks from the FastAPI spec.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/relationships/hooks/useRelationships.ts`: Wrapped React Query mutations and automatic invalidations.
+  - `apps/frontend/src/features/relationships/components/RelationshipPicker.tsx`: Picker UI to create a directed edge between two entities.
+  - `apps/frontend/src/features/relationships/components/RelationshipPanel.tsx`: Groups and renders outgoing vs. incoming relationships in the inspector.
+  - `apps/frontend/src/features/relationships/components/GraphPreview.tsx`: Force-directed 2D canvas network visualizer for the immediate entity neighborhood.
+  - `apps/frontend/src/features/entities/components/EntityInspector.tsx`: Mounted the Picker and Panel UI.
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx`: Mounted the `GraphPreview` network context visualization directly above the markdown editor.
+  - `docs/todo.md`: Marked Phase 5 as completed.
+- **Decision Logic:** The `RelationshipPicker` handles safe fallbacks and visually renders FastAPI validation errors directly (e.g. cycle prevention). `react-force-graph-2d` was specifically chosen for the view-only knowledge graph aesthetic rather than a heavier flowchart builder like React Flow, keeping with the "graph is generated, not edited" architectural philosophy.
+- **Result Status:** The frontend builds successfully (`pnpm build` passed without type errors) and UI is integrated cleanly without layout breakage.

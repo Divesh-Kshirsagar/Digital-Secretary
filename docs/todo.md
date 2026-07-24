@@ -25,14 +25,14 @@
 - [x] Deliverable: `docs/domain/contexts.md`
 
 ## Phase 5 — Relationship Engine (feat/relationships)
-- [ ] Database: Create `EntityRelationship` model and alembic migration `add_entity_relationships_table`.
-- [ ] Backend: Create `apps/backend/features/relationships/` (schemas, service, router) and handle cycle validation.
-- [ ] Frontend: Regenerate OpenAPI types.
-- [ ] Frontend: Create `RelationshipPanel.tsx` in `apps/frontend/src/features/relationships/components/`.
-- [ ] Frontend: Create `RelationshipPicker.tsx` searchable dropdown.
-- [ ] Frontend: Create `GraphPreview.tsx` using a force-directed graph library.
-- [ ] UI Integration: Embed `RelationshipPanel` into `EntityInspector.tsx`.
-- [ ] Testing: Write integration tests in `tests/integration/test_relationships.py` for graph boundaries and cycle prevention.
+- [x] Database: Create `EntityRelationship` model and alembic migration `add_entity_relationships_table`.
+- [x] Backend: Create `apps/backend/features/relationships/` (schemas, service, router) and handle cycle validation.
+- [x] Frontend: Regenerate OpenAPI types.
+- [x] Frontend: Create `RelationshipPanel.tsx` in `apps/frontend/src/features/relationships/components/`.
+- [x] Frontend: Create `RelationshipPicker.tsx` searchable dropdown.
+- [x] Frontend: Create `GraphPreview.tsx` using a force-directed graph library.
+- [x] UI Integration: Embed `RelationshipPanel` into `EntityInspector.tsx`.
+- [x] Testing: Write integration tests in `tests/integration/test_relationships.py` for graph boundaries and cycle prevention.
 ## Phase 6 — Views & Layout Engine ⭐⭐⭐
 - [ ] Database: `saved_views`.
 - [ ] Views: System Views (Tasks, Notes, etc.), User Views, Temporary Views.

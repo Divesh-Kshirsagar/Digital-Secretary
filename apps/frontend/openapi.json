@@ -212,120 +212,6 @@
 				}
 			}
 		},
-		"/api/v1/billing/plans": {
-			"get": {
-				"tags": ["Billing"],
-				"summary": "Get Plans",
-				"description": "List all active billing plans.",
-				"operationId": "get_plans_api_v1_billing_plans_get",
-				"responses": {
-					"200": {
-						"description": "Successful Response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/StandardResponse_List_PlanRead__"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"/api/v1/billing/subscription": {
-			"get": {
-				"tags": ["Billing"],
-				"summary": "Get Subscription",
-				"description": "Get the active subscription for the current user.",
-				"operationId": "get_subscription_api_v1_billing_subscription_get",
-				"responses": {
-					"200": {
-						"description": "Successful Response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/StandardResponse_Union_SubscriptionRead__NoneType__"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"/api/v1/billing/entitlements": {
-			"get": {
-				"tags": ["Billing"],
-				"summary": "Get Entitlements",
-				"description": "Get the calculated entitlements for the current user.",
-				"operationId": "get_entitlements_api_v1_billing_entitlements_get",
-				"responses": {
-					"200": {
-						"description": "Successful Response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/StandardResponse_EntitlementsRead_"
-								}
-							}
-						}
-					}
-				}
-			}
-		},
-		"/api/v1/billing/upgrade-request": {
-			"get": {
-				"tags": ["Billing"],
-				"summary": "Get My Upgrade Request",
-				"description": "Get the current user's latest upgrade request.",
-				"operationId": "get_my_upgrade_request_api_v1_billing_upgrade_request_get",
-				"responses": {
-					"200": {
-						"description": "Successful Response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/StandardResponse_Union_UpgradeRequestRead__NoneType__"
-								}
-							}
-						}
-					}
-				}
-			},
-			"post": {
-				"tags": ["Billing"],
-				"summary": "Submit Upgrade Request",
-				"description": "Submit an upgrade request to a different plan.",
-				"operationId": "submit_upgrade_request_api_v1_billing_upgrade_request_post",
-				"requestBody": {
-					"content": {
-						"application/json": {
-							"schema": { "$ref": "#/components/schemas/UpgradeRequestCreate" }
-						}
-					},
-					"required": true
-				},
-				"responses": {
-					"201": {
-						"description": "Successful Response",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/StandardResponse_UpgradeRequestRead_"
-								}
-							}
-						}
-					},
-					"422": {
-						"description": "Validation Error",
-						"content": {
-							"application/json": {
-								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
-							}
-						}
-					}
-				}
-			}
-		},
 		"/api/v1/organizations": {
 			"get": {
 				"tags": ["Organizations"],
@@ -721,6 +607,120 @@
 							"application/json": {
 								"schema": {
 									"$ref": "#/components/schemas/StandardResponse_MemberRead_"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/billing/plans": {
+			"get": {
+				"tags": ["Billing"],
+				"summary": "Get Plans",
+				"description": "List all active billing plans.",
+				"operationId": "get_plans_api_v1_billing_plans_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StandardResponse_List_PlanRead__"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/billing/subscription": {
+			"get": {
+				"tags": ["Billing"],
+				"summary": "Get Subscription",
+				"description": "Get the active subscription for the current user.",
+				"operationId": "get_subscription_api_v1_billing_subscription_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StandardResponse_Union_SubscriptionRead__NoneType__"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/billing/entitlements": {
+			"get": {
+				"tags": ["Billing"],
+				"summary": "Get Entitlements",
+				"description": "Get the calculated entitlements for the current user.",
+				"operationId": "get_entitlements_api_v1_billing_entitlements_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StandardResponse_EntitlementsRead_"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/v1/billing/upgrade-request": {
+			"get": {
+				"tags": ["Billing"],
+				"summary": "Get My Upgrade Request",
+				"description": "Get the current user's latest upgrade request.",
+				"operationId": "get_my_upgrade_request_api_v1_billing_upgrade_request_get",
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StandardResponse_Union_UpgradeRequestRead__NoneType__"
+								}
+							}
+						}
+					}
+				}
+			},
+			"post": {
+				"tags": ["Billing"],
+				"summary": "Submit Upgrade Request",
+				"description": "Submit an upgrade request to a different plan.",
+				"operationId": "submit_upgrade_request_api_v1_billing_upgrade_request_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": { "$ref": "#/components/schemas/UpgradeRequestCreate" }
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StandardResponse_UpgradeRequestRead_"
 								}
 							}
 						}
@@ -1957,6 +1957,104 @@
 				}
 			}
 		},
+		"/projects/{project_id}/relationships": {
+			"post": {
+				"tags": ["Relationships"],
+				"summary": "Create New Relationship",
+				"operationId": "create_new_relationship_projects__project_id__relationships_post",
+				"parameters": [
+					{
+						"name": "project_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "uuid",
+							"title": "Project Id"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/EntityRelationshipCreate"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EntityRelationshipResponse"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
+		"/projects/{project_id}/entities/{entity_id}/neighbors": {
+			"get": {
+				"tags": ["Relationships"],
+				"summary": "Get Neighbors",
+				"operationId": "get_neighbors_projects__project_id__entities__entity_id__neighbors_get",
+				"parameters": [
+					{
+						"name": "project_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "uuid",
+							"title": "Project Id"
+						}
+					},
+					{
+						"name": "entity_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "uuid",
+							"title": "Entity Id"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Successful Response",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RelationshipNeighborhoodResponse"
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Validation Error",
+						"content": {
+							"application/json": {
+								"schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+							}
+						}
+					}
+				}
+			}
+		},
 		"/health": {
 			"get": {
 				"tags": ["Health"],
@@ -2218,6 +2316,11 @@
 				"type": "object",
 				"title": "ContextUpdate"
 			},
+			"CreatedSource": {
+				"type": "string",
+				"enum": ["USER", "AI", "RULE_ENGINE", "IMPORT", "INTEGRATION"],
+				"title": "CreatedSource"
+			},
 			"EntitlementsRead": {
 				"properties": {
 					"plan_slug": {
@@ -2444,6 +2547,103 @@
 				"type": "string",
 				"enum": ["LOW", "MEDIUM", "HIGH", "URGENT", "NONE"],
 				"title": "EntityPriority"
+			},
+			"EntityRelationshipCreate": {
+				"properties": {
+					"source_entity_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Source Entity Id"
+					},
+					"target_entity_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Target Entity Id"
+					},
+					"relationship_type": {
+						"$ref": "#/components/schemas/RelationshipType"
+					},
+					"confidence": {
+						"anyOf": [{ "type": "number" }, { "type": "null" }],
+						"title": "Confidence"
+					}
+				},
+				"type": "object",
+				"required": [
+					"source_entity_id",
+					"target_entity_id",
+					"relationship_type"
+				],
+				"title": "EntityRelationshipCreate"
+			},
+			"EntityRelationshipResponse": {
+				"properties": {
+					"id": { "type": "string", "format": "uuid", "title": "Id" },
+					"project_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Project Id"
+					},
+					"source_entity_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Source Entity Id"
+					},
+					"target_entity_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Target Entity Id"
+					},
+					"relationship_type": {
+						"$ref": "#/components/schemas/RelationshipType"
+					},
+					"created_source": { "$ref": "#/components/schemas/CreatedSource" },
+					"created_by": {
+						"anyOf": [
+							{ "type": "string", "format": "uuid" },
+							{ "type": "null" }
+						],
+						"title": "Created By"
+					},
+					"confidence": {
+						"anyOf": [{ "type": "number" }, { "type": "null" }],
+						"title": "Confidence"
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time",
+						"title": "Created At"
+					},
+					"updated_at": {
+						"type": "string",
+						"format": "date-time",
+						"title": "Updated At"
+					},
+					"source_entity": {
+						"anyOf": [
+							{ "$ref": "#/components/schemas/EntityResponse" },
+							{ "type": "null" }
+						]
+					},
+					"target_entity": {
+						"anyOf": [
+							{ "$ref": "#/components/schemas/EntityResponse" },
+							{ "type": "null" }
+						]
+					}
+				},
+				"type": "object",
+				"required": [
+					"id",
+					"project_id",
+					"source_entity_id",
+					"target_entity_id",
+					"relationship_type",
+					"created_source",
+					"created_at",
+					"updated_at"
+				],
+				"title": "EntityRelationshipResponse"
 			},
 			"EntityResponse": {
 				"properties": {
@@ -3140,6 +3340,45 @@
 					"updated_at"
 				],
 				"title": "ProjectWithRole"
+			},
+			"RelationshipNeighborhoodResponse": {
+				"properties": {
+					"entity_id": {
+						"type": "string",
+						"format": "uuid",
+						"title": "Entity Id"
+					},
+					"incoming": {
+						"items": {
+							"$ref": "#/components/schemas/EntityRelationshipResponse"
+						},
+						"type": "array",
+						"title": "Incoming"
+					},
+					"outgoing": {
+						"items": {
+							"$ref": "#/components/schemas/EntityRelationshipResponse"
+						},
+						"type": "array",
+						"title": "Outgoing"
+					}
+				},
+				"type": "object",
+				"required": ["entity_id", "incoming", "outgoing"],
+				"title": "RelationshipNeighborhoodResponse"
+			},
+			"RelationshipType": {
+				"type": "string",
+				"enum": [
+					"DEPENDS_ON",
+					"BLOCKS",
+					"IMPLEMENTS",
+					"REFERENCES",
+					"MENTIONS",
+					"AFFECTS",
+					"RELATED_TO"
+				],
+				"title": "RelationshipType"
 			},
 			"ResetPasswordReq": {
 				"properties": {

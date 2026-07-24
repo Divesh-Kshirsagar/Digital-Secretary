@@ -10,7 +10,7 @@ export function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 				to the dashboard.
 			</p>
 			<div className="text-sm bg-muted p-4 rounded-md mb-6 max-w-full overflow-auto text-left text-destructive">
-				{error.message}
+				{(error as Error).message}
 			</div>
 			<div className="flex gap-4">
 				<Button onClick={resetErrorBoundary}>Try again</Button>
