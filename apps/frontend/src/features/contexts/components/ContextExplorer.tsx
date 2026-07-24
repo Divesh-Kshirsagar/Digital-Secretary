@@ -8,13 +8,14 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 import { useContexts } from "../hooks";
 import type { Context, ContextTreeItem } from "../types";
 import { ContextBadge } from "./ContextBadge";
@@ -72,14 +73,13 @@ const ContextTreeNode = ({
 				</div>
 
 				<DropdownMenu>
-					<DropdownMenuTrigger>
-						<Button
-							variant="ghost"
-							size="icon"
-							className="size-6 opacity-0 group-hover:opacity-100 h-6 w-6"
-						>
-							<MoreVertical className="size-3.5" />
-						</Button>
+					<DropdownMenuTrigger
+						className={cn(
+							buttonVariants({ variant: "ghost", size: "icon" }),
+							"size-6 opacity-0 group-hover:opacity-100 h-6 w-6",
+						)}
+					>
+						<MoreVertical className="size-3.5" />
 					</DropdownMenuTrigger>
 					<DropdownMenuContent align="end" className="w-40">
 						<DropdownMenuItem
