@@ -452,3 +452,15 @@
   - `docs/todo.md`: Marked Phase 5 as completed.
 - **Decision Logic:** The `RelationshipPicker` handles safe fallbacks and visually renders FastAPI validation errors directly (e.g. cycle prevention). `react-force-graph-2d` was specifically chosen for the view-only knowledge graph aesthetic rather than a heavier flowchart builder like React Flow, keeping with the "graph is generated, not edited" architectural philosophy.
 - **Result Status:** The frontend builds successfully (`pnpm build` passed without type errors) and UI is integrated cleanly without layout breakage.
+
+## [2026-07-25 20:10] - Task: Phase 6 - Views & Layout Engine Domain & Backend
+
+- **Objective:** Start Phase 6 by defining the architectural spec for Views and Layouts, implementing the `saved_views` database schema, and scaffolding the FastAPI endpoints for managing views.
+- **Assumptions Declared:** Views are pure configuration without entity data. The `LayoutType` enum drives the frontend renderer. System Views belong to admins/owners and are immutable for others.
+- **Modifications Matrix:**
+  - `docs/domain/views-and-layouts.md`
+  - `apps/backend/features/views/` (models, schemas, repository, service, router)
+  - `apps/backend/migrations/env.py` and `apps/backend/main.py`
+  - OpenAPI regenerated.
+- **Decision Logic:** Separated the views domain into `features/views`. Enforced that `is_system` views can only be created/modified/deleted by users with `ProjectMemberRole.OWNER` or `ADMIN`. The schema allows arbitrary JSON configuration for filters, sorts, grouping, and display settings.
+- **Result Status:** Alembic migration applied and backend ready. Frontend OpenAPI updated.

@@ -587,6 +587,11 @@ export type InviteRead = {
 export type InviteStatus = 'pending' | 'accepted' | 'declined' | 'expired';
 
 /**
+ * LayoutType
+ */
+export type LayoutType = 'TABLE' | 'BOARD' | 'LIST' | 'TIMELINE' | 'CALENDAR' | 'GRAPH';
+
+/**
  * MemberRead
  */
 export type MemberRead = {
@@ -1112,6 +1117,109 @@ export type ResetPasswordReq = {
      * New Password
      */
     new_password: string;
+};
+
+/**
+ * SavedViewCreate
+ */
+export type SavedViewCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    layout_type?: LayoutType;
+    /**
+     * Config
+     */
+    config?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Context Id
+     */
+    context_id?: string | null;
+    /**
+     * Is System
+     */
+    is_system?: boolean;
+};
+
+/**
+ * SavedViewResponse
+ */
+export type SavedViewResponse = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Description
+     */
+    description?: string | null;
+    layout_type?: LayoutType;
+    /**
+     * Config
+     */
+    config?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Context Id
+     */
+    context_id?: string | null;
+    /**
+     * Is System
+     */
+    is_system: boolean;
+    /**
+     * Creator Id
+     */
+    creator_id?: string | null;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * SavedViewUpdate
+ */
+export type SavedViewUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+    layout_type?: LayoutType | null;
+    /**
+     * Config
+     */
+    config?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Is System
+     */
+    is_system?: boolean | null;
 };
 
 /**
@@ -2508,7 +2616,7 @@ export type SubmitUpgradeRequestApiV1BillingUpgradeRequestPostResponses = {
 
 export type SubmitUpgradeRequestApiV1BillingUpgradeRequestPostResponse = SubmitUpgradeRequestApiV1BillingUpgradeRequestPostResponses[keyof SubmitUpgradeRequestApiV1BillingUpgradeRequestPostResponses];
 
-export type ListProjectsApiV1OrganizationsOrgIdProjectsGetData = {
+export type ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetData = {
     body?: never;
     path: {
         /**
@@ -2522,28 +2630,28 @@ export type ListProjectsApiV1OrganizationsOrgIdProjectsGetData = {
          */
         include_archived?: boolean;
     };
-    url: '/api/v1/organizations/{org_id}/projects';
+    url: '/api/v1/api/v1/organizations/{org_id}/projects';
 };
 
-export type ListProjectsApiV1OrganizationsOrgIdProjectsGetErrors = {
+export type ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ListProjectsApiV1OrganizationsOrgIdProjectsGetError = ListProjectsApiV1OrganizationsOrgIdProjectsGetErrors[keyof ListProjectsApiV1OrganizationsOrgIdProjectsGetErrors];
+export type ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetError = ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetErrors[keyof ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetErrors];
 
-export type ListProjectsApiV1OrganizationsOrgIdProjectsGetResponses = {
+export type ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseListProjectWithRole;
 };
 
-export type ListProjectsApiV1OrganizationsOrgIdProjectsGetResponse = ListProjectsApiV1OrganizationsOrgIdProjectsGetResponses[keyof ListProjectsApiV1OrganizationsOrgIdProjectsGetResponses];
+export type ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetResponse = ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetResponses[keyof ListProjectsApiV1ApiV1OrganizationsOrgIdProjectsGetResponses];
 
-export type CreateProjectApiV1OrganizationsOrgIdProjectsPostData = {
+export type CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostData = {
     body: ProjectCreate;
     path: {
         /**
@@ -2552,28 +2660,28 @@ export type CreateProjectApiV1OrganizationsOrgIdProjectsPostData = {
         org_id: string;
     };
     query?: never;
-    url: '/api/v1/organizations/{org_id}/projects';
+    url: '/api/v1/api/v1/organizations/{org_id}/projects';
 };
 
-export type CreateProjectApiV1OrganizationsOrgIdProjectsPostErrors = {
+export type CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateProjectApiV1OrganizationsOrgIdProjectsPostError = CreateProjectApiV1OrganizationsOrgIdProjectsPostErrors[keyof CreateProjectApiV1OrganizationsOrgIdProjectsPostErrors];
+export type CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostError = CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostErrors[keyof CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostErrors];
 
-export type CreateProjectApiV1OrganizationsOrgIdProjectsPostResponses = {
+export type CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostResponses = {
     /**
      * Successful Response
      */
     201: StandardResponseProjectRead;
 };
 
-export type CreateProjectApiV1OrganizationsOrgIdProjectsPostResponse = CreateProjectApiV1OrganizationsOrgIdProjectsPostResponses[keyof CreateProjectApiV1OrganizationsOrgIdProjectsPostResponses];
+export type CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostResponse = CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostResponses[keyof CreateProjectApiV1ApiV1OrganizationsOrgIdProjectsPostResponses];
 
-export type DeleteProjectApiV1ProjectsProjectIdDeleteData = {
+export type DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteData = {
     body?: never;
     path: {
         /**
@@ -2582,28 +2690,28 @@ export type DeleteProjectApiV1ProjectsProjectIdDeleteData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}';
+    url: '/api/v1/api/v1/projects/{project_id}';
 };
 
-export type DeleteProjectApiV1ProjectsProjectIdDeleteErrors = {
+export type DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteProjectApiV1ProjectsProjectIdDeleteError = DeleteProjectApiV1ProjectsProjectIdDeleteErrors[keyof DeleteProjectApiV1ProjectsProjectIdDeleteErrors];
+export type DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteError = DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteErrors[keyof DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteErrors];
 
-export type DeleteProjectApiV1ProjectsProjectIdDeleteResponses = {
+export type DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseStr;
 };
 
-export type DeleteProjectApiV1ProjectsProjectIdDeleteResponse = DeleteProjectApiV1ProjectsProjectIdDeleteResponses[keyof DeleteProjectApiV1ProjectsProjectIdDeleteResponses];
+export type DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteResponse = DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteResponses[keyof DeleteProjectApiV1ApiV1ProjectsProjectIdDeleteResponses];
 
-export type GetProjectApiV1ProjectsProjectIdGetData = {
+export type GetProjectApiV1ApiV1ProjectsProjectIdGetData = {
     body?: never;
     path: {
         /**
@@ -2612,28 +2720,28 @@ export type GetProjectApiV1ProjectsProjectIdGetData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}';
+    url: '/api/v1/api/v1/projects/{project_id}';
 };
 
-export type GetProjectApiV1ProjectsProjectIdGetErrors = {
+export type GetProjectApiV1ApiV1ProjectsProjectIdGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetProjectApiV1ProjectsProjectIdGetError = GetProjectApiV1ProjectsProjectIdGetErrors[keyof GetProjectApiV1ProjectsProjectIdGetErrors];
+export type GetProjectApiV1ApiV1ProjectsProjectIdGetError = GetProjectApiV1ApiV1ProjectsProjectIdGetErrors[keyof GetProjectApiV1ApiV1ProjectsProjectIdGetErrors];
 
-export type GetProjectApiV1ProjectsProjectIdGetResponses = {
+export type GetProjectApiV1ApiV1ProjectsProjectIdGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectWithRole;
 };
 
-export type GetProjectApiV1ProjectsProjectIdGetResponse = GetProjectApiV1ProjectsProjectIdGetResponses[keyof GetProjectApiV1ProjectsProjectIdGetResponses];
+export type GetProjectApiV1ApiV1ProjectsProjectIdGetResponse = GetProjectApiV1ApiV1ProjectsProjectIdGetResponses[keyof GetProjectApiV1ApiV1ProjectsProjectIdGetResponses];
 
-export type UpdateProjectApiV1ProjectsProjectIdPatchData = {
+export type UpdateProjectApiV1ApiV1ProjectsProjectIdPatchData = {
     body: ProjectUpdate;
     path: {
         /**
@@ -2642,28 +2750,28 @@ export type UpdateProjectApiV1ProjectsProjectIdPatchData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}';
+    url: '/api/v1/api/v1/projects/{project_id}';
 };
 
-export type UpdateProjectApiV1ProjectsProjectIdPatchErrors = {
+export type UpdateProjectApiV1ApiV1ProjectsProjectIdPatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateProjectApiV1ProjectsProjectIdPatchError = UpdateProjectApiV1ProjectsProjectIdPatchErrors[keyof UpdateProjectApiV1ProjectsProjectIdPatchErrors];
+export type UpdateProjectApiV1ApiV1ProjectsProjectIdPatchError = UpdateProjectApiV1ApiV1ProjectsProjectIdPatchErrors[keyof UpdateProjectApiV1ApiV1ProjectsProjectIdPatchErrors];
 
-export type UpdateProjectApiV1ProjectsProjectIdPatchResponses = {
+export type UpdateProjectApiV1ApiV1ProjectsProjectIdPatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectRead;
 };
 
-export type UpdateProjectApiV1ProjectsProjectIdPatchResponse = UpdateProjectApiV1ProjectsProjectIdPatchResponses[keyof UpdateProjectApiV1ProjectsProjectIdPatchResponses];
+export type UpdateProjectApiV1ApiV1ProjectsProjectIdPatchResponse = UpdateProjectApiV1ApiV1ProjectsProjectIdPatchResponses[keyof UpdateProjectApiV1ApiV1ProjectsProjectIdPatchResponses];
 
-export type ArchiveProjectApiV1ProjectsProjectIdArchivePostData = {
+export type ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostData = {
     body?: never;
     path: {
         /**
@@ -2672,28 +2780,28 @@ export type ArchiveProjectApiV1ProjectsProjectIdArchivePostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/archive';
+    url: '/api/v1/api/v1/projects/{project_id}/archive';
 };
 
-export type ArchiveProjectApiV1ProjectsProjectIdArchivePostErrors = {
+export type ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ArchiveProjectApiV1ProjectsProjectIdArchivePostError = ArchiveProjectApiV1ProjectsProjectIdArchivePostErrors[keyof ArchiveProjectApiV1ProjectsProjectIdArchivePostErrors];
+export type ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostError = ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostErrors[keyof ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostErrors];
 
-export type ArchiveProjectApiV1ProjectsProjectIdArchivePostResponses = {
+export type ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectRead;
 };
 
-export type ArchiveProjectApiV1ProjectsProjectIdArchivePostResponse = ArchiveProjectApiV1ProjectsProjectIdArchivePostResponses[keyof ArchiveProjectApiV1ProjectsProjectIdArchivePostResponses];
+export type ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostResponse = ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostResponses[keyof ArchiveProjectApiV1ApiV1ProjectsProjectIdArchivePostResponses];
 
-export type RestoreProjectApiV1ProjectsProjectIdRestorePostData = {
+export type RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostData = {
     body?: never;
     path: {
         /**
@@ -2702,28 +2810,28 @@ export type RestoreProjectApiV1ProjectsProjectIdRestorePostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/restore';
+    url: '/api/v1/api/v1/projects/{project_id}/restore';
 };
 
-export type RestoreProjectApiV1ProjectsProjectIdRestorePostErrors = {
+export type RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type RestoreProjectApiV1ProjectsProjectIdRestorePostError = RestoreProjectApiV1ProjectsProjectIdRestorePostErrors[keyof RestoreProjectApiV1ProjectsProjectIdRestorePostErrors];
+export type RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostError = RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostErrors[keyof RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostErrors];
 
-export type RestoreProjectApiV1ProjectsProjectIdRestorePostResponses = {
+export type RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectRead;
 };
 
-export type RestoreProjectApiV1ProjectsProjectIdRestorePostResponse = RestoreProjectApiV1ProjectsProjectIdRestorePostResponses[keyof RestoreProjectApiV1ProjectsProjectIdRestorePostResponses];
+export type RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostResponse = RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostResponses[keyof RestoreProjectApiV1ApiV1ProjectsProjectIdRestorePostResponses];
 
-export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetData = {
+export type GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetData = {
     body?: never;
     path: {
         /**
@@ -2732,28 +2840,28 @@ export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/preferences';
+    url: '/api/v1/api/v1/projects/{project_id}/preferences';
 };
 
-export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetErrors = {
+export type GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetError = GetPreferencesApiV1ProjectsProjectIdPreferencesGetErrors[keyof GetPreferencesApiV1ProjectsProjectIdPreferencesGetErrors];
+export type GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetError = GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetErrors[keyof GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetErrors];
 
-export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetResponses = {
+export type GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectPreferencesRead;
 };
 
-export type GetPreferencesApiV1ProjectsProjectIdPreferencesGetResponse = GetPreferencesApiV1ProjectsProjectIdPreferencesGetResponses[keyof GetPreferencesApiV1ProjectsProjectIdPreferencesGetResponses];
+export type GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetResponse = GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetResponses[keyof GetPreferencesApiV1ApiV1ProjectsProjectIdPreferencesGetResponses];
 
-export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchData = {
+export type UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchData = {
     body: ProjectPreferencesUpdate;
     path: {
         /**
@@ -2762,28 +2870,28 @@ export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/preferences';
+    url: '/api/v1/api/v1/projects/{project_id}/preferences';
 };
 
-export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchErrors = {
+export type UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchError = UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchErrors[keyof UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchErrors];
+export type UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchError = UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchErrors[keyof UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchErrors];
 
-export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchResponses = {
+export type UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectPreferencesRead;
 };
 
-export type UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchResponse = UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchResponses[keyof UpdatePreferencesApiV1ProjectsProjectIdPreferencesPatchResponses];
+export type UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchResponse = UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchResponses[keyof UpdatePreferencesApiV1ApiV1ProjectsProjectIdPreferencesPatchResponses];
 
-export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetData = {
+export type GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetData = {
     body?: never;
     path: {
         /**
@@ -2792,28 +2900,28 @@ export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGet
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/secretary-preferences';
+    url: '/api/v1/api/v1/projects/{project_id}/secretary-preferences';
 };
 
-export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetErrors = {
+export type GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetError = GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetErrors[keyof GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetErrors];
+export type GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetError = GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetErrors[keyof GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetErrors];
 
-export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetResponses = {
+export type GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectSecretaryPreferencesRead;
 };
 
-export type GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetResponse = GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetResponses[keyof GetSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesGetResponses];
+export type GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetResponse = GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetResponses[keyof GetSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesGetResponses];
 
-export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchData = {
+export type UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchData = {
     body: ProjectSecretaryPreferencesUpdate;
     path: {
         /**
@@ -2822,28 +2930,28 @@ export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferences
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/secretary-preferences';
+    url: '/api/v1/api/v1/projects/{project_id}/secretary-preferences';
 };
 
-export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors = {
+export type UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchError = UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors[keyof UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors];
+export type UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchError = UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors[keyof UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchErrors];
 
-export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses = {
+export type UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectSecretaryPreferencesRead;
 };
 
-export type UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchResponse = UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses[keyof UpdateSecretaryPreferencesApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses];
+export type UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchResponse = UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses[keyof UpdateSecretaryPreferencesApiV1ApiV1ProjectsProjectIdSecretaryPreferencesPatchResponses];
 
-export type ListProjectMembersApiV1ProjectsProjectIdMembersGetData = {
+export type ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetData = {
     body?: never;
     path: {
         /**
@@ -2852,28 +2960,28 @@ export type ListProjectMembersApiV1ProjectsProjectIdMembersGetData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/members';
+    url: '/api/v1/api/v1/projects/{project_id}/members';
 };
 
-export type ListProjectMembersApiV1ProjectsProjectIdMembersGetErrors = {
+export type ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ListProjectMembersApiV1ProjectsProjectIdMembersGetError = ListProjectMembersApiV1ProjectsProjectIdMembersGetErrors[keyof ListProjectMembersApiV1ProjectsProjectIdMembersGetErrors];
+export type ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetError = ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetErrors[keyof ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetErrors];
 
-export type ListProjectMembersApiV1ProjectsProjectIdMembersGetResponses = {
+export type ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseListProjectMemberRead;
 };
 
-export type ListProjectMembersApiV1ProjectsProjectIdMembersGetResponse = ListProjectMembersApiV1ProjectsProjectIdMembersGetResponses[keyof ListProjectMembersApiV1ProjectsProjectIdMembersGetResponses];
+export type ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetResponse = ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetResponses[keyof ListProjectMembersApiV1ApiV1ProjectsProjectIdMembersGetResponses];
 
-export type AddProjectMemberApiV1ProjectsProjectIdMembersPostData = {
+export type AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostData = {
     body: ProjectMemberAdd;
     path: {
         /**
@@ -2882,28 +2990,28 @@ export type AddProjectMemberApiV1ProjectsProjectIdMembersPostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/members';
+    url: '/api/v1/api/v1/projects/{project_id}/members';
 };
 
-export type AddProjectMemberApiV1ProjectsProjectIdMembersPostErrors = {
+export type AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type AddProjectMemberApiV1ProjectsProjectIdMembersPostError = AddProjectMemberApiV1ProjectsProjectIdMembersPostErrors[keyof AddProjectMemberApiV1ProjectsProjectIdMembersPostErrors];
+export type AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostError = AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostErrors[keyof AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostErrors];
 
-export type AddProjectMemberApiV1ProjectsProjectIdMembersPostResponses = {
+export type AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostResponses = {
     /**
      * Successful Response
      */
     201: StandardResponseProjectMemberRead;
 };
 
-export type AddProjectMemberApiV1ProjectsProjectIdMembersPostResponse = AddProjectMemberApiV1ProjectsProjectIdMembersPostResponses[keyof AddProjectMemberApiV1ProjectsProjectIdMembersPostResponses];
+export type AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostResponse = AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostResponses[keyof AddProjectMemberApiV1ApiV1ProjectsProjectIdMembersPostResponses];
 
-export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchData = {
+export type UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchData = {
     body: ProjectMemberRoleUpdate;
     path: {
         /**
@@ -2916,28 +3024,28 @@ export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchD
         user_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/members/{user_id}/role';
+    url: '/api/v1/api/v1/projects/{project_id}/members/{user_id}/role';
 };
 
-export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchErrors = {
+export type UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchError = UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchErrors[keyof UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchErrors];
+export type UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchError = UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchErrors[keyof UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchErrors];
 
-export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchResponses = {
+export type UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseProjectMemberRead;
 };
 
-export type UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchResponse = UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchResponses[keyof UpdateProjectMemberRoleApiV1ProjectsProjectIdMembersUserIdRolePatchResponses];
+export type UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchResponse = UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchResponses[keyof UpdateProjectMemberRoleApiV1ApiV1ProjectsProjectIdMembersUserIdRolePatchResponses];
 
-export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteData = {
+export type RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteData = {
     body?: never;
     path: {
         /**
@@ -2950,28 +3058,28 @@ export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteData = {
         user_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/members/{user_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/members/{user_id}';
 };
 
-export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteErrors = {
+export type RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteError = RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteErrors[keyof RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteErrors];
+export type RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteError = RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteErrors[keyof RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteErrors];
 
-export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteResponses = {
+export type RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseStr;
 };
 
-export type RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteResponse = RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteResponses[keyof RemoveProjectMemberApiV1ProjectsProjectIdMembersUserIdDeleteResponses];
+export type RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteResponse = RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteResponses[keyof RemoveProjectMemberApiV1ApiV1ProjectsProjectIdMembersUserIdDeleteResponses];
 
-export type ListContextsApiV1ProjectsProjectIdContextsGetData = {
+export type ListContextsApiV1ApiV1ProjectsProjectIdContextsGetData = {
     body?: never;
     path: {
         /**
@@ -2987,28 +3095,28 @@ export type ListContextsApiV1ProjectsProjectIdContextsGetData = {
          */
         tree?: boolean;
     };
-    url: '/api/v1/projects/{project_id}/contexts';
+    url: '/api/v1/api/v1/projects/{project_id}/contexts';
 };
 
-export type ListContextsApiV1ProjectsProjectIdContextsGetErrors = {
+export type ListContextsApiV1ApiV1ProjectsProjectIdContextsGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ListContextsApiV1ProjectsProjectIdContextsGetError = ListContextsApiV1ProjectsProjectIdContextsGetErrors[keyof ListContextsApiV1ProjectsProjectIdContextsGetErrors];
+export type ListContextsApiV1ApiV1ProjectsProjectIdContextsGetError = ListContextsApiV1ApiV1ProjectsProjectIdContextsGetErrors[keyof ListContextsApiV1ApiV1ProjectsProjectIdContextsGetErrors];
 
-export type ListContextsApiV1ProjectsProjectIdContextsGetResponses = {
+export type ListContextsApiV1ApiV1ProjectsProjectIdContextsGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseUnionListContextTreeResponseListContextResponse;
 };
 
-export type ListContextsApiV1ProjectsProjectIdContextsGetResponse = ListContextsApiV1ProjectsProjectIdContextsGetResponses[keyof ListContextsApiV1ProjectsProjectIdContextsGetResponses];
+export type ListContextsApiV1ApiV1ProjectsProjectIdContextsGetResponse = ListContextsApiV1ApiV1ProjectsProjectIdContextsGetResponses[keyof ListContextsApiV1ApiV1ProjectsProjectIdContextsGetResponses];
 
-export type CreateContextApiV1ProjectsProjectIdContextsPostData = {
+export type CreateContextApiV1ApiV1ProjectsProjectIdContextsPostData = {
     body: ContextCreate;
     path: {
         /**
@@ -3017,28 +3125,28 @@ export type CreateContextApiV1ProjectsProjectIdContextsPostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/contexts';
+    url: '/api/v1/api/v1/projects/{project_id}/contexts';
 };
 
-export type CreateContextApiV1ProjectsProjectIdContextsPostErrors = {
+export type CreateContextApiV1ApiV1ProjectsProjectIdContextsPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateContextApiV1ProjectsProjectIdContextsPostError = CreateContextApiV1ProjectsProjectIdContextsPostErrors[keyof CreateContextApiV1ProjectsProjectIdContextsPostErrors];
+export type CreateContextApiV1ApiV1ProjectsProjectIdContextsPostError = CreateContextApiV1ApiV1ProjectsProjectIdContextsPostErrors[keyof CreateContextApiV1ApiV1ProjectsProjectIdContextsPostErrors];
 
-export type CreateContextApiV1ProjectsProjectIdContextsPostResponses = {
+export type CreateContextApiV1ApiV1ProjectsProjectIdContextsPostResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseContextResponse;
 };
 
-export type CreateContextApiV1ProjectsProjectIdContextsPostResponse = CreateContextApiV1ProjectsProjectIdContextsPostResponses[keyof CreateContextApiV1ProjectsProjectIdContextsPostResponses];
+export type CreateContextApiV1ApiV1ProjectsProjectIdContextsPostResponse = CreateContextApiV1ApiV1ProjectsProjectIdContextsPostResponses[keyof CreateContextApiV1ApiV1ProjectsProjectIdContextsPostResponses];
 
-export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteData = {
+export type DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteData = {
     body?: never;
     path: {
         /**
@@ -3051,28 +3159,28 @@ export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteData = {
         context_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/contexts/{context_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/contexts/{context_id}';
 };
 
-export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteErrors = {
+export type DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteError = DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteErrors[keyof DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteErrors];
+export type DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteError = DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteErrors[keyof DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteErrors];
 
-export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteResponses = {
+export type DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseNoneType;
 };
 
-export type DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteResponse = DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteResponses[keyof DeleteContextApiV1ProjectsProjectIdContextsContextIdDeleteResponses];
+export type DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteResponse = DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteResponses[keyof DeleteContextApiV1ApiV1ProjectsProjectIdContextsContextIdDeleteResponses];
 
-export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchData = {
+export type UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchData = {
     body: ContextUpdate;
     path: {
         /**
@@ -3085,28 +3193,28 @@ export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchData = {
         context_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/contexts/{context_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/contexts/{context_id}';
 };
 
-export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchErrors = {
+export type UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchError = UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchErrors[keyof UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchErrors];
+export type UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchError = UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchErrors[keyof UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchErrors];
 
-export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchResponses = {
+export type UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseContextResponse;
 };
 
-export type UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchResponse = UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchResponses[keyof UpdateContextApiV1ProjectsProjectIdContextsContextIdPatchResponses];
+export type UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchResponse = UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchResponses[keyof UpdateContextApiV1ApiV1ProjectsProjectIdContextsContextIdPatchResponses];
 
-export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetData = {
+export type ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetData = {
     body?: never;
     path: {
         /**
@@ -3122,28 +3230,28 @@ export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetData = {
          */
         context_id?: string | null;
     };
-    url: '/api/v1/projects/{project_id}/entities';
+    url: '/api/v1/api/v1/projects/{project_id}/entities';
 };
 
-export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetErrors = {
+export type ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetError = ListEntitiesApiV1ProjectsProjectIdEntitiesGetErrors[keyof ListEntitiesApiV1ProjectsProjectIdEntitiesGetErrors];
+export type ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetError = ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetErrors[keyof ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetErrors];
 
-export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetResponses = {
+export type ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseListEntityResponse;
 };
 
-export type ListEntitiesApiV1ProjectsProjectIdEntitiesGetResponse = ListEntitiesApiV1ProjectsProjectIdEntitiesGetResponses[keyof ListEntitiesApiV1ProjectsProjectIdEntitiesGetResponses];
+export type ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetResponse = ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetResponses[keyof ListEntitiesApiV1ApiV1ProjectsProjectIdEntitiesGetResponses];
 
-export type CreateEntityApiV1ProjectsProjectIdEntitiesPostData = {
+export type CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostData = {
     body: EntityCreate;
     path: {
         /**
@@ -3152,28 +3260,28 @@ export type CreateEntityApiV1ProjectsProjectIdEntitiesPostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities';
+    url: '/api/v1/api/v1/projects/{project_id}/entities';
 };
 
-export type CreateEntityApiV1ProjectsProjectIdEntitiesPostErrors = {
+export type CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateEntityApiV1ProjectsProjectIdEntitiesPostError = CreateEntityApiV1ProjectsProjectIdEntitiesPostErrors[keyof CreateEntityApiV1ProjectsProjectIdEntitiesPostErrors];
+export type CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostError = CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostErrors[keyof CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostErrors];
 
-export type CreateEntityApiV1ProjectsProjectIdEntitiesPostResponses = {
+export type CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseEntityResponse;
 };
 
-export type CreateEntityApiV1ProjectsProjectIdEntitiesPostResponse = CreateEntityApiV1ProjectsProjectIdEntitiesPostResponses[keyof CreateEntityApiV1ProjectsProjectIdEntitiesPostResponses];
+export type CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostResponse = CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostResponses[keyof CreateEntityApiV1ApiV1ProjectsProjectIdEntitiesPostResponses];
 
-export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteData = {
+export type DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteData = {
     body?: never;
     path: {
         /**
@@ -3186,28 +3294,28 @@ export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteData = {
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}';
 };
 
-export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors = {
+export type DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteError = DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors[keyof DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors];
+export type DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteError = DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors[keyof DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteErrors];
 
-export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses = {
+export type DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseNoneType;
 };
 
-export type DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponse = DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses[keyof DeleteEntityApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses];
+export type DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponse = DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses[keyof DeleteEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDeleteResponses];
 
-export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetData = {
+export type GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetData = {
     body?: never;
     path: {
         /**
@@ -3220,28 +3328,28 @@ export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetData = {
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}';
 };
 
-export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetErrors = {
+export type GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetError = GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetErrors[keyof GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetErrors];
+export type GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetError = GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetErrors[keyof GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetErrors];
 
-export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetResponses = {
+export type GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseEntityDetailResponse;
 };
 
-export type GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetResponse = GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetResponses[keyof GetEntityApiV1ProjectsProjectIdEntitiesEntityIdGetResponses];
+export type GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetResponse = GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetResponses[keyof GetEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdGetResponses];
 
-export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchData = {
+export type UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchData = {
     body: EntityUpdate;
     path: {
         /**
@@ -3254,28 +3362,28 @@ export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchData = {
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}';
 };
 
-export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors = {
+export type UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchError = UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors[keyof UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors];
+export type UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchError = UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors[keyof UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchErrors];
 
-export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses = {
+export type UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseEntityResponse;
 };
 
-export type UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchResponse = UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses[keyof UpdateEntityApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses];
+export type UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchResponse = UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses[keyof UpdateEntityApiV1ApiV1ProjectsProjectIdEntitiesEntityIdPatchResponses];
 
-export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutData = {
+export type UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutData = {
     body: EntityDocumentUpdate;
     path: {
         /**
@@ -3288,28 +3396,28 @@ export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutData 
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}/document';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/document';
 };
 
-export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors = {
+export type UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutError = UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors[keyof UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors];
+export type UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutError = UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors[keyof UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutErrors];
 
-export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses = {
+export type UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseEntityDocumentResponse;
 };
 
-export type UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponse = UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses[keyof UpdateDocumentApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses];
+export type UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponse = UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses[keyof UpdateDocumentApiV1ApiV1ProjectsProjectIdEntitiesEntityIdDocumentPutResponses];
 
-export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostData = {
+export type AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostData = {
     body: EntityAssignmentCreate;
     path: {
         /**
@@ -3322,28 +3430,28 @@ export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostData 
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}/assignments';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/assignments';
 };
 
-export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors = {
+export type AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostError = AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors[keyof AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors];
+export type AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostError = AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors[keyof AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostErrors];
 
-export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses = {
+export type AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses = {
     /**
      * Successful Response
      */
     200: StandardResponseEntityAssignmentResponse;
 };
 
-export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponse = AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses[keyof AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses];
+export type AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponse = AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses[keyof AssignUserApiV1ApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses];
 
-export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostData = {
+export type CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostData = {
     body: EntityRelationshipCreate;
     path: {
         /**
@@ -3352,28 +3460,28 @@ export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostData = {
         project_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/relationships';
+    url: '/api/v1/api/v1/projects/{project_id}/relationships';
 };
 
-export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostErrors = {
+export type CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostError = CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostErrors[keyof CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostErrors];
+export type CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostError = CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostErrors[keyof CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostErrors];
 
-export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostResponses = {
+export type CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostResponses = {
     /**
      * Successful Response
      */
     200: EntityRelationshipResponse;
 };
 
-export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostResponse = CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostResponses[keyof CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostResponses];
+export type CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostResponse = CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostResponses[keyof CreateNewRelationshipApiV1ApiV1ProjectsProjectIdRelationshipsPostResponses];
 
-export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetData = {
+export type GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetData = {
     body?: never;
     path: {
         /**
@@ -3386,26 +3494,195 @@ export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetData =
         entity_id: string;
     };
     query?: never;
-    url: '/api/v1/projects/{project_id}/entities/{entity_id}/neighbors';
+    url: '/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/neighbors';
 };
 
-export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors = {
+export type GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetError = GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors[keyof GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors];
+export type GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetError = GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors[keyof GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetErrors];
 
-export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses = {
+export type GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses = {
     /**
      * Successful Response
      */
     200: RelationshipNeighborhoodResponse;
 };
 
-export type GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponse = GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses[keyof GetNeighborsApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses];
+export type GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponse = GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses[keyof GetNeighborsApiV1ApiV1ProjectsProjectIdEntitiesEntityIdNeighborsGetResponses];
+
+export type ListViewsApiV1ProjectsProjectIdViewsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: {
+        /**
+         * Context Id
+         */
+        context_id?: string | null;
+    };
+    url: '/api/v1/projects/{project_id}/views';
+};
+
+export type ListViewsApiV1ProjectsProjectIdViewsGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListViewsApiV1ProjectsProjectIdViewsGetError = ListViewsApiV1ProjectsProjectIdViewsGetErrors[keyof ListViewsApiV1ProjectsProjectIdViewsGetErrors];
+
+export type ListViewsApiV1ProjectsProjectIdViewsGetResponses = {
+    /**
+     * Response List Views Api V1 Projects  Project Id  Views Get
+     *
+     * Successful Response
+     */
+    200: Array<SavedViewResponse>;
+};
+
+export type ListViewsApiV1ProjectsProjectIdViewsGetResponse = ListViewsApiV1ProjectsProjectIdViewsGetResponses[keyof ListViewsApiV1ProjectsProjectIdViewsGetResponses];
+
+export type CreateViewApiV1ProjectsProjectIdViewsPostData = {
+    body: SavedViewCreate;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/views';
+};
+
+export type CreateViewApiV1ProjectsProjectIdViewsPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateViewApiV1ProjectsProjectIdViewsPostError = CreateViewApiV1ProjectsProjectIdViewsPostErrors[keyof CreateViewApiV1ProjectsProjectIdViewsPostErrors];
+
+export type CreateViewApiV1ProjectsProjectIdViewsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: SavedViewResponse;
+};
+
+export type CreateViewApiV1ProjectsProjectIdViewsPostResponse = CreateViewApiV1ProjectsProjectIdViewsPostResponses[keyof CreateViewApiV1ProjectsProjectIdViewsPostResponses];
+
+export type DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * View Id
+         */
+        view_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/views/{view_id}';
+};
+
+export type DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteError = DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteErrors[keyof DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteErrors];
+
+export type DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteResponse = DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteResponses[keyof DeleteViewApiV1ProjectsProjectIdViewsViewIdDeleteResponses];
+
+export type GetViewApiV1ProjectsProjectIdViewsViewIdGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * View Id
+         */
+        view_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/views/{view_id}';
+};
+
+export type GetViewApiV1ProjectsProjectIdViewsViewIdGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetViewApiV1ProjectsProjectIdViewsViewIdGetError = GetViewApiV1ProjectsProjectIdViewsViewIdGetErrors[keyof GetViewApiV1ProjectsProjectIdViewsViewIdGetErrors];
+
+export type GetViewApiV1ProjectsProjectIdViewsViewIdGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: SavedViewResponse;
+};
+
+export type GetViewApiV1ProjectsProjectIdViewsViewIdGetResponse = GetViewApiV1ProjectsProjectIdViewsViewIdGetResponses[keyof GetViewApiV1ProjectsProjectIdViewsViewIdGetResponses];
+
+export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchData = {
+    body: SavedViewUpdate;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * View Id
+         */
+        view_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/views/{view_id}';
+};
+
+export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchError = UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchErrors[keyof UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchErrors];
+
+export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses = {
+    /**
+     * Successful Response
+     */
+    200: SavedViewResponse;
+};
+
+export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponse = UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses[keyof UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses];
 
 export type HealthCheckHealthGetData = {
     body?: never;

@@ -34,11 +34,11 @@
 - [x] UI Integration: Embed `RelationshipPanel` into `EntityInspector.tsx`.
 - [x] Testing: Write integration tests in `tests/integration/test_relationships.py` for graph boundaries and cycle prevention.
 ## Phase 6 — Views & Layout Engine ⭐⭐⭐
-- [ ] Database: `saved_views`.
+- [x] Database: `saved_views`.
 - [ ] Views: System Views (Tasks, Notes, etc.), User Views, Temporary Views.
 - [ ] Layout Engine: Table, Board, List, Timeline, Calendar, Graph.
 - [ ] Features: Filtering, Sorting, Grouping, Search, Column configuration.
-- [ ] Deliverable: `docs/domain/views-and-layouts.md`
+- [x] Deliverable: `docs/domain/views-and-layouts.md`
 
 ## Phase 7 — Metadata Engine
 - [ ] Database: `tags`, `entity_tags`, (future: custom_fields, entity_properties).

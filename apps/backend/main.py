@@ -12,6 +12,7 @@ from features.projects.router import router as projects_router
 from features.contexts.router import router as contexts_router
 from features.entities.router import router as entities_router
 from features.relationships.router import router as relationships_router
+from features.views.router import router as views_router
 
 
 @asynccontextmanager
@@ -34,10 +35,11 @@ app.include_router(users_router)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(organizations_router)
 app.include_router(billing_router)
-app.include_router(projects_router)
-app.include_router(contexts_router)
-app.include_router(entities_router)
-app.include_router(relationships_router)
+app.include_router(projects_router, prefix="/api/v1")
+app.include_router(contexts_router, prefix="/api/v1")
+app.include_router(entities_router, prefix="/api/v1")
+app.include_router(relationships_router, prefix="/api/v1")
+app.include_router(views_router, prefix="/api/v1")
 
 
 # Health Endpoints
