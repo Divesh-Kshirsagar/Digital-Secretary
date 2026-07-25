@@ -7,11 +7,11 @@ from features.users.models import User
 from .schemas import SavedViewCreate, SavedViewUpdate, SavedViewResponse
 from .service import ViewService
 
-router = APIRouter(tags=["views"])
+router = APIRouter(prefix="/api/v1/projects/{project_id}/views", tags=["views"])
 
 
 @router.get(
-    "/projects/{project_id}/views",
+    "",
     response_model=list[SavedViewResponse],
     summary="List saved views for a project",
 )
@@ -26,7 +26,7 @@ async def list_views(
 
 
 @router.post(
-    "/projects/{project_id}/views",
+    "",
     response_model=SavedViewResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Create a new saved view",
@@ -42,7 +42,7 @@ async def create_view(
 
 
 @router.get(
-    "/projects/{project_id}/views/{view_id}",
+    "/{view_id}",
     response_model=SavedViewResponse,
     summary="Get a saved view",
 )
@@ -57,7 +57,7 @@ async def get_view(
 
 
 @router.patch(
-    "/projects/{project_id}/views/{view_id}",
+    "/{view_id}",
     response_model=SavedViewResponse,
     summary="Update a saved view",
 )
@@ -73,7 +73,7 @@ async def update_view(
 
 
 @router.delete(
-    "/projects/{project_id}/views/{view_id}",
+    "/{view_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     summary="Delete a saved view",
 )

@@ -736,12 +736,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/organizations/{org_id}/projects": {
+		"/api/v1/organizations/{org_id}/projects": {
 			"post": {
 				"tags": ["Projects"],
 				"summary": "Create Project",
 				"description": "Create a new project inside an organization.",
-				"operationId": "create_project_api_v1_api_v1_organizations__org_id__projects_post",
+				"operationId": "create_project_api_v1_organizations__org_id__projects_post",
 				"parameters": [
 					{
 						"name": "org_id",
@@ -783,7 +783,7 @@
 				"tags": ["Projects"],
 				"summary": "List Projects",
 				"description": "List all projects in an org that the current user is a member of.",
-				"operationId": "list_projects_api_v1_api_v1_organizations__org_id__projects_get",
+				"operationId": "list_projects_api_v1_organizations__org_id__projects_get",
 				"parameters": [
 					{
 						"name": "org_id",
@@ -824,12 +824,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}": {
+		"/api/v1/projects/{project_id}": {
 			"get": {
 				"tags": ["Projects"],
 				"summary": "Get Project",
 				"description": "Get a single project. User must be a member.",
-				"operationId": "get_project_api_v1_api_v1_projects__project_id__get",
+				"operationId": "get_project_api_v1_projects__project_id__get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -867,7 +867,7 @@
 				"tags": ["Projects"],
 				"summary": "Update Project",
 				"description": "Update project details. Requires owner or manager.",
-				"operationId": "update_project_api_v1_api_v1_projects__project_id__patch",
+				"operationId": "update_project_api_v1_projects__project_id__patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -913,7 +913,7 @@
 				"tags": ["Projects"],
 				"summary": "Delete Project",
 				"description": "Soft-delete a project. Requires owner.",
-				"operationId": "delete_project_api_v1_api_v1_projects__project_id__delete",
+				"operationId": "delete_project_api_v1_projects__project_id__delete",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -948,12 +948,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/archive": {
+		"/api/v1/projects/{project_id}/archive": {
 			"post": {
 				"tags": ["Projects"],
 				"summary": "Archive Project",
 				"description": "Archive a project. Requires owner.",
-				"operationId": "archive_project_api_v1_api_v1_projects__project_id__archive_post",
+				"operationId": "archive_project_api_v1_projects__project_id__archive_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -988,12 +988,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/restore": {
+		"/api/v1/projects/{project_id}/restore": {
 			"post": {
 				"tags": ["Projects"],
 				"summary": "Restore Project",
 				"description": "Restore an archived project. Requires owner.",
-				"operationId": "restore_project_api_v1_api_v1_projects__project_id__restore_post",
+				"operationId": "restore_project_api_v1_projects__project_id__restore_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1028,12 +1028,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/preferences": {
+		"/api/v1/projects/{project_id}/preferences": {
 			"get": {
 				"tags": ["Projects"],
 				"summary": "Get Preferences",
 				"description": "Get project preferences.",
-				"operationId": "get_preferences_api_v1_api_v1_projects__project_id__preferences_get",
+				"operationId": "get_preferences_api_v1_projects__project_id__preferences_get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1071,7 +1071,7 @@
 				"tags": ["Projects"],
 				"summary": "Update Preferences",
 				"description": "Update project preferences. Requires owner or manager.",
-				"operationId": "update_preferences_api_v1_api_v1_projects__project_id__preferences_patch",
+				"operationId": "update_preferences_api_v1_projects__project_id__preferences_patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1116,12 +1116,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/secretary-preferences": {
+		"/api/v1/projects/{project_id}/secretary-preferences": {
 			"get": {
 				"tags": ["Projects"],
 				"summary": "Get Secretary Preferences",
 				"description": "Get secretary (AI) preferences for the project.",
-				"operationId": "get_secretary_preferences_api_v1_api_v1_projects__project_id__secretary_preferences_get",
+				"operationId": "get_secretary_preferences_api_v1_projects__project_id__secretary_preferences_get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1159,7 +1159,7 @@
 				"tags": ["Projects"],
 				"summary": "Update Secretary Preferences",
 				"description": "Update secretary (AI) preferences. Requires owner or manager.",
-				"operationId": "update_secretary_preferences_api_v1_api_v1_projects__project_id__secretary_preferences_patch",
+				"operationId": "update_secretary_preferences_api_v1_projects__project_id__secretary_preferences_patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1204,12 +1204,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/members": {
+		"/api/v1/projects/{project_id}/members": {
 			"get": {
 				"tags": ["Projects"],
 				"summary": "List Project Members",
 				"description": "List all members of a project.",
-				"operationId": "list_project_members_api_v1_api_v1_projects__project_id__members_get",
+				"operationId": "list_project_members_api_v1_projects__project_id__members_get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1247,7 +1247,7 @@
 				"tags": ["Projects"],
 				"summary": "Add Project Member",
 				"description": "Add a user to a project. Requires owner or manager.",
-				"operationId": "add_project_member_api_v1_api_v1_projects__project_id__members_post",
+				"operationId": "add_project_member_api_v1_projects__project_id__members_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1290,12 +1290,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/members/{user_id}/role": {
+		"/api/v1/projects/{project_id}/members/{user_id}/role": {
 			"patch": {
 				"tags": ["Projects"],
 				"summary": "Update Project Member Role",
 				"description": "Update a member's project role. Requires owner.",
-				"operationId": "update_project_member_role_api_v1_api_v1_projects__project_id__members__user_id__role_patch",
+				"operationId": "update_project_member_role_api_v1_projects__project_id__members__user_id__role_patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1346,12 +1346,12 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/members/{user_id}": {
+		"/api/v1/projects/{project_id}/members/{user_id}": {
 			"delete": {
 				"tags": ["Projects"],
 				"summary": "Remove Project Member",
 				"description": "Remove a member from a project. Requires owner or manager.",
-				"operationId": "remove_project_member_api_v1_api_v1_projects__project_id__members__user_id__delete",
+				"operationId": "remove_project_member_api_v1_projects__project_id__members__user_id__delete",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1392,11 +1392,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/contexts": {
+		"/api/v1/projects/{project_id}/contexts": {
 			"get": {
 				"tags": ["Contexts"],
 				"summary": "List Contexts",
-				"operationId": "list_contexts_api_v1_api_v1_projects__project_id__contexts_get",
+				"operationId": "list_contexts_api_v1_projects__project_id__contexts_get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1445,7 +1445,7 @@
 			"post": {
 				"tags": ["Contexts"],
 				"summary": "Create Context",
-				"operationId": "create_context_api_v1_api_v1_projects__project_id__contexts_post",
+				"operationId": "create_context_api_v1_projects__project_id__contexts_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1488,11 +1488,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/contexts/{context_id}": {
+		"/api/v1/projects/{project_id}/contexts/{context_id}": {
 			"patch": {
 				"tags": ["Contexts"],
 				"summary": "Update Context",
-				"operationId": "update_context_api_v1_api_v1_projects__project_id__contexts__context_id__patch",
+				"operationId": "update_context_api_v1_projects__project_id__contexts__context_id__patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1547,7 +1547,7 @@
 			"delete": {
 				"tags": ["Contexts"],
 				"summary": "Delete Context",
-				"operationId": "delete_context_api_v1_api_v1_projects__project_id__contexts__context_id__delete",
+				"operationId": "delete_context_api_v1_projects__project_id__contexts__context_id__delete",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1592,11 +1592,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/entities": {
+		"/api/v1/projects/{project_id}/entities": {
 			"get": {
 				"tags": ["Entities"],
 				"summary": "List Entities",
-				"operationId": "list_entities_api_v1_api_v1_projects__project_id__entities_get",
+				"operationId": "list_entities_api_v1_projects__project_id__entities_get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1647,7 +1647,7 @@
 			"post": {
 				"tags": ["Entities"],
 				"summary": "Create Entity",
-				"operationId": "create_entity_api_v1_api_v1_projects__project_id__entities_post",
+				"operationId": "create_entity_api_v1_projects__project_id__entities_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1690,11 +1690,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/entities/{entity_id}": {
+		"/api/v1/projects/{project_id}/entities/{entity_id}": {
 			"get": {
 				"tags": ["Entities"],
 				"summary": "Get Entity",
-				"operationId": "get_entity_api_v1_api_v1_projects__project_id__entities__entity_id__get",
+				"operationId": "get_entity_api_v1_projects__project_id__entities__entity_id__get",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1741,7 +1741,7 @@
 			"patch": {
 				"tags": ["Entities"],
 				"summary": "Update Entity",
-				"operationId": "update_entity_api_v1_api_v1_projects__project_id__entities__entity_id__patch",
+				"operationId": "update_entity_api_v1_projects__project_id__entities__entity_id__patch",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1796,7 +1796,7 @@
 			"delete": {
 				"tags": ["Entities"],
 				"summary": "Delete Entity",
-				"operationId": "delete_entity_api_v1_api_v1_projects__project_id__entities__entity_id__delete",
+				"operationId": "delete_entity_api_v1_projects__project_id__entities__entity_id__delete",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1841,11 +1841,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/document": {
+		"/api/v1/projects/{project_id}/entities/{entity_id}/document": {
 			"put": {
 				"tags": ["Entities"],
 				"summary": "Update Document",
-				"operationId": "update_document_api_v1_api_v1_projects__project_id__entities__entity_id__document_put",
+				"operationId": "update_document_api_v1_projects__project_id__entities__entity_id__document_put",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1898,11 +1898,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/assignments": {
+		"/api/v1/projects/{project_id}/entities/{entity_id}/assignments": {
 			"post": {
 				"tags": ["Entities"],
 				"summary": "Assign User",
-				"operationId": "assign_user_api_v1_api_v1_projects__project_id__entities__entity_id__assignments_post",
+				"operationId": "assign_user_api_v1_projects__project_id__entities__entity_id__assignments_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -1957,11 +1957,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/relationships": {
+		"/api/v1/projects/{project_id}/relationships": {
 			"post": {
 				"tags": ["Relationships"],
 				"summary": "Create New Relationship",
-				"operationId": "create_new_relationship_api_v1_api_v1_projects__project_id__relationships_post",
+				"operationId": "create_new_relationship_api_v1_projects__project_id__relationships_post",
 				"parameters": [
 					{
 						"name": "project_id",
@@ -2006,11 +2006,11 @@
 				}
 			}
 		},
-		"/api/v1/api/v1/projects/{project_id}/entities/{entity_id}/neighbors": {
+		"/api/v1/projects/{project_id}/entities/{entity_id}/neighbors": {
 			"get": {
 				"tags": ["Relationships"],
 				"summary": "Get Neighbors",
-				"operationId": "get_neighbors_api_v1_api_v1_projects__project_id__entities__entity_id__neighbors_get",
+				"operationId": "get_neighbors_api_v1_projects__project_id__entities__entity_id__neighbors_get",
 				"parameters": [
 					{
 						"name": "project_id",

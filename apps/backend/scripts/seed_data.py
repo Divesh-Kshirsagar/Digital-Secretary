@@ -4,6 +4,7 @@ from features.users.models import User
 from features.projects.models import Project
 from features.entities.models import Entity, EntityType, EntityStatus, EntityPriority
 from features.relationships.models import EntityRelationship, RelationshipType
+from features.views.models import SavedView, LayoutType
 from sqlalchemy import select
 
 
@@ -65,6 +66,27 @@ async def seed():
             created_by=user.id,
         )
         session.add(r1)
+
+        # Create Views
+        v1 = SavedView(
+            project_id=project.id,
+            name="All Entities (Table)",
+            description="A table view of all entities",
+            layout_type=LayoutType.TABLE.value,
+            is_system=True,
+            config={"columns": ["title", "type", "status", "priority", "created_at"]},
+            creator_id=user.id,
+        )
+        v2 = SavedView(
+            project_id=project.id,
+            name="Task Board",
+            description="Kanban board of tasks",
+            layout_type=LayoutType.BOARD.value,
+            is_system=True,
+            config={"groupBy": "status"},
+            creator_id=user.id,
+        )
+        session.add_all([v1, v2])
 
         try:
             await session.commit()

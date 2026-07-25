@@ -11,9 +11,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ContextExplorer } from "@/features/contexts/components/ContextExplorer";
 import { EntityEditor } from "@/features/entities/components/EntityEditor";
 import { EntityInspector } from "@/features/entities/components/EntityInspector";
-import { EntityList } from "@/features/entities/components/EntityList";
 import { MarkdownEditor } from "@/features/entities/components/MarkdownEditor";
 import { GraphPreview } from "@/features/relationships/components/GraphPreview";
+import { ViewsContainer } from "@/features/views/components/ViewsContainer";
 
 export function ProjectWorkspace() {
 	const { projectId } = useParams<{ projectId: string }>();
@@ -182,7 +182,7 @@ export function ProjectWorkspace() {
 										</p>
 									</div>
 								</div>
-								<EntityList
+								<ViewsContainer
 									contextId={selectedContextId || undefined}
 									onSelectEntity={(id) => setSelectedEntityId(id)}
 								/>

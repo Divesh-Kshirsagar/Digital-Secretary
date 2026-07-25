@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				// data here corresponds to StandardResponse[UserRead]
 				setUser((data as any).data || null);
 			}
-		} catch (err) {
+		} catch (_err) {
 			setUser(null);
 		} finally {
 			setIsLoading(false);

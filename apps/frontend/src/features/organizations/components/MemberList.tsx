@@ -61,7 +61,7 @@ export function MemberList({
 			{members.map((member) => {
 				const isYou = member.user_id === currentUserId;
 				// Short display until user profiles are available (Phase 11)
-				const displayId = member.user_id.slice(0, 8) + "…";
+				const displayId = `${member.user_id.slice(0, 8)}…`;
 
 				return (
 					<div
