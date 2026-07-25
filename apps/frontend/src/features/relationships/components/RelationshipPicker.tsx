@@ -59,7 +59,8 @@ export function RelationshipPicker({
 				onError: (err: any) => {
 					// Attempt to extract detail from error
 					setError(
-						err?.error?.detail ||
+						err?.detail ||
+							err?.error?.detail ||
 							err?.message ||
 							"Failed to create relationship. It might be a duplicate or cause a cycle.",
 					);
