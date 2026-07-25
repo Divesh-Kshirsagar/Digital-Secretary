@@ -6,6 +6,7 @@ from .repository import ViewRepository
 from .schemas import SavedViewCreate, SavedViewUpdate
 from .models import SavedView
 from features.projects.service import ProjectService
+from features.projects.repository import ProjectRepository
 from features.projects.models import ProjectMemberRole
 
 
@@ -13,14 +14,11 @@ class ViewService:
     def __init__(self, session: AsyncSession):
         self.session = session
         self.repository = ViewRepository(session)
-        self.project_service = ProjectService(session)
+        self.project_service = ProjectService(ProjectRepository(session))
 
     async def _verify_project_access(self, project_id: UUID, user_id: UUID) -> None:
         """Verify user has access to the project."""
-        member = await self.project_service.get_member(project_id, user_id)
-        if not member:
-            raise HTTPException(status_code=403, detail="Not a member of this project")
-        return member
+        return await self.project_service.require_membership(project_id, user_id)
 
     async def get_views(
         self, project_id: UUID, user_id: UUID, context_id: UUID | None = None
