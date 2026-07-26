@@ -12,7 +12,6 @@ import { ContextExplorer } from "@/features/contexts/components/ContextExplorer"
 import { EntityEditor } from "@/features/entities/components/EntityEditor";
 import { EntityInspector } from "@/features/entities/components/EntityInspector";
 import { MarkdownEditor } from "@/features/entities/components/MarkdownEditor";
-import { GraphPreview } from "@/features/relationships/components/GraphPreview";
 import { ViewsContainer } from "@/features/views/components/ViewsContainer";
 
 export function ProjectWorkspace() {
@@ -148,18 +147,6 @@ export function ProjectWorkspace() {
 									) : null}
 
 									<div className="flex-1 flex flex-col gap-6">
-										{/* Network Graph Preview */}
-										<div className="w-full">
-											<h3 className="text-sm font-semibold text-slate-800 mb-2 px-1">
-												Network Context
-											</h3>
-											<GraphPreview
-												projectId={projectId}
-												entityId={selectedEntityId}
-												height={300}
-											/>
-										</div>
-
 										<MarkdownEditor
 											projectId={projectId}
 											entityId={selectedEntityId}

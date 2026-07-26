@@ -36,7 +36,8 @@
 ## Phase 6 — Views & Layout Engine ⭐⭐⭐
 - [x] Database: `saved_views`.
 - [ ] Views: System Views (Tasks, Notes, etc.), User Views, Temporary Views.
-- [ ] Layout Engine: Table, Board, List, Timeline, Calendar, Graph.
+- [x] Layout Engine: Table, Board.
+- [ ] *DEFERRED*: Timeline, Calendar, Tree/Hierarchy views (moving to Phase 14 or later).
 - [ ] Features: Filtering, Sorting, Grouping, Search, Column configuration.
 - [x] Deliverable: `docs/domain/views-and-layouts.md`
 
