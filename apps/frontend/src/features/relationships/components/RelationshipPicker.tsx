@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { listEntitiesApiV1ProjectsProjectIdEntitiesGetOptions } from "../../../client/@tanstack/react-query.gen";
 import type { RelationshipType } from "../../../client/types.gen";
 import { useCreateRelationship } from "../hooks/useRelationships";
@@ -55,15 +56,16 @@ export function RelationshipPicker({
 			{
 				onSuccess: () => {
 					setTargetEntityId("");
+					toast.success("Relationship created successfully");
 				},
 				onError: (err: any) => {
-					// Attempt to extract detail from error
-					setError(
+					const msg =
 						err?.detail ||
-							err?.error?.detail ||
-							err?.message ||
-							"Failed to create relationship. It might be a duplicate or cause a cycle.",
-					);
+						err?.error?.detail ||
+						err?.message ||
+						"Failed to create relationship. It might be a duplicate or cause a cycle.";
+					setError(msg);
+					toast.error(msg);
 				},
 			},
 		);

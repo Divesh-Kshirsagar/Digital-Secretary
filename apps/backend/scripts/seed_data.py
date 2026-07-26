@@ -18,9 +18,11 @@ async def seed():
             print(all_users)
             return
 
-        # Get project
-        stmt = select(Project).where(Project.created_by == user.id)
-        project = (await session.execute(stmt)).scalars().first()
+        project = await session.scalar(
+            select(Project).where(
+                Project.created_by == user.id, Project.is_deleted == False
+            )
+        )
         if not project:
             print("Project not found!")
             return

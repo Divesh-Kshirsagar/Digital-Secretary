@@ -36,16 +36,23 @@ export function ViewsContainer({
 
 	const activeView = views.find((v: any) => v.id === activeViewId) || null;
 
-	const { data: entitiesResponse, isLoading: entitiesLoading } = useQuery(
+	const {
+		data: entitiesResponse,
+		isLoading: entitiesLoading,
+		error,
+	} = useQuery(
 		listEntitiesApiV1ProjectsProjectIdEntitiesGetOptions({
 			path: { project_id: projectId! },
-			query: { context_id: contextId }, // In the future, this query will be merged with view.config filters
+			...(contextId ? { query: { context_id: contextId } } : {}),
 		}),
 	);
 
 	const entities: any[] = Array.isArray(entitiesResponse)
 		? entitiesResponse
 		: (entitiesResponse as any)?.data || [];
+
+	console.log("DEBUG entitiesResponse:", entitiesResponse);
+	console.log("DEBUG entities:", entities);
 
 	if (viewsLoading) {
 		return <Skeleton className="h-10 w-full mb-4" />;
@@ -64,6 +71,10 @@ export function ViewsContainer({
 						<Skeleton className="h-8 w-full" />
 						<Skeleton className="h-8 w-full" />
 						<Skeleton className="h-8 w-full" />
+					</div>
+				) : error ? (
+					<div className="p-8 text-center text-red-500">
+						Error loading entities: {String(error)}
 					</div>
 				) : (
 					<LayoutEngine

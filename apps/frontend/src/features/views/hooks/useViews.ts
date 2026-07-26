@@ -10,7 +10,7 @@ export function useProjectViews(projectId: string, contextId?: string) {
 	return useQuery({
 		...listViewsApiV1ProjectsProjectIdViewsGetOptions({
 			path: { project_id: projectId },
-			query: contextId ? { context_id: contextId } : undefined,
+			...(contextId ? { query: { context_id: contextId } } : {}),
 		}),
 		enabled: !!projectId,
 	});

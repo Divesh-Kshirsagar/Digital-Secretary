@@ -3,6 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ErrorBoundary } from "react-error-boundary";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { Toaster } from "sonner";
 import { ErrorFallback } from "./components/common/ErrorFallback";
 import { ThemeProvider } from "./components/ThemeProvider";
 import "./index.css";
@@ -95,6 +96,7 @@ createRoot(document.getElementById("root")!).render(
 						</AuthProvider>
 					</ErrorBoundary>
 				</BrowserRouter>
+				<Toaster position="top-right" />
 			</ThemeProvider>
 		</QueryClientProvider>
 	</StrictMode>,
