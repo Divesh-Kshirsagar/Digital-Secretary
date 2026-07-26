@@ -478,3 +478,17 @@
   - `apps/frontend/src/main.tsx`: Added `<Toaster />` globally.
 - **Decision Logic:** The frontend was improperly serializing undefined values into the URL query string, causing validation failures in FastAPI. Stripping undefined values from the query options resolves the issue. To fix relationship failure silence, Sonner was installed and global toast handlers were wired up.
 - **Result Status:** Frontend properly queries active contexts or project roots. Relationship creation correctly displays toast pop-ups for success and cyclic dependency errors.
+
+## [2026-07-26 20:20] - Task: Graph UX and Layout Deferral
+
+- **Objective:** Improve network context visualization and reclaim editor space.
+- **Assumptions Declared:** The editor is the most important workspace area, network context should be secondary and structured.
+- **Modifications Matrix:**
+  - `docs/todo.md` (Deferred layout views)
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` (Removed GraphPreview)
+  - `apps/frontend/src/features/entities/components/EntityInspector.tsx` (Added modal button)
+  - `apps/frontend/src/features/relationships/components/ReactFlowGraph.tsx` (Created React Flow DAG)
+  - `apps/frontend/src/features/relationships/components/RelationshipGraphModal.tsx` (Created modal)
+- **Decision Logic:** Swapped force-directed layout for a Directed Acyclic Graph (DAG) using `@xyflow/react` and `dagre`. This clearly visualizes dependencies instead of floaty physics nodes. Moved to a modal in the right sidebar to free up editor space.
+- **Result Status:** Committed and formatting passing.
+
