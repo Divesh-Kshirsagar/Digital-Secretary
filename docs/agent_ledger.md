@@ -464,3 +464,17 @@
   - OpenAPI regenerated.
 - **Decision Logic:** Separated the views domain into `features/views`. Enforced that `is_system` views can only be created/modified/deleted by users with `ProjectMemberRole.OWNER` or `ADMIN`. The schema allows arbitrary JSON configuration for filters, sorts, grouping, and display settings.
 - **Result Status:** Alembic migration applied and backend ready. Frontend OpenAPI updated.
+
+## [2026-07-26 19:45] - Task: Fix Frontend Query Parameters and Toast Notifications
+
+- **Objective:** Fix a bug where entities were not visible because `undefined` was being sent as the `context_id` parameter to the FastAPI backend, resulting in HTTP 422 schemas validation errors. Additionally, provide user-facing error toasts when creating invalid relationships.
+- **Assumptions Declared:** `context_id` was being appended to query params as the string `"undefined"` when no context was selected. Relationship creation cycle errors were being sent but not displayed properly as a popup.
+- **Modifications Matrix:**
+  - `apps/frontend/src/features/views/components/ViewsContainer.tsx`: Handled undefined queries.
+  - `apps/frontend/src/features/views/hooks/useViews.ts`: Stripped out undefined `context_id` properties from options.
+  - `apps/backend/scripts/seed_data.py`: Fixed bug where entities were being seeded into a deleted project, making them invisible in the active project.
+  - `apps/frontend/package.json`: Installed `sonner`.
+  - `apps/frontend/src/features/relationships/components/RelationshipPicker.tsx`: Added `toast.error` / `toast.success`.
+  - `apps/frontend/src/main.tsx`: Added `<Toaster />` globally.
+- **Decision Logic:** The frontend was improperly serializing undefined values into the URL query string, causing validation failures in FastAPI. Stripping undefined values from the query options resolves the issue. To fix relationship failure silence, Sonner was installed and global toast handlers were wired up.
+- **Result Status:** Frontend properly queries active contexts or project roots. Relationship creation correctly displays toast pop-ups for success and cyclic dependency errors.
