@@ -42,14 +42,14 @@
 - [x] Deliverable: `docs/domain/views-and-layouts.md`
 
 ## Phase 7 — Metadata Engine
-- [ ] Database: `tags`, `entity_tags`, (future: custom_fields, entity_properties).
-- [ ] Features: Tags, Scheduling, Assignments, Due dates, Priorities, Statuses.
-- [ ] Deliverable: `docs/domain/metadata.md`
+- [x] Database: `tags`, `entity_tags`, (future: custom_fields, entity_properties).
+- [x] Features: Tags, Scheduling, Assignments, Due dates, Priorities, Statuses.
+- [x] Deliverable: `docs/domain/metadata.md`
 
 ## Phase 8 — Query Engine
-- [ ] Backend: Dynamic query builder, Filtering, Sorting, Cursor pagination, Search.
-- [ ] Frontend: Advanced filters, Search Builder, Saved Queries.
-- [ ] Deliverable: `docs/backend/query-engine.md`
+- [x] Backend: Dynamic query builder, Filtering, Sorting, Cursor pagination, Search.
+- [x] Frontend: Advanced filters, Search Builder, Saved Queries.
+- [x] Deliverable: `docs/backend/query-engine.md`
 
 ## Phase 9 — Rule Engine ⭐⭐⭐
 - [ ] Deterministic rules on metadata (Overdue, Blocked, No Owner, Dependency Cycles, etc.).

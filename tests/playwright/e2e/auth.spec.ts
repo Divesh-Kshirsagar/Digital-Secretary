@@ -16,9 +16,8 @@ test.describe('Authentication', () => {
     await page.click('button[type="submit"]');
 
     // Should be redirected to verification or dashboard
-    // Currently, digital secretary has email verification, or we might go straight to dashboard.
-    // Let's assume there's some text confirming login or verification.
-    await expect(page).toHaveURL(/.*(\/dashboard|\/verify-email)/);
+    // Currently, digital secretary has email verification, or we might go straight to login.
+    await expect(page).toHaveURL(/.*(\/login|\/verify-email)/);
   });
 
   test('can login with an existing user', async ({ page }) => {

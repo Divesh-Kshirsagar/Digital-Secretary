@@ -93,3 +93,19 @@ async def assign_user(
 ):
     assignment = await service.assign_user(db, project_id, entity_id, data)
     return StandardResponse(data=assignment)
+
+
+@router.post(
+    "/query",
+    response_model=StandardResponse[list[schemas.EntityResponse]],
+)
+async def query_entities(
+    project_id: uuid.UUID,
+    query: schemas.QueryRequest,
+    db: AsyncSession = Depends(get_db),
+):
+    """
+    Dynamically query entities using filters, sorts, search, and cursor pagination.
+    """
+    entities = await service.query_entities(db, project_id, query)
+    return StandardResponse(data=entities)

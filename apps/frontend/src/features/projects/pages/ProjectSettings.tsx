@@ -26,6 +26,7 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useOrgStore } from "@/features/organizations/store/orgStore";
+import { TagManager } from "@/features/tags/components/TagManager";
 import {
 	useArchiveProject,
 	useDeleteProject,
@@ -44,7 +45,7 @@ const generalSchema = z.object({
 
 type GeneralFormData = z.infer<typeof generalSchema>;
 
-type TabId = "general" | "members" | "secretary" | "danger";
+type TabId = "general" | "members" | "tags" | "secretary" | "danger";
 
 export function ProjectSettings() {
 	const { projectId = "" } = useParams<{ projectId: string }>();
@@ -98,6 +99,11 @@ export function ProjectSettings() {
 			id: "members",
 			label: "Members",
 			icon: <Users className="h-3.5 w-3.5" />,
+		},
+		{
+			id: "tags",
+			label: "Tags",
+			icon: <Archive className="h-3.5 w-3.5" />,
 		},
 		{
 			id: "secretary",
@@ -171,6 +177,9 @@ export function ProjectSettings() {
 					for now.
 				</div>
 			)}
+
+			{/* Tags tab */}
+			{activeTab === "tags" && <TagManager projectId={projectId} />}
 
 			{/* Secretary tab */}
 			{activeTab === "secretary" && secPrefs && (

@@ -1,8 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { listEntitiesApiV1ProjectsProjectIdEntitiesGetOptions } from "@/client/@tanstack/react-query.gen";
+import type { FilterCondition } from "@/client/types.gen";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FilterBuilder } from "@/features/query/components/FilterBuilder";
+import { useQueryEntities } from "@/features/query/hooks/useQueryEntities";
 import { useProjectViews } from "../hooks/useViews";
 import { LayoutEngine } from "./LayoutEngine";
 import { ViewHeader } from "./ViewHeader";
@@ -36,16 +37,13 @@ export function ViewsContainer({
 
 	const activeView = views.find((v: any) => v.id === activeViewId) || null;
 
+	const [filters, setFilters] = useState<FilterCondition[]>([]);
+
 	const {
 		data: entitiesResponse,
 		isLoading: entitiesLoading,
 		error,
-	} = useQuery(
-		listEntitiesApiV1ProjectsProjectIdEntitiesGetOptions({
-			path: { project_id: projectId! },
-			...(contextId ? { query: { context_id: contextId } } : {}),
-		}),
-	);
+	} = useQueryEntities(projectId!, filters, contextId);
 
 	const entities: any[] = Array.isArray(entitiesResponse)
 		? entitiesResponse
@@ -65,6 +63,9 @@ export function ViewsContainer({
 				activeViewId={activeViewId}
 				onViewChange={setActiveViewId}
 			/>
+			<div className="px-4 pt-2">
+				<FilterBuilder filters={filters} onChange={setFilters} />
+			</div>
 			<div className="flex-1 overflow-auto">
 				{entitiesLoading ? (
 					<div className="space-y-2 p-4">

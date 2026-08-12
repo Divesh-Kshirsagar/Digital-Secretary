@@ -2,16 +2,16 @@ import { Network } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from "@/components/ui/dialog";
+	Sheet,
+	SheetContent,
+	SheetDescription,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+} from "@/components/ui/sheet";
 import { ReactFlowGraph } from "./ReactFlowGraph";
 
-interface RelationshipGraphModalProps {
+interface RelationshipGraphSidebarProps {
 	projectId: string;
 	entityId: string;
 }
@@ -19,30 +19,33 @@ interface RelationshipGraphModalProps {
 export function RelationshipGraphModal({
 	projectId,
 	entityId,
-}: RelationshipGraphModalProps) {
+}: RelationshipGraphSidebarProps) {
 	const [isOpen, setIsOpen] = useState(false);
 
 	return (
-		<Dialog open={isOpen} onOpenChange={setIsOpen}>
-			<DialogTrigger asChild>
+		<Sheet open={isOpen} onOpenChange={setIsOpen}>
+			<SheetTrigger>
 				<Button variant="outline" className="w-full justify-start">
 					<Network className="mr-2 size-4" />
 					View Dependency Graph
 				</Button>
-			</DialogTrigger>
-			<DialogContent className="max-w-[90vw] w-[1200px] h-[85vh] max-h-[900px] flex flex-col">
-				<DialogHeader>
-					<DialogTitle>Dependency Graph</DialogTitle>
-					<DialogDescription>
+			</SheetTrigger>
+			<SheetContent
+				side="right"
+				className="w-full sm:max-w-4xl flex flex-col p-4"
+			>
+				<SheetHeader>
+					<SheetTitle>Dependency Graph</SheetTitle>
+					<SheetDescription>
 						A visual representation of how this entity relates to others.
-					</DialogDescription>
-				</DialogHeader>
+					</SheetDescription>
+				</SheetHeader>
 				<div className="flex-1 min-h-0 border rounded-md overflow-hidden mt-4">
 					{isOpen && (
 						<ReactFlowGraph projectId={projectId} entityId={entityId} />
 					)}
 				</div>
-			</DialogContent>
-		</Dialog>
+			</SheetContent>
+		</Sheet>
 	);
 }

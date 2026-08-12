@@ -23,27 +23,28 @@ export function ProjectWorkspace() {
 	const [isCreatingEntity, setIsCreatingEntity] = useState(false);
 	const [isEditingEntity, setIsEditingEntity] = useState(false);
 
-	if (!projectId) {
-		return <Navigate to="/projects" replace />;
-	}
-
-	const { data: projectResponse, isLoading: projectLoading } = useQuery(
-		getProjectApiV1ProjectsProjectIdGetOptions({
-			path: { project_id: projectId },
+	const { data: projectResponse, isLoading: projectLoading } = useQuery({
+		...getProjectApiV1ProjectsProjectIdGetOptions({
+			path: { project_id: projectId! },
 		}),
-	);
+		enabled: !!projectId,
+	});
 
 	const project = projectResponse?.data;
 
 	// Fetch selected entity details if one is selected
 	const { data: entityResponse, isLoading: entityLoading } = useQuery({
 		...getEntityApiV1ProjectsProjectIdEntitiesEntityIdGetOptions({
-			path: { project_id: projectId, entity_id: selectedEntityId! },
+			path: { project_id: projectId!, entity_id: selectedEntityId! },
 		}),
-		enabled: !!selectedEntityId,
+		enabled: !!selectedEntityId && !!projectId,
 	});
 
 	const entity = entityResponse?.data;
+
+	if (!projectId) {
+		return <Navigate to="/projects" replace />;
+	}
 
 	return (
 		<div className="flex flex-1 h-full overflow-hidden">

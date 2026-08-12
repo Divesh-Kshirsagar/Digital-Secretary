@@ -13,6 +13,7 @@ from features.contexts.router import router as contexts_router
 from features.entities.router import router as entities_router
 from features.relationships.router import router as relationships_router
 from features.views.router import router as views_router
+from features.tags.router import router as tags_router
 
 
 @asynccontextmanager
@@ -40,6 +41,7 @@ app.include_router(contexts_router)
 app.include_router(entities_router)
 app.include_router(relationships_router)
 app.include_router(views_router)
+app.include_router(tags_router)
 
 
 # Health Endpoints

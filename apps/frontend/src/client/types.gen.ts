@@ -484,6 +484,39 @@ export type EntityScheduleResponse = {
 export type EntityStatus = 'DRAFT' | 'TODO' | 'IN_PROGRESS' | 'REVIEW' | 'DONE' | 'CANCELLED';
 
 /**
+ * EntityTagCreate
+ */
+export type EntityTagCreate = {
+    /**
+     * Tag Id
+     */
+    tag_id: string;
+};
+
+/**
+ * EntityTagResponse
+ */
+export type EntityTagResponse = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Entity Id
+     */
+    entity_id: string;
+    /**
+     * Tag Id
+     */
+    tag_id: string;
+    tag: TagResponse;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
  * EntityType
  */
 export type EntityType = 'TASK' | 'REQUIREMENT' | 'DECISION' | 'MEETING' | 'RISK' | 'REFERENCE' | 'NOTE';
@@ -525,6 +558,26 @@ export type FeatureRead = {
      */
     description?: string | null;
 };
+
+/**
+ * FilterCondition
+ */
+export type FilterCondition = {
+    /**
+     * Field
+     */
+    field: string;
+    operator: FilterOperator;
+    /**
+     * Value
+     */
+    value: unknown;
+};
+
+/**
+ * FilterOperator
+ */
+export type FilterOperator = 'eq' | 'neq' | 'in' | 'nin' | 'gt' | 'gte' | 'lt' | 'lte' | 'contains' | 'not_contains';
 
 /**
  * ForgotPasswordReq
@@ -590,6 +643,11 @@ export type InviteStatus = 'pending' | 'accepted' | 'declined' | 'expired';
  * LayoutType
  */
 export type LayoutType = 'TABLE' | 'BOARD' | 'LIST' | 'TIMELINE' | 'CALENDAR' | 'GRAPH';
+
+/**
+ * LogicalOperator
+ */
+export type LogicalOperator = 'AND' | 'OR';
 
 /**
  * MemberRead
@@ -1083,6 +1141,33 @@ export type ProjectWithRole = {
 };
 
 /**
+ * QueryRequest
+ */
+export type QueryRequest = {
+    /**
+     * Filters
+     */
+    filters?: Array<FilterCondition>;
+    logical_operator?: LogicalOperator;
+    /**
+     * Sort
+     */
+    sort?: Array<SortCondition>;
+    /**
+     * Search
+     */
+    search?: string | null;
+    /**
+     * Cursor
+     */
+    cursor?: string | null;
+    /**
+     * Limit
+     */
+    limit?: number;
+};
+
+/**
  * RelationshipNeighborhoodResponse
  */
 export type RelationshipNeighborhoodResponse = {
@@ -1223,6 +1308,46 @@ export type SavedViewUpdate = {
 };
 
 /**
+ * SortCondition
+ */
+export type SortCondition = {
+    /**
+     * Field
+     */
+    field: string;
+    direction?: SortDirection;
+};
+
+/**
+ * SortDirection
+ */
+export type SortDirection = 'asc' | 'desc';
+
+/**
+ * StandardResponse
+ *
+ * Standard API response format.
+ */
+export type StandardResponse = {
+    /**
+     * Data
+     */
+    data?: unknown | null;
+    /**
+     * Meta
+     */
+    meta?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Errors
+     */
+    errors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
+/**
  * StandardResponse[ContextResponse]
  */
 export type StandardResponseContextResponse = {
@@ -1337,10 +1462,51 @@ export type StandardResponseEntityResponse = {
 };
 
 /**
+ * StandardResponse[EntityTagResponse]
+ */
+export type StandardResponseEntityTagResponse = {
+    data?: EntityTagResponse | null;
+    /**
+     * Meta
+     */
+    meta?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Errors
+     */
+    errors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
+/**
  * StandardResponse[InviteRead]
  */
 export type StandardResponseInviteRead = {
     data?: InviteRead | null;
+    /**
+     * Meta
+     */
+    meta?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Errors
+     */
+    errors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
+/**
+ * StandardResponse[List[EntityTagResponse]]
+ */
+export type StandardResponseListEntityTagResponse = {
+    /**
+     * Data
+     */
+    data?: Array<EntityTagResponse> | null;
     /**
      * Meta
      */
@@ -1473,6 +1639,28 @@ export type StandardResponseListProjectWithRole = {
      * Data
      */
     data?: Array<ProjectWithRole> | null;
+    /**
+     * Meta
+     */
+    meta?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Errors
+     */
+    errors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
+/**
+ * StandardResponse[List[TagResponse]]
+ */
+export type StandardResponseListTagResponse = {
+    /**
+     * Data
+     */
+    data?: Array<TagResponse> | null;
     /**
      * Meta
      */
@@ -1628,6 +1816,25 @@ export type StandardResponseProjectSecretaryPreferencesRead = {
  */
 export type StandardResponseProjectWithRole = {
     data?: ProjectWithRole | null;
+    /**
+     * Meta
+     */
+    meta?: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * Errors
+     */
+    errors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
+/**
+ * StandardResponse[TagResponse]
+ */
+export type StandardResponseTagResponse = {
+    data?: TagResponse | null;
     /**
      * Meta
      */
@@ -1832,6 +2039,64 @@ export type SubscriptionRead = {
  * SubscriptionStatus
  */
 export type SubscriptionStatus = 'TRIALING' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'INCOMPLETE';
+
+/**
+ * TagCreate
+ */
+export type TagCreate = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Color
+     */
+    color?: string | null;
+};
+
+/**
+ * TagResponse
+ */
+export type TagResponse = {
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Color
+     */
+    color?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * TagUpdate
+ */
+export type TagUpdate = {
+    /**
+     * Name
+     */
+    name?: string | null;
+    /**
+     * Color
+     */
+    color?: string | null;
+};
 
 /**
  * UpgradeRequestCreate
@@ -3451,6 +3716,36 @@ export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostRespo
 
 export type AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponse = AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses[keyof AssignUserApiV1ProjectsProjectIdEntitiesEntityIdAssignmentsPostResponses];
 
+export type QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostData = {
+    body: QueryRequest;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/entities/query';
+};
+
+export type QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostError = QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostErrors[keyof QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostErrors];
+
+export type QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostResponses = {
+    /**
+     * Successful Response
+     */
+    200: StandardResponseListEntityResponse;
+};
+
+export type QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostResponse = QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostResponses[keyof QueryEntitiesApiV1ProjectsProjectIdEntitiesQueryPostResponses];
+
 export type CreateNewRelationshipApiV1ProjectsProjectIdRelationshipsPostData = {
     body: EntityRelationshipCreate;
     path: {
@@ -3683,6 +3978,280 @@ export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses = {
 };
 
 export type UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponse = UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses[keyof UpdateViewApiV1ProjectsProjectIdViewsViewIdPatchResponses];
+
+export type ListTagsApiV1ProjectsProjectIdTagsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/tags';
+};
+
+export type ListTagsApiV1ProjectsProjectIdTagsGetErrors = {
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListTagsApiV1ProjectsProjectIdTagsGetError = ListTagsApiV1ProjectsProjectIdTagsGetErrors[keyof ListTagsApiV1ProjectsProjectIdTagsGetErrors];
+
+export type ListTagsApiV1ProjectsProjectIdTagsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: StandardResponseListTagResponse;
+};
+
+export type ListTagsApiV1ProjectsProjectIdTagsGetResponse = ListTagsApiV1ProjectsProjectIdTagsGetResponses[keyof ListTagsApiV1ProjectsProjectIdTagsGetResponses];
+
+export type CreateTagApiV1ProjectsProjectIdTagsPostData = {
+    body: TagCreate;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/tags';
+};
+
+export type CreateTagApiV1ProjectsProjectIdTagsPostErrors = {
+    /**
+     * Bad Request
+     */
+    400: StandardResponse;
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateTagApiV1ProjectsProjectIdTagsPostError = CreateTagApiV1ProjectsProjectIdTagsPostErrors[keyof CreateTagApiV1ProjectsProjectIdTagsPostErrors];
+
+export type CreateTagApiV1ProjectsProjectIdTagsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: StandardResponseTagResponse;
+};
+
+export type CreateTagApiV1ProjectsProjectIdTagsPostResponse = CreateTagApiV1ProjectsProjectIdTagsPostResponses[keyof CreateTagApiV1ProjectsProjectIdTagsPostResponses];
+
+export type DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * Tag Id
+         */
+        tag_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/tags/{tag_id}';
+};
+
+export type DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteErrors = {
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteError = DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteErrors[keyof DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteErrors];
+
+export type DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteResponse = DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteResponses[keyof DeleteTagApiV1ProjectsProjectIdTagsTagIdDeleteResponses];
+
+export type UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchData = {
+    body: TagUpdate;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * Tag Id
+         */
+        tag_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/tags/{tag_id}';
+};
+
+export type UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchErrors = {
+    /**
+     * Bad Request
+     */
+    400: StandardResponse;
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchError = UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchErrors[keyof UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchErrors];
+
+export type UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchResponses = {
+    /**
+     * Successful Response
+     */
+    200: StandardResponseTagResponse;
+};
+
+export type UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchResponse = UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchResponses[keyof UpdateTagApiV1ProjectsProjectIdTagsTagIdPatchResponses];
+
+export type ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * Entity Id
+         */
+        entity_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/entities/{entity_id}/tags';
+};
+
+export type ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetErrors = {
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetError = ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetErrors[keyof ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetErrors];
+
+export type ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: StandardResponseListEntityTagResponse;
+};
+
+export type ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetResponse = ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetResponses[keyof ListEntityTagsApiV1ProjectsProjectIdEntitiesEntityIdTagsGetResponses];
+
+export type AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostData = {
+    body: EntityTagCreate;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * Entity Id
+         */
+        entity_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/entities/{entity_id}/tags';
+};
+
+export type AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostErrors = {
+    /**
+     * Bad Request
+     */
+    400: StandardResponse;
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostError = AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostErrors[keyof AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostErrors];
+
+export type AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: StandardResponseEntityTagResponse;
+};
+
+export type AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostResponse = AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostResponses[keyof AssignTagToEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsPostResponses];
+
+export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+        /**
+         * Entity Id
+         */
+        entity_id: string;
+        /**
+         * Tag Id
+         */
+        tag_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/entities/{entity_id}/tags/{tag_id}';
+};
+
+export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteErrors = {
+    /**
+     * Not Found
+     */
+    404: StandardResponse;
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteError = RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteErrors[keyof RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteErrors];
+
+export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponse = RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponses[keyof RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponses];
 
 export type HealthCheckHealthGetData = {
     body?: never;

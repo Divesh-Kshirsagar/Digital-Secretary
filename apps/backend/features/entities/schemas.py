@@ -89,3 +89,49 @@ class EntityDetailResponse(EntityResponse):
     assignments: list[EntityAssignmentResponse] = []
 
     model_config = ConfigDict(from_attributes=True)
+
+
+from enum import Enum
+
+
+class FilterOperator(str, Enum):
+    EQ = "eq"
+    NEQ = "neq"
+    IN = "in"
+    NIN = "nin"
+    GT = "gt"
+    GTE = "gte"
+    LT = "lt"
+    LTE = "lte"
+    CONTAINS = "contains"
+    NOT_CONTAINS = "not_contains"
+
+
+class LogicalOperator(str, Enum):
+    AND = "AND"
+    OR = "OR"
+
+
+class FilterCondition(BaseModel):
+    field: str
+    operator: FilterOperator
+    value: Any
+
+
+class SortDirection(str, Enum):
+    ASC = "asc"
+    DESC = "desc"
+
+
+class SortCondition(BaseModel):
+    field: str
+    direction: SortDirection = SortDirection.DESC
+
+
+class QueryRequest(BaseModel):
+    filters: list[FilterCondition] = []
+    logical_operator: LogicalOperator = LogicalOperator.AND
+    sort: list[SortCondition] = []
+    search: Optional[str] = None
+    cursor: Optional[uuid.UUID] = None
+    limit: int = Field(50, ge=1, le=100)

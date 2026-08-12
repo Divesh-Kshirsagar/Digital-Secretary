@@ -8,12 +8,21 @@ test.describe('Organizations', () => {
     await page.fill('input[type="email"]', uniqueEmail); 
     await page.fill('input[type="password"]', 'Password123!');
     await page.click('button[type="submit"]');
+    
+    await page.waitForURL('**/login');
+    
+    // Log in
+    await page.fill('input[type="email"]', uniqueEmail);
+    await page.fill('input[type="password"]', 'Password123!');
+    await page.click('button[type="submit"]');
+
     await page.waitForURL('**/dashboard');
   });
 
   test('can create an organization', async ({ page }) => {
-    // Navigate to new organization page
-    await page.goto('/organizations/new');
+    // Navigate to new organization page using the button on dashboard
+    await page.getByRole('button', { name: 'Create Organization' }).click();
+    await page.waitForURL('**/organizations/new');
     
     // Fill out the form
     const orgName = `Test Org ${Date.now()}`;

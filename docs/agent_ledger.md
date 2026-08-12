@@ -492,3 +492,30 @@
 - **Decision Logic:** Swapped force-directed layout for a Directed Acyclic Graph (DAG) using `@xyflow/react` and `dagre`. This clearly visualizes dependencies instead of floaty physics nodes. Moved to a modal in the right sidebar to free up editor space.
 - **Result Status:** Committed and formatting passing.
 
+
+## [2026-07-26 21:35] - Task: Phase 7 - Metadata Engine & Graph Sidebar
+
+- **Objective:** Finalize Phase 7 (Metadata Engine) implementation, fix API client types, and convert the dependency graph to a right sidebar as requested by the user.
+- **Assumptions Declared:** TanStack Query client generated via `@hey-api/openapi-ts` required fixing `api_v1` prefixes in the tags router.
+- **Modifications Matrix:**
+  - `apps/backend/features/tags/router.py`: Fixed `api/v1` prefix across all endpoints.
+  - `apps/frontend/src/features/tags/components/EntityTags.tsx` & `TagManager.tsx`: Updated frontend code to use correctly generated react-query queryOptions and mutation fns. Added strict TS typings for node arrays and optional CSS colors.
+  - `apps/frontend/src/features/relationships/components/ReactFlowGraph.tsx`: Type fixes for TS errors.
+  - `apps/frontend/src/features/relationships/components/RelationshipGraphModal.tsx`: Swapped Dialog component out for Shadcn's Sheet component to act as a proper right sidebar, meeting the user requirement to preserve editor space while avoiding full modals.
+  - `docs/todo.md`: Marked Phase 7 as fully completed.
+- **Decision Logic:** The user explicitly requested to focus on the core and move the graph view into a right sidebar instead of a full floating modal. Replaced `Dialog` with `Sheet` (`side="right"`) perfectly matching this requirement. Repaired build errors from the recent `openapi-ts` config change by adding back missing OpenAPI prefixes.
+- **Result Status:** Typescript and build succeeded cleanly. Phase 7 completed. Changes committed to `feat/metadata`.
+
+## [2026-08-12 15:25] - Task: Phase 8 — Query Engine
+
+- **Objective:** Implement the dynamic Query Engine with filtering, sorting, pagination, search, and frontend FilterBuilder.
+- **Assumptions Declared:** Dynamic queries should use POST /query to accept JSON payloads for advanced filters. `UUIDv7` naturally provides cursor pagination via `id` comparisons.
+- **Modifications Matrix:**
+  - Created `docs/backend/query-engine.md`.
+  - Modified `apps/backend/features/entities/schemas.py` to add `QueryRequest` and condition enums.
+  - Modified `apps/backend/features/entities/service.py` to implement `query_entities`.
+  - Modified `apps/backend/features/entities/router.py` to add the `/query` endpoint.
+  - Created `apps/frontend/src/features/query/hooks/useQueryEntities.ts` and `FilterBuilder.tsx`.
+  - Modified `apps/frontend/src/features/views/components/ViewsContainer.tsx` to integrate the filter builder.
+- **Decision Logic:** Handled dynamic filtering on both flat entity fields and nested JSONB metadata using SQLAlchemy `outerjoin` and operators. Implemented a dynamic UI filter builder on the frontend to allow multiple custom filter layers.
+- **Result Status:** All components working, tests and build pass, Phase 8 complete.

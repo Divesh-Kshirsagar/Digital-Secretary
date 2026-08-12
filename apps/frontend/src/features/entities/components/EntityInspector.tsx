@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { RelationshipGraphModal } from "@/features/relationships/components/RelationshipGraphModal";
 import { RelationshipPanel } from "@/features/relationships/components/RelationshipPanel";
 import { RelationshipPicker } from "@/features/relationships/components/RelationshipPicker";
+import { EntityTags } from "@/features/tags/components/EntityTags";
 
 interface EntityInspectorProps {
 	projectId: string;
@@ -86,6 +87,14 @@ export function EntityInspector({ projectId, entityId }: EntityInspectorProps) {
 						<p>Created: {format(new Date(entity.created_at), "PP p")}</p>
 						<p>Updated: {format(new Date(entity.updated_at), "PP p")}</p>
 					</div>
+				</div>
+
+				{/* Entity Tags */}
+				<div className="space-y-2">
+					<h4 className="text-xs font-semibold uppercase text-muted-foreground tracking-wider">
+						Tags
+					</h4>
+					<EntityTags projectId={projectId} entityId={entityId} />
 				</div>
 
 				{/* Schedule */}

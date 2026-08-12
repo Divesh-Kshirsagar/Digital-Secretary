@@ -8,15 +8,34 @@ test.describe('Projects', () => {
     await page.fill('input[type="email"]', uniqueEmail); 
     await page.fill('input[type="password"]', 'Password123!');
     await page.click('button[type="submit"]');
+    
+    await page.waitForURL('**/login');
+    
+    // Log in
+    await page.fill('input[type="email"]', uniqueEmail);
+    await page.fill('input[type="password"]', 'Password123!');
+    await page.click('button[type="submit"]');
+
     await page.waitForURL('**/dashboard');
+    
+    // Create organization (button on dashboard)
+    await page.getByRole('button', { name: 'Create Organization' }).click();
+    await page.waitForURL('**/organizations/new');
+    
+    const orgName = `Test Org ${Date.now()}`;
+    await page.getByLabel('Organization name').fill(orgName);
+    await page.click('button[type="submit"]');
+    await page.waitForURL('**/dashboard');
+    await expect(page.getByText(orgName).first()).toBeVisible();
   });
 
   test('can create a project', async ({ page }) => {
-    // Navigate to projects dashboard
-    await page.goto('/projects');
+    // Navigate to projects dashboard via sidebar
+    await page.getByRole('link', { name: 'Projects' }).click();
+    await page.waitForURL('**/projects');
     
-    // Click 'New Project' button
-    await page.getByRole('button', { name: /New Project/i }).click();
+    // Click 'Create Project' button (since there are 0 projects initially)
+    await page.getByRole('button', { name: 'Create Project' }).click();
     
     // Fill out the dialog form
     const projectName = `Test Project ${Date.now()}`;

@@ -177,8 +177,8 @@ export function ReactFlowGraph({ projectId, entityId }: ReactFlowGraphProps) {
 			initialEdges,
 		);
 
-		setNodes(layoutedNodes);
-		setEdges(layoutedEdges);
+		setNodes(layoutedNodes as any);
+		setEdges(layoutedEdges as any);
 	}, [
 		neighborsData,
 		entityId,
