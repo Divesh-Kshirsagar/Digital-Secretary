@@ -259,6 +259,11 @@ async def create_relationship(
     await session.flush()
     await session.refresh(new_rel)
 
+    from features.rules.engine import evaluate_entity
+
+    await evaluate_entity(session, actual_source_id)
+    await evaluate_entity(session, actual_target_id)
+
     # Load relationships for response
     new_rel.source_entity = source_entity
     new_rel.target_entity = target_entity

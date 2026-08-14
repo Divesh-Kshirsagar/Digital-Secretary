@@ -121,6 +121,12 @@ async def create_entity(
 
     session.add_all([document, schedule, metadata])
     await session.commit()
+
+    from features.rules.engine import evaluate_entity
+
+    await evaluate_entity(session, entity.id)
+    await session.commit()
+
     await session.refresh(entity)
     return entity
 
@@ -140,6 +146,12 @@ async def update_entity(
         setattr(entity, key, value)
 
     await session.commit()
+
+    from features.rules.engine import evaluate_entity
+
+    await evaluate_entity(session, entity.id)
+    await session.commit()
+
     await session.refresh(entity)
     return entity
 
@@ -203,6 +215,12 @@ async def assign_user(
     )
     session.add(assignment)
     await session.commit()
+
+    from features.rules.engine import evaluate_entity
+
+    await evaluate_entity(session, entity_id)
+    await session.commit()
+
     await session.refresh(assignment)
     return assignment
 
@@ -235,6 +253,18 @@ async def query_entities(
 
         if model_attr is None:
             continue
+
+        if f.operator in [
+            FilterOperator.EQ,
+            FilterOperator.NEQ,
+            FilterOperator.IN,
+            FilterOperator.NIN,
+        ]:
+            if f.field in ["type", "status", "priority"]:
+                if isinstance(f.value, list):
+                    f.value = [str(v).upper() for v in f.value]
+                else:
+                    f.value = str(f.value).upper()
 
         if f.operator == FilterOperator.EQ:
             conditions.append(model_attr == str(f.value))

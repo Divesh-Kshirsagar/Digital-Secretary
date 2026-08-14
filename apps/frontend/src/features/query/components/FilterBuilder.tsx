@@ -67,7 +67,15 @@ export function FilterBuilder({ filters, onChange }: FilterBuilderProps) {
 						<div key={index} className="flex items-center space-x-2">
 							<Select
 								value={filter.field}
-								onValueChange={(val) => updateFilter(index, "field", val)}
+								onValueChange={(val) => {
+									const newFilters = [...filters];
+									newFilters[index] = {
+										...newFilters[index],
+										field: val,
+										value: "",
+									};
+									onChange(newFilters);
+								}}
 							>
 								<SelectTrigger className="w-[150px] h-8 text-xs">
 									<SelectValue placeholder="Field" />
@@ -97,12 +105,55 @@ export function FilterBuilder({ filters, onChange }: FilterBuilderProps) {
 								</SelectContent>
 							</Select>
 
-							<Input
-								className="h-8 flex-1 text-xs"
-								placeholder="Value"
-								value={filter.value}
-								onChange={(e) => updateFilter(index, "value", e.target.value)}
-							/>
+							{["type", "status", "priority"].includes(filter.field) ? (
+								<Select
+									value={filter.value || ""}
+									onValueChange={(val) => updateFilter(index, "value", val)}
+								>
+									<SelectTrigger className="w-[150px] h-8 text-xs">
+										<SelectValue placeholder="Value" />
+									</SelectTrigger>
+									<SelectContent>
+										{filter.field === "type" && (
+											<>
+												<SelectItem value="TASK">Task</SelectItem>
+												<SelectItem value="REQUIREMENT">Requirement</SelectItem>
+												<SelectItem value="DECISION">Decision</SelectItem>
+												<SelectItem value="MEETING">Meeting</SelectItem>
+												<SelectItem value="RISK">Risk</SelectItem>
+												<SelectItem value="REFERENCE">Reference</SelectItem>
+												<SelectItem value="NOTE">Note</SelectItem>
+											</>
+										)}
+										{filter.field === "status" && (
+											<>
+												<SelectItem value="DRAFT">Draft</SelectItem>
+												<SelectItem value="TODO">To Do</SelectItem>
+												<SelectItem value="IN_PROGRESS">In Progress</SelectItem>
+												<SelectItem value="REVIEW">Review</SelectItem>
+												<SelectItem value="DONE">Done</SelectItem>
+												<SelectItem value="CANCELLED">Cancelled</SelectItem>
+											</>
+										)}
+										{filter.field === "priority" && (
+											<>
+												<SelectItem value="NONE">None</SelectItem>
+												<SelectItem value="LOW">Low</SelectItem>
+												<SelectItem value="MEDIUM">Medium</SelectItem>
+												<SelectItem value="HIGH">High</SelectItem>
+												<SelectItem value="URGENT">Urgent</SelectItem>
+											</>
+										)}
+									</SelectContent>
+								</Select>
+							) : (
+								<Input
+									className="h-8 flex-1 text-xs"
+									placeholder="Value"
+									value={filter.value}
+									onChange={(e) => updateFilter(index, "value", e.target.value)}
+								/>
+							)}
 
 							<Button
 								variant="ghost"
