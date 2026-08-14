@@ -75,9 +75,10 @@ class BillingService:
         customer = await self.repository.get_customer_by_user_id(user_id)
         if not customer:
             # Auto-assign free plan if they don't have a customer record
-            from features.users.repository import get_user_by_id
+            from features.users.repository import UserRepository
 
-            user = await get_user_by_id(self.repository.session, user_id)
+            user_repo = UserRepository(self.repository.session)
+            user = await user_repo.get_user_by_id(user_id)
             if user:
                 customer = await self.repository.create_customer(user_id, user.email)
             else:

@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from features.projects.repository import ProjectRepository
 from features.projects.service import ProjectService
 from features.tags.models import Tag, EntityTag
 from features.tags.schemas import TagCreate, TagUpdate
@@ -15,7 +16,7 @@ from features.entities.models import Entity
 class TagService:
     def __init__(self, db: AsyncSession):
         self.db = db
-        self.project_service = ProjectService(db)
+        self.project_service = ProjectService(ProjectRepository(db))
 
     async def _verify_project_access(self, project_id: uuid.UUID, user_id: uuid.UUID):
         # We assume member can read/write tags. If finer permissions exist, handle here.

@@ -519,3 +519,22 @@
   - Modified `apps/frontend/src/features/views/components/ViewsContainer.tsx` to integrate the filter builder.
 - **Decision Logic:** Handled dynamic filtering on both flat entity fields and nested JSONB metadata using SQLAlchemy `outerjoin` and operators. Implemented a dynamic UI filter builder on the frontend to allow multiple custom filter layers.
 - **Result Status:** All components working, tests and build pass, Phase 8 complete.
+
+## [2026-08-14 19:38] - Task: Phase 9 (Rule Engine) Implementation
+
+- **Objective:** Build a deterministic Rule Engine that evaluates the state of Entities and computes derived metadata (e.g., `is_overdue`, `is_blocked`, `no_owner`).
+- **Assumptions Declared:** 
+  - Rules are strict, hardcoded Python logic rather than LLM calls.
+  - Derived states should live inside `EntityMetadata.data['sys_rules']` rather than requiring a dedicated `entity_health` or `entity_rules` database table.
+  - The evaluation is hooked into the lifecycle of entities and relationships synchronously.
+- **Modifications Matrix:**
+  - `docs/domain/rule-engine.md` (Created): Architectural specification for rules.
+  - `apps/backend/features/rules/engine.py` (Created): The deterministic rule execution functions.
+  - `apps/backend/features/entities/service.py` (Updated): Hooked `evaluate_entity` into creation, updates, and user assignments.
+  - `apps/backend/features/relationships/service.py` (Updated): Hooked `evaluate_entity` into relationship creation (to compute `is_blocked`).
+  - `apps/frontend/src/features/query/components/FilterBuilder.tsx` (Updated): Fixed UX bug by converting plain-text input to a strict `Select` dropdown for enum-based fields (`type`, `status`, `priority`).
+- **Decision Logic:** 
+  - Storing rule state in `EntityMetadata.data['sys_rules']` prevents schema bloat and utilizes our existing JSONB column effectively.
+  - Syncing rules immediately after `session.flush()` guarantees fresh UI data for actions that mutate relationships or entity status.
+- **Result Status:** Verified logic via test script. Database successfully stores rule violations. Frontend filter fixes are complete.
+

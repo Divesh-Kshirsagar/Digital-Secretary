@@ -1,6 +1,6 @@
 import { Network } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+
 import {
 	Sheet,
 	SheetContent,
@@ -24,11 +24,11 @@ export function RelationshipGraphModal({
 
 	return (
 		<Sheet open={isOpen} onOpenChange={setIsOpen}>
-			<SheetTrigger>
-				<Button variant="outline" className="w-full justify-start">
-					<Network className="mr-2 size-4" />
-					View Dependency Graph
-				</Button>
+			<SheetTrigger
+				className="w-full justify-start flex items-center h-9 px-4 py-2 border border-input bg-background hover:bg-accent hover:text-accent-foreground rounded-md text-sm font-medium transition-colors"
+			>
+				<Network className="mr-2 size-4" />
+				View Dependency Graph
 			</SheetTrigger>
 			<SheetContent
 				side="right"

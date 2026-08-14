@@ -600,6 +600,49 @@ export type HttpValidationError = {
 };
 
 /**
+ * HealthMetrics
+ */
+export type HealthMetrics = {
+    /**
+     * Health Score
+     */
+    health_score: number;
+    /**
+     * Risk Score
+     */
+    risk_score: number;
+    /**
+     * Completion Percentage
+     */
+    completion_percentage: number;
+    status: FeaturesHealthSchemasProjectStatus;
+    /**
+     * Total Entities
+     */
+    total_entities: number;
+    /**
+     * Completed Entities
+     */
+    completed_entities: number;
+    /**
+     * Overdue Entities
+     */
+    overdue_entities: number;
+    /**
+     * Blocked Entities
+     */
+    blocked_entities: number;
+    /**
+     * Unowned Entities
+     */
+    unowned_entities: number;
+    /**
+     * Stale Entities
+     */
+    stale_entities: number;
+};
+
+/**
  * InviteCreate
  */
 export type InviteCreate = {
@@ -1028,7 +1071,7 @@ export type ProjectRead = {
      * Description
      */
     description: string | null;
-    status: ProjectStatus;
+    status: FeaturesProjectsModelsProjectStatus;
     /**
      * Created By
      */
@@ -1082,11 +1125,6 @@ export type ProjectSecretaryPreferencesUpdate = {
 };
 
 /**
- * ProjectStatus
- */
-export type ProjectStatus = 'active' | 'archived' | 'deleted';
-
-/**
  * ProjectUpdate
  */
 export type ProjectUpdate = {
@@ -1124,7 +1162,7 @@ export type ProjectWithRole = {
      * Description
      */
     description: string | null;
-    status: ProjectStatus;
+    status: FeaturesProjectsModelsProjectStatus;
     /**
      * Created By
      */
@@ -2305,6 +2343,16 @@ export type VerifyEmailReq = {
      */
     token: string;
 };
+
+/**
+ * ProjectStatus
+ */
+export type FeaturesHealthSchemasProjectStatus = 'ON_TRACK' | 'AT_RISK' | 'CRITICAL';
+
+/**
+ * ProjectStatus
+ */
+export type FeaturesProjectsModelsProjectStatus = 'active' | 'archived' | 'deleted';
 
 export type GetMeApiV1UsersMeGetData = {
     body?: never;
@@ -4252,6 +4300,36 @@ export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDe
 };
 
 export type RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponse = RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponses[keyof RemoveTagFromEntityApiV1ProjectsProjectIdEntitiesEntityIdTagsTagIdDeleteResponses];
+
+export type GetProjectHealthApiV1ProjectsProjectIdHealthGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/health';
+};
+
+export type GetProjectHealthApiV1ProjectsProjectIdHealthGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetProjectHealthApiV1ProjectsProjectIdHealthGetError = GetProjectHealthApiV1ProjectsProjectIdHealthGetErrors[keyof GetProjectHealthApiV1ProjectsProjectIdHealthGetErrors];
+
+export type GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: HealthMetrics;
+};
+
+export type GetProjectHealthApiV1ProjectsProjectIdHealthGetResponse = GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses[keyof GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses];
 
 export type HealthCheckHealthGetData = {
     body?: never;

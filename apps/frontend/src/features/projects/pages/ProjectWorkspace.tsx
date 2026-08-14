@@ -13,6 +13,7 @@ import { EntityEditor } from "@/features/entities/components/EntityEditor";
 import { EntityInspector } from "@/features/entities/components/EntityInspector";
 import { MarkdownEditor } from "@/features/entities/components/MarkdownEditor";
 import { ViewsContainer } from "@/features/views/components/ViewsContainer";
+import { ProjectHealthBanner } from "../components/ProjectHealthBanner";
 
 export function ProjectWorkspace() {
 	const { projectId } = useParams<{ projectId: string }>();
@@ -100,6 +101,8 @@ export function ProjectWorkspace() {
 						</Button>
 					)}
 				</header>
+				
+				<ProjectHealthBanner projectId={projectId} />
 
 				<div className="flex-1 overflow-auto flex">
 					<div className="flex-1 p-6 flex flex-col min-w-0 overflow-y-auto">

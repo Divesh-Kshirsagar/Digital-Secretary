@@ -71,7 +71,7 @@ export function FilterBuilder({ filters, onChange }: FilterBuilderProps) {
 									const newFilters = [...filters];
 									newFilters[index] = {
 										...newFilters[index],
-										field: val,
+										field: val || "",
 										value: "",
 									};
 									onChange(newFilters);

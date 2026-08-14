@@ -52,8 +52,8 @@
 - [x] Deliverable: `docs/backend/query-engine.md`
 
 ## Phase 9 — Rule Engine ⭐⭐⭐
-- [ ] Deterministic rules on metadata (Overdue, Blocked, No Owner, Dependency Cycles, etc.).
-- [ ] Deliverable: `docs/domain/rule-engine.md`
+- [x] Deterministic rules on metadata (Overdue, Blocked, No Owner, Dependency Cycles, etc.).
+- [x] Deliverable: `docs/domain/rule-engine.md`
 
 ## Phase 10 — Health Engine
 - [ ] Consumes Entities, Metadata, Relationships, Rules.

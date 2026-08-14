@@ -1,6 +1,7 @@
 import asyncio
 from core.database import AsyncSessionLocal
 from features.users.models import User
+from features.organizations.models import Organization
 from features.projects.models import Project
 from features.entities.models import Entity, EntityType, EntityStatus, EntityPriority
 from features.relationships.models import EntityRelationship, RelationshipType
@@ -10,13 +11,24 @@ from sqlalchemy import select
 
 async def seed():
     async with AsyncSessionLocal() as session:
-        stmt = select(User).where(User.email == "diveshkshirsagar2022@gmail.com")
-        user = (await session.execute(stmt)).scalar_one_or_none()
+        stmt = select(User)
+        user = (await session.execute(stmt)).scalars().first()
         if not user:
-            print("User not found! Available users:")
-            all_users = (await session.execute(select(User.email))).scalars().all()
-            print(all_users)
+            print("No users found in the database. Please register a user first.")
             return
+
+        print(f"Seeding data for user: {user.email}")
+
+        org = await session.scalar(
+            select(Organization).where(Organization.id == user.default_organization_id)
+        )
+        if not org:
+            org = await session.scalar(select(Organization))
+            if not org:
+                org = Organization(name="Demo Org", slug="demo-org", created_by=user.id)
+                session.add(org)
+                await session.commit()
+                await session.refresh(org)
 
         project = await session.scalar(
             select(Project).where(
@@ -24,8 +36,18 @@ async def seed():
             )
         )
         if not project:
-            print("Project not found!")
-            return
+            print("No active project found for user! Creating a new demo project...")
+            project = Project(
+                name="Demo Digital Secretary Project",
+                slug="demo-project",
+                description="A project filled with demo data",
+                org_id=org.id,
+                created_by=user.id,
+            )
+            session.add(project)
+            await session.commit()
+            await session.refresh(project)
+            print(f"Created demo project with ID: {project.id}")
 
         # Create entities
         e1 = Entity(
