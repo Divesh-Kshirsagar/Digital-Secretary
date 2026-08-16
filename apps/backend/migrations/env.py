@@ -35,6 +35,7 @@ from features.entities.models import *
 from features.relationships.models import *
 from features.views.models import *
 from features.tags.models import *
+from features.audit.models import *
 
 
 # Override sqlalchemy.url with the app's settings

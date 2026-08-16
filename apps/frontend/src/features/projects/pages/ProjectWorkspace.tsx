@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Plus, X } from "lucide-react";
+import { ArrowLeft, Plus, X, Activity as ActivityIcon } from "lucide-react";
 import { useState } from "react";
 import { Navigate, useParams } from "react-router";
 import {
@@ -14,6 +14,7 @@ import { EntityInspector } from "@/features/entities/components/EntityInspector"
 import { MarkdownEditor } from "@/features/entities/components/MarkdownEditor";
 import { ViewsContainer } from "@/features/views/components/ViewsContainer";
 import { ProjectHealthBanner } from "../components/ProjectHealthBanner";
+import { ProjectActivityFeed } from "../components/ProjectActivityFeed";
 
 export function ProjectWorkspace() {
 	const { projectId } = useParams<{ projectId: string }>();
@@ -23,6 +24,7 @@ export function ProjectWorkspace() {
 	const [selectedEntityId, setSelectedEntityId] = useState<string | null>(null);
 	const [isCreatingEntity, setIsCreatingEntity] = useState(false);
 	const [isEditingEntity, setIsEditingEntity] = useState(false);
+	const [showActivity, setShowActivity] = useState(false);
 
 	const { data: projectResponse, isLoading: projectLoading } = useQuery({
 		...getProjectApiV1ProjectsProjectIdGetOptions({
@@ -85,21 +87,34 @@ export function ProjectWorkspace() {
 						)}
 					</div>
 
-					{!selectedEntityId && !isCreatingEntity && (
-						<Button size="sm" onClick={() => setIsCreatingEntity(true)}>
-							<Plus className="size-4 mr-2" />
-							New Entity
-						</Button>
-					)}
-					{selectedEntityId && !isEditingEntity && (
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={() => setIsEditingEntity(true)}
-						>
-							Edit Entity Metadata
-						</Button>
-					)}
+					<div className="flex items-center gap-2">
+						{!selectedEntityId && (
+							<Button
+								size="sm"
+								variant={showActivity ? "secondary" : "ghost"}
+								onClick={() => setShowActivity(!showActivity)}
+							>
+								<ActivityIcon className="size-4 mr-1.5" />
+								Activity
+							</Button>
+						)}
+
+						{!selectedEntityId && !isCreatingEntity && (
+							<Button size="sm" onClick={() => setIsCreatingEntity(true)}>
+								<Plus className="size-4 mr-2" />
+								New Entity
+							</Button>
+						)}
+						{selectedEntityId && !isEditingEntity && (
+							<Button
+								size="sm"
+								variant="outline"
+								onClick={() => setIsEditingEntity(true)}
+							>
+								Edit Entity Metadata
+							</Button>
+						)}
+					</div>
 				</header>
 				
 				<ProjectHealthBanner projectId={projectId} />
@@ -187,6 +202,25 @@ export function ProjectWorkspace() {
 								projectId={projectId}
 								entityId={selectedEntityId}
 							/>
+						</aside>
+					)}
+
+					{!selectedEntityId && showActivity && (
+						<aside className="w-80 border-l shrink-0 flex flex-col bg-card">
+							<div className="h-10 px-4 flex items-center justify-between border-b text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+								<span>Project Activity</span>
+								<Button
+									variant="ghost"
+									size="icon"
+									className="size-6"
+									onClick={() => setShowActivity(false)}
+								>
+									<X className="size-3.5" />
+								</Button>
+							</div>
+							<div className="flex-1 overflow-hidden">
+								<ProjectActivityFeed projectId={projectId} />
+							</div>
 						</aside>
 					)}
 				</div>

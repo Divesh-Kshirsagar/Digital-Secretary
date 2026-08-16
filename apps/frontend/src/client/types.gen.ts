@@ -10,6 +10,60 @@ export type ClientOptions = {
 export type AiAutonomyLevel = 'full' | 'suggest' | 'manual';
 
 /**
+ * ActivityFeedResponse
+ */
+export type ActivityFeedResponse = {
+    /**
+     * Activities
+     */
+    activities: Array<ActivityLogResponse>;
+    /**
+     * Total
+     */
+    total: number;
+};
+
+/**
+ * ActivityLogResponse
+ */
+export type ActivityLogResponse = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Project Id
+     */
+    project_id: string;
+    /**
+     * Entity Id
+     */
+    entity_id: string | null;
+    /**
+     * Actor Id
+     */
+    actor_id: string | null;
+    /**
+     * Action Type
+     */
+    action_type: string;
+    /**
+     * Summary
+     */
+    summary: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Metadata Payload
+     */
+    metadata_payload: {
+        [key: string]: unknown;
+    };
+};
+
+/**
  * AssignmentRole
  */
 export type AssignmentRole = 'ASSIGNEE' | 'REVIEWER' | 'FOLLOWER';
@@ -4330,6 +4384,36 @@ export type GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses = {
 };
 
 export type GetProjectHealthApiV1ProjectsProjectIdHealthGetResponse = GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses[keyof GetProjectHealthApiV1ProjectsProjectIdHealthGetResponses];
+
+export type GetActivityApiV1ProjectsProjectIdActivityGetData = {
+    body?: never;
+    path: {
+        /**
+         * Project Id
+         */
+        project_id: string;
+    };
+    query?: never;
+    url: '/api/v1/projects/{project_id}/activity';
+};
+
+export type GetActivityApiV1ProjectsProjectIdActivityGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetActivityApiV1ProjectsProjectIdActivityGetError = GetActivityApiV1ProjectsProjectIdActivityGetErrors[keyof GetActivityApiV1ProjectsProjectIdActivityGetErrors];
+
+export type GetActivityApiV1ProjectsProjectIdActivityGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ActivityFeedResponse;
+};
+
+export type GetActivityApiV1ProjectsProjectIdActivityGetResponse = GetActivityApiV1ProjectsProjectIdActivityGetResponses[keyof GetActivityApiV1ProjectsProjectIdActivityGetResponses];
 
 export type HealthCheckHealthGetData = {
     body?: never;

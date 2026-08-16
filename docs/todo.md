@@ -55,15 +55,15 @@
 - [x] Deterministic rules on metadata (Overdue, Blocked, No Owner, Dependency Cycles, etc.).
 - [x] Deliverable: `docs/domain/rule-engine.md`
 
-## Phase 10 — Health Engine
-- [ ] Consumes Entities, Metadata, Relationships, Rules.
-- [ ] Produces Health Score, Risk Score, Activity Score, Completion, Project Status.
-- [ ] Deliverable: `docs/domain/health-engine.md`
+## Phase 10 — Health Engine ⭐⭐⭐
+- [x] Consumes Entities, Metadata, Relationships, Rules.
+- [x] Produces Health Score, Risk Score, Activity Score, Completion, Project Status.
+- [x] Deliverable: `docs/domain/health-engine.md`
 
-## Phase 11 — Audit & Activity
-- [ ] Database: `audit_logs`, `activity_logs`.
-- [ ] Features: Entity history, Project history, Restore, Timeline.
-- [ ] Deliverable: `docs/domain/audit.md`
+## Phase 11 — Audit & Activity ⭐⭐⭐
+- [x] Database: `audit_logs`, `activity_logs`.
+- [x] Features: Entity history, Project history, Restore, Timeline.
+- [x] Deliverable: `docs/domain/audit.md`
 
 ## Phase 12 — Notification System
 - [ ] Database: `notifications`, `notification_preferences`.

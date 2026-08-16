@@ -49,6 +49,8 @@ async def get_current_user(
     if user is None:
         raise credentials_exception
 
+    db.info["current_user_id"] = user.id
+
     # Update session last used if available in cookie (Optional refinement)
     refresh_token = request.cookies.get("refresh_token")
     if refresh_token:

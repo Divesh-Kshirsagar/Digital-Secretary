@@ -15,6 +15,7 @@ from features.relationships.router import router as relationships_router
 from features.views.router import router as views_router
 from features.tags.router import router as tags_router
 from features.health.router import router as health_router
+from features.audit.router import router as audit_router
 
 
 @asynccontextmanager
@@ -44,6 +45,7 @@ app.include_router(relationships_router)
 app.include_router(views_router)
 app.include_router(tags_router)
 app.include_router(health_router)
+app.include_router(audit_router)
 
 
 # Health Endpoints

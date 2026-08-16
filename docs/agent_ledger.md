@@ -538,3 +538,47 @@
   - Syncing rules immediately after `session.flush()` guarantees fresh UI data for actions that mutate relationships or entity status.
 - **Result Status:** Verified logic via test script. Database successfully stores rule violations. Frontend filter fixes are complete.
 
+
+## [2026-08-14 23:25] - Task: Phase 10 (Health Engine) Implementation
+
+- **Objective:** Build the Health Engine to compute macro-level Project Health scores and risks from individual Entity rules.
+- **Assumptions Declared:** 
+  - Health scores are computed on-the-fly for MVP, as they are mostly needed on dashboard loads.
+  - Metrics are bounded between 0 and 100.
+  - Project status is deterministically inferred from health and risk scores.
+- **Modifications Matrix:**
+  - `docs/domain/health-engine.md` (Created): Architecture for Health Engine.
+  - `apps/backend/features/health/schemas.py` (Created): Defined `HealthMetrics` and `ProjectStatus`.
+  - `apps/backend/features/health/service.py` (Created): Evaluates entities and computes metrics.
+  - `apps/backend/features/health/router.py` (Created): Exposes `GET /api/v1/projects/{project_id}/health`.
+  - `apps/backend/main.py` (Updated): Registered health router.
+  - `apps/frontend/openapi.json` and `src/client/` (Updated): Regenerated API clients.
+  - `apps/frontend/src/features/projects/components/ProjectHealthBanner.tsx` (Created): A UI component to render the scores.
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` (Updated): Renders `ProjectHealthBanner` on the dashboard.
+- **Decision Logic:** 
+  - Calculating health metrics on-the-fly keeps the schema clean and ensures 100% data consistency without needing complex async event queues in the MVP.
+  - Deductions and risk additions are hardcoded constants to establish a baseline before any ML models are introduced.
+## [2026-08-15 22:30] - Task: Phase 11 (Audit & Activity) Implementation
+
+- **Objective:** Implement full immutable audit logging and user-facing project activity streams.
+- **Assumptions Declared:** 
+  - Low-level `audit_logs` capture exact JSON field-level diffs (`old` and `new`) on all model mutations.
+  - High-level `activity_logs` capture human-readable events (e.g. `ENTITY_CREATED`, `STATUS_CHANGED`, `ENTITY_DELETED`) associated with projects.
+  - Interception happens deterministically via SQLAlchemy session `before_flush` event hooks.
+- **Modifications Matrix:**
+  - `docs/domain/audit.md` & `docs/domain/audit-log.md` (Created): Architecture specifications for Audit & Activity logs.
+  - `apps/backend/features/audit/models.py` (Created): `AuditLog` and `ActivityLog` SQLAlchemy models.
+  - `apps/backend/features/audit/interceptor.py` (Created): SQLAlchemy `before_flush` event hook capturing inserts, updates, and soft/hard deletes.
+  - `apps/backend/features/audit/schemas.py`, `service.py`, `router.py` (Created): REST API for querying project activity feeds via `GET /api/v1/projects/{project_id}/activity`.
+  - `apps/backend/core/database.py` (Updated): Registered the audit interceptor.
+  - `apps/backend/features/auth/dependencies.py` (Updated): Captured authenticated `user.id` into `db.info['current_user_id']` for accurate attribution.
+  - `apps/backend/migrations/versions/71110531f2ae_add_audit_and_activity_logs.py` (Created): Applied Alembic migration for audit and activity tables.
+  - `apps/frontend/openapi.json` & `src/client/` (Updated): Regenerated OpenAPI React Query hooks and types.
+  - `apps/frontend/src/features/projects/components/ProjectActivityFeed.tsx` (Created): Real-time polling activity timeline feed component.
+  - `apps/frontend/src/features/projects/pages/ProjectWorkspace.tsx` (Updated): Added Project Activity sidebar drawer and header button toggle.
+- **Decision Logic:** 
+  - Using a SQLAlchemy `before_flush` event listener guarantees that mutations are recorded automatically and consistently without polluting individual service functions or risking missed mutations across endpoints.
+  - Decoupling `entity_id` in `activity_logs` from hard foreign key constraints preserves historical timeline integrity even when entities are deleted.
+- **Result Status:** Verified via programmatic integration scripts and frontend production build (`pnpm build` passed with 0 errors). All API routes, models, migrations, and UI components functioning.
+
+
